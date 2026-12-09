@@ -19,7 +19,7 @@ accessibility is built in and checked.
 
 | User | Goal | Journey |
 |---|---|---|
-| **Visitor** (anonymous) | Find and read public content | Home → search or filter → result count → detail → PDF download |
+| **Visitor** (anonymous) | Find and read public content | Home → search, or one click on a category under the search box → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
 | **Reader** (signed in) | Also read restricted content | Restricted item → "Sign in to view this content" → sign in → back to the item |
 | **Editor** | Publish and maintain content | Sign in → *Manage content* (filter by status, search) → create or edit → *Save draft* or *Publish* → item with a confirmation saying who can read it, and links back to *Manage content*, *Edit again* or *Create another item* |
 | **Administrator** | Configure the CMS | Works in Drupal's admin UI. The frontend refuses admin sign-ins and points to the CMS |
@@ -75,6 +75,8 @@ Labels are in sentence case.
 | Saving | The submit button shows it is busy and can't be pressed twice | |
 | Saved | Full reload of the item with a confirmation that takes focus: what happened (*Published*, *Saved as draft*, *Changes published*, *Draft saved*), who can read it, and where to go next | 201 / 200 |
 | Editor viewing an item | A bar above the item says who can open it: *Draft* (editors only), *Signed-in only*, or *Published* (everyone), with *Edit* | 200 |
+| Signing in | A *Show password* checkbox unmasks the password, and it is masked again before the form is sent | |
+| Reading an item | Up to three more items in the same category, a link to the whole category, and *Back to results*, which returns to the last listing (remembered for the browser tab only) | 200 |
 | Dashboard filter with no match | "Nothing matches …", with *Clear search* and *Create content* | 200 |
 
 <div class="ux-gallery">
