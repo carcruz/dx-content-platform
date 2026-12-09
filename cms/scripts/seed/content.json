@@ -54,7 +54,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/research-1.png",
-        "alt": "Illustration for: Reference genome assemblies: what changed this year"
+        "alt": "Illustration for Research: blue gel electrophoresis lanes"
       },
       "supportingDocument": null
     },
@@ -75,7 +75,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/research-2.png",
-        "alt": "Illustration for: Protein structure predictions now cover most known families"
+        "alt": "Illustration for Research: blue gel electrophoresis lanes"
       },
       "supportingDocument": null
     },
@@ -133,7 +133,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/news-1.png",
-        "alt": "Illustration for: New plant genome portal opens to researchers"
+        "alt": "Illustration for News: a red front page with a headline and columns"
       },
       "supportingDocument": null
     },
@@ -153,7 +153,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/news-2.png",
-        "alt": "Illustration for: Training programme expands to three new regions"
+        "alt": "Illustration for News: a red front page with a headline and columns"
       },
       "supportingDocument": null
     },
@@ -209,7 +209,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/events-1.png",
-        "alt": "Illustration for: Open data week: programme announced"
+        "alt": "Illustration for Events: a teal calendar of dots with one day marked"
       },
       "supportingDocument": null
     },
@@ -303,7 +303,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/policy-2.png",
-        "alt": "Illustration for: Acceptable use of public web services"
+        "alt": "Illustration for Policy: purple ruled lines, like the clauses of a document"
       },
       "supportingDocument": null
     },
@@ -361,7 +361,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/guidance-1.png",
-        "alt": "Illustration for: How to submit sequence data"
+        "alt": "Illustration for Guidance: an orange route between two points"
       },
       "supportingDocument": null
     },
@@ -438,7 +438,7 @@
       "status": "published",
       "featuredImage": {
         "file": "images/reports-1.png",
-        "alt": "Illustration for: Service usage report: first half of the year"
+        "alt": "Illustration for Reports: a green bar chart"
       },
       "supportingDocument": null
     },
