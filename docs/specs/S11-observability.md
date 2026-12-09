@@ -79,10 +79,13 @@ Alerts are visible in Prometheus and Grafana. No notification channel is set up 
 - **AC-S11-09** Changing the anonymous restricted-detail response to 200 (a simulated regression) makes `AccessGuardBroken` fire. Proven once in a test with a stubbed probe target, and documented.
 
 ## Tasks
-- [ ] `prometheus.yml`: scrape jobs, blackbox relabelling, rule files.
-- [ ] Blackbox modules (`http_2xx`, `http_401`, `http_body_match`).
-- [ ] `prom-client` setup and route instrumentation helper in the BFF.
-- [ ] Grafana provisioning: datasource, dashboard provider, three dashboards, home dashboard setting.
-- [ ] mysqld-exporter user (created by a DB init script with a local-only password from `.env`).
-- [ ] Smoke checks in `scripts/smoke.sh`: targets up, probes green, dashboards present.
-- [ ] Tests: AC-S11-01..03 and 05 in `tests/integration/observability.test.ts`. 04 and 09 as a slower tagged suite (`@slow`). 06 in lint. 07 as an integration test that reads `docker compose logs`.
+- [x] `prometheus.yml`: scrape jobs, blackbox relabelling, rule files.
+- [x] Blackbox modules (`http_2xx`, `http_401`, `http_body_match`).
+- [x] `prom-client` setup and route instrumentation helper in the BFF.
+- [x] Grafana provisioning: datasource, dashboard provider, three dashboards, home dashboard setting.
+- [x] mysqld-exporter user (created by a DB init script with a local-only password from `.env`).
+- [x] Smoke checks in `scripts/smoke.sh`: targets up, probes green, dashboards present.
+- [x] Tests: AC-S11-01..03 and 05 in `tests/integration/observability.test.ts`. 04 and 09 as a slower tagged suite (`@slow`). 06 in lint. 07 as an integration test that reads `docker compose logs`.
+  - Done as: 04 live in `observability.slow.test.ts` (`SLOW=1`) plus promtool unit tests; 09 as a promtool unit test with a stubbed probe series (`monitoring/prometheus/tests/platform.test.yml`); 08 live in the slow suite. 07 frontend half passes; the cms half is `it.fails` until the Drupal image (S02) logs `%{X-Request-Id}i`.
+- [ ] `/api/v1` handlers call `recordHttpRequest` and `trackUpstream` (API lane, one line each in `frontend/lib/api/http.ts` and the Drupal client).
+- [ ] Flip `SMOKE_USER_PATHS=1` in `.env.example` once CMS seed data and the API are on main (integrator).
