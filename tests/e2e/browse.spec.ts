@@ -1,0 +1,196 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoA11yViolations } from '../support/a11y.js';
+import { categoryId, seed, visibleTo, type SeedItem } from '../support/seed.js';
+
+// E2E-01 (docs/specs/testing-strategy.md): anonymous browse, search, filter, paginate,
+// open detail. Spec S09, AC-S09-01..06, 08, 09. Expectations come from the seed fixture,
+// so the suite runs unchanged against the API mock (API_MOCK=1) and the real CMS.
+
+const PAGE_SIZE = 10;
+const publicItems = visibleTo('anonymous');
+const newestFirst = [...publicItems].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
+const { keyword, noResultsKeyword } = seed.searchFixtures;
+const matches = (item: SeedItem, q: string) =>
+  `${item.title} ${item.summary}`.toLowerCase().includes(q.toLowerCase());
+
+const resultCount = (page: Page) => page.locator('#result-count');
+const cards = (page: Page) =>
+  page.getByRole('list', { name: 'Knowledge content' }).getByRole('article');
+const cardTitles = (page: Page) => cards(page).getByRole('heading', { level: 3 });
+
+async function search(page: Page, q: string) {
+  await page.getByLabel('Search', { exact: true }).fill(q);
+  await page.getByRole('button', { name: 'Search' }).click();
+}
+
+test.describe('E2E-01 browse as anonymous', () => {
+  test('[AC-S09-01] the listing shows title, summary, image, category, owner and date', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(resultCount(page)).toContainText(`${publicItems.length} results`);
+    await expect(cards(page)).toHaveCount(Math.min(PAGE_SIZE, publicItems.length));
+
+    // Default sort is newest first; check every field on the first card.
+    const first = newestFirst[0]!;
+    const card = cards(page).first();
+    await expect(card.getByRole('heading', { level: 3 })).toHaveText(first.title);
+    await expect(card).toContainText(first.summary.slice(0, 40));
+    await expect(card).toContainText(first.category);
+    await expect(card).toContainText(first.contentOwner);
+    await expect(card.locator(`time[datetime="${first.publishedDate}"]`)).toBeVisible();
+
+    // A seeded item with a featured image shows it with the API's alt text.
+    const withImage = newestFirst.slice(0, PAGE_SIZE).find((i) => i.featuredImage)!;
+    await expect(page.getByRole('img', { name: withImage.featuredImage!.alt })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test('[AC-S09-02] searching the seed keyword shows the expected count and puts q in the URL', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await search(page, keyword);
+    await expect(page).toHaveURL(new RegExp(`[?&]q=${keyword}`));
+    await expect(resultCount(page)).toContainText(
+      `${seed.searchFixtures.expected.anonymous} results`,
+    );
+    const expected = publicItems.filter((i) => matches(i, keyword)).map((i) => i.title);
+    await expect(cardTitles(page)).toHaveText(
+      newestFirst.filter((i) => expected.includes(i.title)).map((i) => i.title),
+    );
+  });
+
+  test('[AC-S09-03] a search with no results shows a helpful empty state', async ({ page }) => {
+    await page.goto(`/?q=${noResultsKeyword}`);
+    await expect(resultCount(page)).toContainText('0 results');
+    await expect(
+      page.getByRole('heading', { name: `No content matches “${noResultsKeyword}”` }),
+    ).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.getByRole('link', { name: 'Clear search', exact: true }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(resultCount(page)).toContainText(`${publicItems.length} results`);
+  });
+
+  test('[AC-S09-04] the category filter narrows results, keeps q, and clears back', async ({
+    page,
+  }) => {
+    const research = categoryId('Research');
+    await page.goto(`/?q=${keyword}`);
+    await page.getByLabel('Category').selectOption({ label: 'Research' });
+    await page.getByRole('button', { name: 'Search' }).click();
+    await expect(page).toHaveURL(new RegExp(`q=${keyword}`));
+    await expect(page).toHaveURL(new RegExp(`category=${research}`));
+    const expected = newestFirst.filter((i) => i.category === 'Research' && matches(i, keyword));
+    await expect(resultCount(page)).toContainText(
+      `${expected.length} ${expected.length === 1 ? 'result' : 'results'}`,
+    );
+    await expect(cardTitles(page)).toHaveText(expected.map((i) => i.title));
+
+    // Clearing the filter keeps the keyword.
+    await page.getByLabel('Category').selectOption({ label: 'All categories' });
+    await page.getByRole('button', { name: 'Search' }).click();
+    await expect(resultCount(page)).toContainText(
+      `${seed.searchFixtures.expected.anonymous} results`,
+    );
+
+    // A category on its own, then cleared: back to the full list.
+    await page.goto(`/?category=${research}`);
+    const inResearch = publicItems.filter((i) => i.category === 'Research');
+    await expect(resultCount(page)).toContainText(`${inResearch.length} results`);
+    await page.getByRole('link', { name: 'Clear search and filters' }).click();
+    await expect(resultCount(page)).toContainText(`${publicItems.length} results`);
+  });
+
+  test('[AC-S09-05] pagination moves between pages and marks the current page', async ({
+    page,
+  }) => {
+    test.skip(publicItems.length <= PAGE_SIZE, 'seed fits on one page');
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Pagination' });
+    await expect(nav.locator('[aria-current="page"]')).toHaveText(/1/);
+    await nav.getByRole('link', { name: 'Next page' }).click();
+    await expect(page).toHaveURL(/[?&]page=2/);
+    await expect(nav.locator('[aria-current="page"]')).toHaveText(/2/);
+    await expect(cardTitles(page)).toHaveText(
+      newestFirst.slice(PAGE_SIZE, PAGE_SIZE * 2).map((i) => i.title),
+    );
+    await nav.getByRole('link', { name: 'Page 1' }).click();
+    await expect(nav.locator('[aria-current="page"]')).toHaveText(/1/);
+  });
+
+  test('[AC-S09-05] search, filter and pagination work with JavaScript disabled', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.getByLabel('Search', { exact: true }).fill(keyword);
+    await page.getByLabel('Category').selectOption({ label: 'Research' });
+    await page.getByRole('button', { name: 'Search' }).click();
+    await expect(page).toHaveURL(new RegExp(`q=${keyword}&category=${categoryId('Research')}`));
+    await expect(cardTitles(page)).toHaveText(
+      newestFirst
+        .filter((i) => i.category === 'Research' && matches(i, keyword))
+        .map((i) => i.title),
+    );
+
+    if (publicItems.length > PAGE_SIZE) {
+      await page.goto('/');
+      await page
+        .getByRole('navigation', { name: 'Pagination' })
+        .getByRole('link', { name: 'Next page' })
+        .click();
+      await expect(page).toHaveURL(/[?&]page=2/);
+      await expect(page.locator('[aria-current="page"]')).toHaveText(/2/);
+    }
+    await context.close();
+  });
+
+  test('[AC-S09-06] the detail page shows body, image, tags and last-updated date', async ({
+    page,
+  }) => {
+    // An item on the first page, so the journey starts from the listing.
+    const item = newestFirst.slice(0, PAGE_SIZE).find((i) => i.featuredImage && i.tags.length)!;
+    await page.goto('/');
+    await page.getByRole('link', { name: item.title }).click();
+    await expect(page).toHaveURL(new RegExp(`/knowledge/${item.uuid}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(item.title);
+    await expect(page.getByRole('img', { name: item.featuredImage!.alt })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Background' })).toBeVisible();
+    const tags = page.getByRole('complementary').getByRole('listitem');
+    await expect(tags).toHaveText(item.tags);
+    await expect(page.locator('dt', { hasText: 'Last updated' })).toBeVisible();
+    await expect(page.locator('dd time[datetime]').last()).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test('[AC-S09-06] the detail page links the supporting PDF', async ({ page }) => {
+    const item = publicItems.find((i) => i.supportingDocument)!;
+    await page.goto(`/knowledge/${item.uuid}`);
+    const download = page.getByRole('link', { name: /^Download .+\.pdf/ });
+    await expect(download).toHaveAttribute('href', /\/api\/v1\/files\//);
+  });
+
+  test('[AC-S09-08] a missing id shows the 404 page with status 404', async ({ page }) => {
+    const response = await page.goto('/knowledge/00000000-0000-4000-8000-000000000000');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test('[AC-S09-09] skip link and landmarks are in place', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await expect(skip).toBeFocused();
+    await skip.press('Enter');
+    await expect(page.locator('main#main-content')).toBeFocused();
+    await expect(page.getByRole('banner')).toHaveCount(1);
+    await expect(page.getByRole('contentinfo')).toHaveCount(1);
+    await expect(page.getByRole('search')).toHaveCount(1);
+    await expectNoA11yViolations(page);
+  });
+});
