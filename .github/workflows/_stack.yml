@@ -36,6 +36,7 @@ jobs:
           for tar in "${{ runner.temp }}"/images/*/image.tar; do docker load --input "$tar"; done
           docker image ls --filter "reference=ghcr.io/${{ github.repository }}/*"
       - name: Start the stack (.env.example defaults only)
+        id: stack
         run: |
           cp .env.example .env
           sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=${IMAGE_TAG}/" .env
@@ -45,8 +46,28 @@ jobs:
         run: make test-integration
       - name: Smoke
         run: make smoke
-      - name: E2E and accessibility
+      - name: E2E (journeys, with axe on the pages they visit)
         run: make test-e2e
+      # D36: its own step and report, and it runs even when E2E failed.
+      - name: Accessibility (axe on every page and state, keyboard checks)
+        id: a11y
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        run: make test-a11y
+      - name: Accessibility report in the run summary
+        if: ${{ !cancelled() && steps.a11y.outcome != 'skipped' && hashFiles('tests/a11y-report/report.md') != '' }}
+        run: |
+          { echo '## Accessibility'; echo; cat tests/a11y-report/report.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the accessibility report
+        if: ${{ !cancelled() && steps.a11y.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: accessibility-report
+          path: |
+            tests/a11y-report/report.md
+            tests/a11y-report/report.json
+            tests/playwright-report/a11y/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Persistence across down and up (slow)
         run: make test-persistence
       - name: Collect logs
