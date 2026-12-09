@@ -21,7 +21,7 @@ accessibility is built in and checked.
 |---|---|---|
 | **Visitor** (anonymous) | Find and read public content | Home → search or filter → result count → detail → PDF download |
 | **Reader** (signed in) | Also read restricted content | Restricted item → "Sign in to view this content" → sign in → back to the item |
-| **Editor** | Publish and maintain content | Sign in → *Manage content* (drafts included) → create or edit → save → item with a "Saved" notice |
+| **Editor** | Publish and maintain content | Sign in → *Manage content* (filter by status, search) → create or edit → *Save draft* or *Publish* → item with a confirmation saying who can read it, and links back to *Manage content*, *Edit again* or *Create another item* |
 | **Administrator** | Configure the CMS | Works in Drupal's admin UI. The frontend refuses admin sign-ins and points to the CMS |
 
 Each journey is a Playwright test (E2E-01 to E2E-07 in the
@@ -47,8 +47,11 @@ framework.
 | Reader on an editor page | "You do not have access to this page", with who to ask | 403 |
 | CMS down | "Content is temporarily unavailable", with `Retry-After` | 503 |
 | Form errors | An error summary that takes focus and links to each field, plus inline messages | 422 from the API |
+| Editing | The submit button names the outcome (*Save draft*, *Publish*, *Save changes*) and changes with the status. Leaving with unsaved changes asks first. The summary counts its characters | |
 | Saving | The submit button shows it is busy and can't be pressed twice | |
-| Saved | Full reload of the item with "Saved. This is how the content looks now." | 201 / 200 |
+| Saved | Full reload of the item with a confirmation that takes focus: what happened (*Published*, *Saved as draft*, *Changes published*, *Draft saved*), who can read it, and where to go next | 201 / 200 |
+| Editor viewing an item | A bar above the item says who can open it: *Draft* (editors only), *Signed-in only*, or *Published* (everyone), with *Edit* | 200 |
+| Dashboard filter with no match | "Nothing matches …", with *Clear search* and *Create content* | 200 |
 
 <div class="ux-gallery">
   <figure><img src="../screenshots/ux-empty-search.png" alt="No results: what to try next" loading="lazy" /><figcaption>No results: what to try next</figcaption></figure>
