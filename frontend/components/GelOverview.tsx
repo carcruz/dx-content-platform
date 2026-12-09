@@ -93,7 +93,7 @@ export function GelOverview({ overview }: { overview: Overview }) {
               </li>
             ))}
           </ol>
-          <ul className="kh-gel__lanes" aria-label="Lanes, one per category">
+          <ul className="kh-gel__lanes" aria-label="Lanes">
             {overview.lanes.map((lane, i) => (
               <li
                 key={lane.category.id}

@@ -203,7 +203,7 @@ test.describe('E2E-01 browse as anonymous', () => {
     // An item on the first page, so the journey starts from the listing.
     const item = newestFirst.slice(0, PAGE_SIZE).find((i) => i.featuredImage && i.tags.length)!;
     await page.goto('/');
-    await page.getByRole('link', { name: item.title }).click();
+    await page.getByRole('link', { name: item.title, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/knowledge/${item.uuid}$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(item.title);
     await expect(page.getByRole('img', { name: item.featuredImage!.alt })).toBeVisible();
