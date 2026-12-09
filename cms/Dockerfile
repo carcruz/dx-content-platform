@@ -19,6 +19,7 @@ FROM ${PHP_IMAGE} AS ext-build
 # apt version would break on every security update (hence DL3008 ignored).
 # hadolint ignore=DL3008
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
       libfreetype6-dev libicu-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev \
  && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
@@ -35,6 +36,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # space-separated package list, so it is word-split on purpose (SC2086).
 # hadolint ignore=DL3008,SC2086
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
       libfreetype6 libicu76 libjpeg62-turbo libpng16-16t64 libwebp7 libzip5 mariadb-client \
  && apt-get purge -y --auto-remove ${PHPIZE_DEPS} \
