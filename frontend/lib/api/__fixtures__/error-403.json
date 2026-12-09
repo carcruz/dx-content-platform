@@ -1,0 +1,17 @@
+{
+  "jsonapi": { "version": "1.0" },
+  "errors": [
+    {
+      "title": "Forbidden",
+      "status": "403",
+      "detail": "The current user is not allowed to GET the selected resource.",
+      "links": {
+        "info": { "href": "https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.4" },
+        "via": {
+          "href": "http://cms:8080/jsonapi/node/knowledge_content/77b6d4b0-c9cb-515e-b91d-c92bb623b294"
+        }
+      },
+      "source": { "pointer": "/data" }
+    }
+  ]
+}

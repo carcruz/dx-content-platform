@@ -1,0 +1,21 @@
+{
+  "jsonapi": { "version": "1.0" },
+  "data": {
+    "type": "file--file",
+    "id": "6d1e9a40-2c3b-4b8f-a0de-7f3c2b1a9e55",
+    "attributes": {
+      "drupal_internal__fid": 14,
+      "langcode": "en",
+      "filename": "guidance-3.pdf",
+      "uri": {
+        "value": "private://knowledge/docs/guidance-3.pdf",
+        "url": "/system/files/knowledge/docs/guidance-3.pdf"
+      },
+      "filemime": "application/pdf",
+      "filesize": 18342,
+      "status": true,
+      "created": "2026-12-09T09:12:03+00:00",
+      "changed": "2026-12-09T09:12:03+00:00"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "jsonapi": {
+    "version": "1.0",
+    "meta": { "links": { "self": { "href": "http://jsonapi.org/format/1.0/" } } }
+  },
+  "data": {
+    "type": "node--knowledge_content",
+    "id": "117301c6-71f0-5313-9837-99db2a0d65e3",
+    "links": {
+      "self": {
+        "href": "http://cms:8080/jsonapi/node/knowledge_content/117301c6-71f0-5313-9837-99db2a0d65e3?resourceVersion=id%3A37"
+      }
+    },
+    "attributes": {
+      "drupal_internal__nid": 19,
+      "drupal_internal__vid": 37,
+      "langcode": "en",
+      "revision_timestamp": "2026-12-09T09:12:03+00:00",
+      "status": true,
+      "title": "Handling human data: compliance checklist",
+      "created": "2026-12-09T09:12:03+00:00",
+      "changed": "2026-11-02T10:31:00+00:00",
+      "promote": false,
+      "sticky": false,
+      "default_langcode": true,
+      "revision_translation_affected": true,
+      "moderation_state": "published",
+      "path": { "alias": null, "pid": null, "langcode": "en" },
+      "body": {
+        "value": "<p>Read this first.</p><script>alert('xss')</script><p onclick=\"steal()\">Steps</p><a href=\"javascript:alert(1)\">bad link</a><a href=\"https://www.ebi.ac.uk/\" target=\"_blank\">EMBL-EBI</a><img src=\"/sites/default/files/inline-images/diagram.png\" alt=\"Diagram\" onerror=\"steal()\"><iframe src=\"https://evil.example\"></iframe>",
+        "format": "basic_html",
+        "processed": "<p>Read this first.</p><script>alert('xss')</script><p onclick=\"steal()\">Steps</p><a href=\"javascript:alert(1)\">bad link</a><a href=\"https://www.ebi.ac.uk/\" target=\"_blank\">EMBL-EBI</a><img src=\"/sites/default/files/inline-images/diagram.png\" alt=\"Diagram\" onerror=\"steal()\"><iframe src=\"https://evil.example\"></iframe>",
+        "summary": ""
+      },
+      "field_access_level": "restricted",
+      "field_content_owner": "Data Protection Office",
+      "field_published_date": "2026-05-19",
+      "field_summary": {
+        "value": "What to check before you submit or reuse human data.",
+        "format": null,
+        "processed": "<p>What to check before you submit or reuse human data.</p>\n"
+      }
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "0b6c5d2c-4a7e-4c2e-9d65-1f2e3d4c5b6a",
+          "meta": { "drupal_internal__target_id": "knowledge_content" }
+        }
+      },
+      "uid": {
+        "data": {
+          "type": "user--user",
+          "id": "5c7a1c55-6c7c-4a1c-8b0b-1c4e9a9f0d11",
+          "meta": { "drupal_internal__target_id": 3 }
+        }
+      },
+      "field_category": {
+        "data": {
+          "type": "taxonomy_term--category",
+          "id": "debf5204-0e37-5a9d-9816-63812e14b73b",
+          "meta": { "drupal_internal__target_id": 5 }
+        }
+      },
+      "field_featured_image": { "data": null },
+      "field_supporting_document": {
+        "data": {
+          "type": "file--file",
+          "id": "6d1e9a40-2c3b-4b8f-a0de-7f3c2b1a9e55",
+          "meta": { "display": true, "description": "", "drupal_internal__target_id": 14 }
+        }
+      },
+      "field_tags": {
+        "data": [
+          {
+            "type": "taxonomy_term--tags",
+            "id": "c3a9e4f2-8d1b-4c6a-b5e7-0a2f1d3c4b01",
+            "meta": { "drupal_internal__target_id": 40 }
+          },
+          {
+            "type": "taxonomy_term--tags",
+            "id": "c3a9e4f2-8d1b-4c6a-b5e7-0a2f1d3c4b02",
+            "meta": { "drupal_internal__target_id": 41 }
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "taxonomy_term--category",
+      "id": "debf5204-0e37-5a9d-9816-63812e14b73b",
+      "attributes": { "drupal_internal__tid": 5, "name": "Guidance", "status": true }
+    },
+    {
+      "type": "taxonomy_term--tags",
+      "id": "c3a9e4f2-8d1b-4c6a-b5e7-0a2f1d3c4b01",
+      "attributes": { "drupal_internal__tid": 40, "name": "human data", "status": true }
+    },
+    {
+      "type": "taxonomy_term--tags",
+      "id": "c3a9e4f2-8d1b-4c6a-b5e7-0a2f1d3c4b02",
+      "attributes": { "drupal_internal__tid": 41, "name": "compliance", "status": true }
+    },
+    {
+      "type": "file--file",
+      "id": "6d1e9a40-2c3b-4b8f-a0de-7f3c2b1a9e55",
+      "attributes": {
+        "drupal_internal__fid": 14,
+        "langcode": "en",
+        "filename": "guidance-3.pdf",
+        "uri": {
+          "value": "private://knowledge/docs/guidance-3.pdf",
+          "url": "/system/files/knowledge/docs/guidance-3.pdf"
+        },
+        "filemime": "application/pdf",
+        "filesize": 18342,
+        "status": true,
+        "created": "2026-12-09T09:12:03+00:00",
+        "changed": "2026-12-09T09:12:03+00:00"
+      }
+    }
+  ],
+  "links": {
+    "self": {
+      "href": "http://cms:8080/jsonapi/node/knowledge_content/117301c6-71f0-5313-9837-99db2a0d65e3"
+    }
+  }
+}

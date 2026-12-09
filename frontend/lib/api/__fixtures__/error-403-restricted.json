@@ -1,0 +1,17 @@
+{
+  "jsonapi": { "version": "1.0" },
+  "errors": [
+    {
+      "title": "Forbidden",
+      "status": "403",
+      "detail": "The current user is not allowed to GET the selected resource. knowledge_access: restricted content requires the 'view restricted knowledge content' permission.",
+      "links": {
+        "info": { "href": "https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.4" },
+        "via": {
+          "href": "http://cms:8080/jsonapi/node/knowledge_content/089bce7f-664a-53c2-8983-fb9837703bad"
+        }
+      },
+      "source": { "pointer": "/data" }
+    }
+  ]
+}

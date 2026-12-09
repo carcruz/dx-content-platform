@@ -1,0 +1,232 @@
+{
+  "jsonapi": {
+    "version": "1.0",
+    "meta": { "links": { "self": { "href": "http://jsonapi.org/format/1.0/" } } }
+  },
+  "data": [
+    {
+      "type": "node--knowledge_content",
+      "id": "8e5b3011-42a1-53e5-9859-af64d1335ba7",
+      "links": {
+        "self": {
+          "href": "http://cms:8080/jsonapi/node/knowledge_content/8e5b3011-42a1-53e5-9859-af64d1335ba7?resourceVersion=id%3A41"
+        }
+      },
+      "attributes": {
+        "drupal_internal__nid": 21,
+        "drupal_internal__vid": 41,
+        "langcode": "en",
+        "revision_timestamp": "2026-12-09T09:12:03+00:00",
+        "status": true,
+        "title": "Service usage report: third quarter",
+        "created": "2026-12-09T09:12:03+00:00",
+        "changed": "2026-12-09T09:12:03+00:00",
+        "promote": false,
+        "sticky": false,
+        "default_langcode": true,
+        "revision_translation_affected": true,
+        "moderation_state": "published",
+        "path": { "alias": null, "pid": null, "langcode": "en" },
+        "body": {
+          "value": "<p>Usage figures for the third quarter.</p>",
+          "format": "basic_html",
+          "processed": "<p>Usage figures for the third quarter.</p>",
+          "summary": ""
+        },
+        "field_access_level": "public",
+        "field_content_owner": "Service Analytics",
+        "field_published_date": "2026-07-31",
+        "field_summary": {
+          "value": "Usage figures for the third quarter, by service and region.",
+          "format": null,
+          "processed": "<p>Usage figures for the third quarter, by service and region.</p>\n"
+        }
+      },
+      "relationships": {
+        "node_type": {
+          "data": {
+            "type": "node_type--node_type",
+            "id": "0b6c5d2c-4a7e-4c2e-9d65-1f2e3d4c5b6a",
+            "meta": { "drupal_internal__target_id": "knowledge_content" }
+          }
+        },
+        "uid": {
+          "data": {
+            "type": "user--user",
+            "id": "5c7a1c55-6c7c-4a1c-8b0b-1c4e9a9f0d11",
+            "meta": { "drupal_internal__target_id": 3 }
+          }
+        },
+        "field_category": {
+          "data": {
+            "type": "taxonomy_term--category",
+            "id": "043e51d4-9c66-5ef4-85dc-b8b380086692",
+            "meta": { "drupal_internal__target_id": 6 }
+          }
+        },
+        "field_featured_image": {
+          "data": {
+            "type": "file--file",
+            "id": "0f2b1a3c-77a4-4a87-9b8e-3b8e2a1c4d01",
+            "meta": {
+              "alt": "Bar chart of service usage by quarter",
+              "title": "",
+              "width": 1200,
+              "height": 630,
+              "drupal_internal__target_id": 9
+            }
+          }
+        },
+        "field_supporting_document": { "data": null },
+        "field_tags": {
+          "data": [
+            {
+              "type": "taxonomy_term--tags",
+              "id": "a1d0c6e8-3b1f-4f43-9a3e-2b7f6c1d0e01",
+              "meta": { "drupal_internal__target_id": 31 }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "node--knowledge_content",
+      "id": "089bce7f-664a-53c2-8983-fb9837703bad",
+      "links": {
+        "self": {
+          "href": "http://cms:8080/jsonapi/node/knowledge_content/089bce7f-664a-53c2-8983-fb9837703bad?resourceVersion=id%3A12"
+        }
+      },
+      "attributes": {
+        "drupal_internal__nid": 7,
+        "drupal_internal__vid": 12,
+        "langcode": "en",
+        "revision_timestamp": "2026-12-09T09:12:01+00:00",
+        "status": true,
+        "title": "Funding partners for 2027",
+        "created": "2026-12-09T09:12:01+00:00",
+        "changed": "2026-12-09T10:31:00+00:00",
+        "promote": false,
+        "sticky": false,
+        "default_langcode": true,
+        "revision_translation_affected": true,
+        "moderation_state": "published",
+        "path": { "alias": null, "pid": null, "langcode": "en" },
+        "body": {
+          "value": "<p>Partners and funding lines.</p>",
+          "format": "basic_html",
+          "processed": "<p>Partners and funding lines.</p>",
+          "summary": ""
+        },
+        "field_access_level": "restricted",
+        "field_content_owner": "Partnerships Office",
+        "field_published_date": "2026-04-27",
+        "field_summary": {
+          "value": "Who funds the service next year, and how.",
+          "format": null,
+          "processed": "<p>Who funds the service next year, and how.</p>\n"
+        }
+      },
+      "relationships": {
+        "node_type": {
+          "data": {
+            "type": "node_type--node_type",
+            "id": "0b6c5d2c-4a7e-4c2e-9d65-1f2e3d4c5b6a",
+            "meta": { "drupal_internal__target_id": "knowledge_content" }
+          }
+        },
+        "uid": {
+          "data": {
+            "type": "user--user",
+            "id": "5c7a1c55-6c7c-4a1c-8b0b-1c4e9a9f0d11",
+            "meta": { "drupal_internal__target_id": 3 }
+          }
+        },
+        "field_category": {
+          "data": {
+            "type": "taxonomy_term--category",
+            "id": "7dff68a0-5ec2-5983-8117-48e56dc8ed98",
+            "meta": { "drupal_internal__target_id": 2 }
+          }
+        },
+        "field_featured_image": { "data": null },
+        "field_supporting_document": { "data": null },
+        "field_tags": { "data": [] }
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "taxonomy_term--category",
+      "id": "043e51d4-9c66-5ef4-85dc-b8b380086692",
+      "links": {
+        "self": {
+          "href": "http://cms:8080/jsonapi/taxonomy_term/category/043e51d4-9c66-5ef4-85dc-b8b380086692"
+        }
+      },
+      "attributes": {
+        "drupal_internal__tid": 6,
+        "langcode": "en",
+        "status": true,
+        "name": "Reports",
+        "description": null,
+        "weight": 0,
+        "changed": "2026-12-09T09:11:58+00:00",
+        "default_langcode": true,
+        "path": { "alias": null, "pid": null, "langcode": "en" }
+      }
+    },
+    {
+      "type": "taxonomy_term--category",
+      "id": "7dff68a0-5ec2-5983-8117-48e56dc8ed98",
+      "links": {
+        "self": {
+          "href": "http://cms:8080/jsonapi/taxonomy_term/category/7dff68a0-5ec2-5983-8117-48e56dc8ed98"
+        }
+      },
+      "attributes": {
+        "drupal_internal__tid": 2,
+        "langcode": "en",
+        "status": true,
+        "name": "News",
+        "description": null,
+        "weight": 0,
+        "changed": "2026-12-09T09:11:58+00:00",
+        "default_langcode": true,
+        "path": { "alias": null, "pid": null, "langcode": "en" }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "0f2b1a3c-77a4-4a87-9b8e-3b8e2a1c4d01",
+      "links": {
+        "self": {
+          "href": "http://cms:8080/jsonapi/file/file/0f2b1a3c-77a4-4a87-9b8e-3b8e2a1c4d01"
+        }
+      },
+      "attributes": {
+        "drupal_internal__fid": 9,
+        "langcode": "en",
+        "filename": "reports-1.png",
+        "uri": {
+          "value": "public://knowledge/images/reports-1.png",
+          "url": "/sites/default/files/knowledge/images/reports-1.png"
+        },
+        "filemime": "image/png",
+        "filesize": 48211,
+        "status": true,
+        "created": "2026-12-09T09:12:03+00:00",
+        "changed": "2026-12-09T09:12:03+00:00"
+      }
+    }
+  ],
+  "meta": { "count": 12 },
+  "links": {
+    "next": {
+      "href": "http://cms:8080/jsonapi/node/knowledge_content?page%5Boffset%5D=2&page%5Blimit%5D=2"
+    },
+    "self": {
+      "href": "http://cms:8080/jsonapi/node/knowledge_content?page%5Boffset%5D=0&page%5Blimit%5D=2"
+    }
+  }
+}
