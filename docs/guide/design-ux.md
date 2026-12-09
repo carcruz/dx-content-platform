@@ -82,7 +82,7 @@ framework.
 | Search | A `role="search"` landmark with a labelled keyword field and category select |
 | Pagination | `nav` labelled "Pagination", the current page marked `aria-current`, and visually hidden text ("Page 2") |
 | Target size | Radio buttons are 24 px, meeting WCAG 2.2's 2.5.8 target size |
-| Images | Alt text is required on upload. Decorative icons are `aria-hidden` |
+| Images | Alt text is required on upload and shown on the detail page. On listing cards the image is decorative (`alt=""`): the linked title already names the item. Decorative icons are `aria-hidden` |
 
 **How it's checked:**
 - **axe-core runs on every page visited in the E2E suite.** Any serious or critical violation
@@ -97,7 +97,6 @@ framework.
 - **Body editing is a plain HTML text area.** An accessible rich-text editor was out of reach
   for the deadline ([D29](../decisions.md#d29--editor-ui-real-403-via-forbidden-session-handled-before-rendering-accepted)).
 - **Alt text** can only be changed together with a new image upload (D29).
-- **A few pixels of horizontal overflow** at some widths (desktop and mobile).
 - **No user research or usability testing**: the journeys come from the brief's roles, not
   from observed users.
 - **No visual regression tests.** Layer 7 of the testing strategy was optional and not built.
