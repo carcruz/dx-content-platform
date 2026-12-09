@@ -1,0 +1,6 @@
+# hadolint configuration (spec S12). CI fails on warnings and errors.
+failure-threshold: warning
+ignored:
+  # DL3025 flags shell-form CMD. Our shell-form CMDs are HEALTHCHECK probes, which need
+  # a shell for `|| exit 1`; the runtime CMD of each image uses JSON (exec) form.
+  - DL3025
