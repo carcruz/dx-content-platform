@@ -1,19 +1,22 @@
 openapi: 3.1.0
 info:
   title: Knowledge Hub API
-  version: 1.0.0-draft
+  version: 1.0.0
   summary: Versioned content API for every channel (websites, apps, integrations).
   description: |
     Public contract of the Knowledge Hub platform, served by the Next.js
-    backend-for-frontend at `/api/v1`. Drupal JSON:API stays internal.
+    backend-for-frontend at `/api/v1`. Drupal's own JSON:API is not part of this
+    contract and may change with the content model.
 
     **Authentication**
-    - Browser clients: `POST /auth/login` sets an encrypted, httpOnly session
-      cookie. Tokens never reach the browser.
+    - Browser clients: `POST /auth/login` sets an encrypted `HttpOnly` session
+      cookie. The OAuth tokens inside it are encrypted with a server-side key:
+      browser JavaScript cannot read them and the browser cannot use them.
     - Other channels: send `Authorization: Bearer <token>` obtained from the
       CMS OAuth server with your own client. Access rules are identical.
     - Cookie-authenticated writes must carry the frontend's own `Origin`
-      header (CSRF defence); bearer requests need no `Origin`.
+      header (CSRF defence); bearer requests need no `Origin`. Login refuses a
+      foreign `Origin` and accepts none, so non-browser clients can sign in.
 
     **Access** is enforced by the CMS (node access grants). Anonymous callers
     see public published content; readers also see restricted content; editors
