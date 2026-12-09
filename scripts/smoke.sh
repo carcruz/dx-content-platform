@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Quick end-to-end health check of a running stack (testing-strategy.md, layer 8).
 # Exits non-zero on the first failure, with a readable message.
-# Extended by later specs: per-role API calls (S07), dashboards by UID (S11).
+# Extended by later specs: per-role API calls (S07).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ -f .env ]] && set -a && source .env && set +a
@@ -39,10 +39,54 @@ while :; do
   sleep 3
 done
 pass "all prometheus targets up"
-probes="$(curl -s "$PROM/api/v1/query" --data-urlencode 'query=probe_success == 0' | jq -r '.data.result[].metric.instance')"
-[[ -z "$probes" ]] && pass "all blackbox probes succeeding" || fail "failing probes: $probes"
+# Synthetic probes (S11). probe_platform must always pass. probe_user_paths covers
+# /api/v1 and needs the API lane (S07) and Drupal (S02-S05); which of its probes are
+# enforced is decided by SMOKE_USER_PATHS:
+#   1     enforce every user-path probe
+#   0     skip them all
+#   auto  (default) enforce a probe once the route it targets exists in the source tree:
+#           api_list             <- frontend/app/api/v1/knowledge/route.ts
+#           api_restricted_guard <- frontend/app/api/v1/knowledge/[id]/route.ts
+required_probes="cms_health frontend_ready home_page"
+user_path_probe_route() {
+  case "$1" in
+    api_list) echo "frontend/app/api/v1/knowledge/route.ts" ;;
+    api_restricted_guard) echo "frontend/app/api/v1/knowledge/[id]/route.ts" ;;
+  esac
+}
+for probe in api_list api_restricted_guard; do
+  case "${SMOKE_USER_PATHS:-auto}" in
+    1) required_probes+=" $probe" ;;
+    0) echo "  skip $probe (SMOKE_USER_PATHS=0)" ;;
+    *) if [[ -f "$(user_path_probe_route "$probe")" ]]; then required_probes+=" $probe"
+       else echo "  skip $probe (route $(user_path_probe_route "$probe") not built yet)"; fi ;;
+  esac
+done
+probe_regex="$(tr ' ' '|' <<<"$required_probes")"
+deadline=$((SECONDS + WAIT_SECONDS))
+while :; do
+  # Every required probe must have reported, and succeeded, at least once.
+  bad="$(curl -s "$PROM/api/v1/query" --data-urlencode "query=probe_success{probe=~\"$probe_regex\"}" \
+    | jq -r --arg want "$required_probes" '
+        ($want | split(" ")) as $w
+        | [.data.result[] | select(.value[1] == "1") | .metric.probe] as $ok
+        | $w - $ok | join(" ")')"
+  [[ -z "$bad" ]] && break
+  (( SECONDS > deadline )) && fail "probes not succeeding after ${WAIT_SECONDS}s: $bad"
+  sleep 3
+done
+pass "blackbox probes succeeding: $required_probes"
+
 expect_status "$GRAFANA/api/health" 200 "grafana health"
-ds="$(curl -s -u "${GRAFANA_ADMIN_USER}:${GRAFANA_ADMIN_PASSWORD}" "$GRAFANA/api/datasources/uid/prometheus" | jq -r '.uid // empty')"
+grafana_get() { curl -s -u "${GRAFANA_ADMIN_USER}:${GRAFANA_ADMIN_PASSWORD}" "$GRAFANA$1"; }
+ds="$(grafana_get /api/datasources/uid/prometheus | jq -r '.uid // empty')"
 [[ "$ds" == "prometheus" ]] && pass "grafana prometheus datasource provisioned" || fail "grafana datasource 'prometheus' missing"
+for uid in platform-overview api-red containers; do
+  title="$(grafana_get "/api/dashboards/uid/$uid" | jq -r '.dashboard.title // empty')"
+  [[ -n "$title" ]] && pass "grafana dashboard $uid ($title)" || fail "grafana dashboard $uid missing"
+done
+home="$(grafana_get /api/dashboards/home | jq -r '.dashboard.uid // empty')"
+[[ "$home" == "platform-overview" ]] && pass "grafana home dashboard is platform-overview" \
+  || fail "grafana home dashboard is '${home}', expected platform-overview"
 
 echo "Smoke test passed"
