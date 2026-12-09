@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { KnowledgeSummary } from '@/lib/api/types';
+import { CategoryArt } from './CategoryArt';
 import { FormattedDate } from './FormattedDate';
 import { StatusBadges } from './StatusBadges';
 
@@ -23,11 +24,7 @@ export function KnowledgeCard({ item }: { item: KnowledgeSummary }) {
           className="vf-card__image kh-card__image"
         />
       ) : (
-        <div
-          className="kh-card__placeholder"
-          data-category={item.category.name}
-          aria-hidden="true"
-        />
+        <CategoryArt category={item.category.name} className="kh-card__placeholder" />
       )}
       <div className="vf-card__content | vf-stack vf-stack--400">
         <p className="kh-card__eyebrow">
