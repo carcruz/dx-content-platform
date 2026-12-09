@@ -243,6 +243,12 @@ describe('listKnowledge', () => {
     expect(Date.now() - started).toBeLessThan(1000);
   });
 
+  it('a missing collection route (CMS not installed) is 503, not 404', async () => {
+    mockCms(on(NODES, { status: 404, body: notFoundDoc }));
+    const err = await rejection(listKnowledge({}, anonymous));
+    expect([err.status, err.code]).toEqual([503, 'upstream_unavailable']);
+  });
+
   it('a CMS 5xx is 503; an invalid token (CMS 401) is 401', async () => {
     mockCms(on(NODES, { status: 500, body: 'boom' }));
     expect((await rejection(listKnowledge({}, anonymous))).status).toBe(503);

@@ -4,13 +4,33 @@
 import { isEditor, rolesFor } from './auth';
 import { cmsPublicUrl } from './config';
 import { jsonApiGet } from './drupal';
-import { ApiError, forbiddenOnItem, notFound, toApiError, UpstreamError } from './errors';
+import {
+  ApiError,
+  forbiddenOnItem,
+  notFound,
+  toApiError,
+  upstreamUnavailable,
+  UpstreamError,
+} from './errors';
 import type { KnowledgeNode, TermResource } from './jsonapi';
 import { indexIncluded, mapDetail, mapSummary, mapTerm } from './mappers';
 import { parseId, parseKnowledgeQuery, type ParsedKnowledgeQuery } from './schemas';
 import type { Auth, KnowledgeDetail, KnowledgeList, KnowledgeQuery, Term } from './types';
 
 const NODES = '/jsonapi/node/knowledge_content';
+
+/**
+ * GET a JSON:API collection. A collection route always exists in a correctly installed
+ * CMS, so a 404 there means the CMS is not (yet) usable: 503, not "content not found".
+ */
+async function collection<D>(path: string, auth?: Auth) {
+  try {
+    return await jsonApiGet<D>(path, auth);
+  } catch (err) {
+    if (err instanceof UpstreamError && err.status === 404) throw upstreamUnavailable();
+    throw err;
+  }
+}
 
 /** The public functions below only ever reject with ApiError (pages rely on it). */
 async function asApiError<T>(work: () => Promise<T>): Promise<T> {
@@ -94,7 +114,7 @@ async function countMatching(filters: URLSearchParams, auth: Auth): Promise<numb
     p.set('fields[node--knowledge_content]', 'drupal_internal__nid');
     p.set('page[offset]', String(offset));
     p.set('page[limit]', String(MAX_JSONAPI_PAGE));
-    const doc = await jsonApiGet<KnowledgeNode[]>(`${NODES}?${p}`, auth);
+    const doc = await collection<KnowledgeNode[]>(`${NODES}?${p}`, auth);
     total += doc.data.length;
     if (!doc.links?.next || doc.data.length === 0) return total;
   }
@@ -137,7 +157,7 @@ async function list(query: KnowledgeQuery, auth: Auth): Promise<KnowledgeList> {
   p.set('page[limit]', String(q.pageSize));
 
   const [doc] = await Promise.all([
-    jsonApiGet<KnowledgeNode[]>(`${NODES}?${p}`, auth),
+    collection<KnowledgeNode[]>(`${NODES}?${p}`, auth),
     q.category ? assertCategoryExists(q.category) : undefined,
   ]);
 
@@ -191,7 +211,7 @@ async function listTerms(vocabulary: 'category' | 'tags'): Promise<Term[]> {
       'page[offset]': String(offset),
       'page[limit]': String(MAX_JSONAPI_PAGE),
     });
-    const doc = await jsonApiGet<TermResource[]>(`/jsonapi/taxonomy_term/${vocabulary}?${p}`);
+    const doc = await collection<TermResource[]>(`/jsonapi/taxonomy_term/${vocabulary}?${p}`);
     terms.push(...doc.data.map(mapTerm));
     if (!doc.links?.next || doc.data.length === 0) return terms;
   }
