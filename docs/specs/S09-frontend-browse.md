@@ -58,4 +58,4 @@ Multi-stage: `deps` (`npm ci`), `build` (`next build`, standalone output), `runt
 - [x] Listing, detail, empty, error and 404 states.
 - [x] Component tests for the card, the pagination and the result count (unit layer).
 - [x] Dockerfile and `.dockerignore`.
-- [x] Tests: E2E-01 and E2E-02 cover AC-S09-01..08. axe for 09. Integration tests for 10 (size, non-root; hadolint runs in CI) and 11.
+- [x] Tests: E2E-01 and E2E-02 cover AC-S09-01..08. axe for 09. Integration tests for 10 (size, non-root) and 11. hadolint (v2.12.0) passes locally; the CI hadolint job belongs to S12.
