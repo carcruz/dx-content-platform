@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { repoRoot } from '../support/env.js';
+import { env, repoRoot } from '../support/env.js';
 import { compose } from './cms-support.js';
 
 // CMS checks that run in the dev tooling image (cms/Dockerfile, target "dev")
@@ -52,10 +52,11 @@ describe('CMS static and image checks', () => {
     const secretHits = run('git', [
       'grep',
       '-l',
+      '-F',
       '-e',
-      'bff-secret-local-only',
+      env.oauthClient('bff').secret,
       '-e',
-      'other-secret-local-only',
+      env.oauthClient('other').secret,
       '--',
       '.',
       ':!*.md',
