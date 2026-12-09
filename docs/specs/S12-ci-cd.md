@@ -75,10 +75,10 @@ Path filters:
 - **AC-S12-10** `IMAGE_TAG=main docker compose pull && docker compose up -d --wait` starts the stack from GHCR images, without building.
 
 ## Tasks
-- [ ] `ci.yml` (orchestrator plus `ci-ok`), `_component.yml` and `_stack.yml`; publishing gated on `main` or a tag.
-- [ ] `.gitlab-ci.yml` plus `.gitlab/ci/*.yml` with the same stages (docker:dind service, pinned).
-- [ ] `CODEOWNERS`.
+- [x] `ci.yml` (orchestrator plus `ci-ok`), `_component.yml` and `_stack.yml`; publishing gated on `main` or a tag (in `_publish.yml`, after `stack`: see D20).
+- [x] `.gitlab-ci.yml` plus `.gitlab/ci/*.yml` with the same stages (docker:dind service, pinned). Structure checked offline (`scripts/check-gitlab-ci.mjs`); never run on a GitLab runner.
+- [x] `CODEOWNERS`.
 - [ ] Coordinate with S01: an `image:` tag with `${IMAGE_TAG:-local}` next to `build:` in Compose, and OCI labels in both Dockerfiles (S02, S09).
-- [ ] Trivy config. Fail threshold as above.
-- [ ] Artifact upload on failure.
+- [x] Trivy config. Fail threshold as above.
+- [x] Artifact upload on failure.
 - [ ] Document the pipeline and the branch protection in S13.
