@@ -78,4 +78,4 @@ User names are fixed: `admin`, `editor`, `reader`.
 - [x] `docs/versions.md`: Docker, Compose, Node, PHP, Composer, Drupal and every image tag.
 - [x] `docs/openapi.yaml` v1 draft from the S07 and S08 contracts.
 - [x] Tests: `tests/integration/platform.test.ts` covering AC-S01-01..04 and 07. AC-S01-05 and 06 are checked in `make lint`.
-- [ ] AC-S01-08 (persistence across restart): needs content, so it is added with S04.
+- [x] AC-S01-08 (persistence across restart): `tests/integration/platform.slow.test.ts`, run by `make test-persistence` and in the CI stack job.

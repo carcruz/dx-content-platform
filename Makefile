@@ -5,7 +5,7 @@ SHELL := /bin/bash
 COMPOSE := docker compose
 TESTS   := tests
 
-.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e smoke test
+.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e test-persistence smoke test
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -64,9 +64,13 @@ test-e2e: ## Playwright E2E + accessibility against the running stack
 	  -v "$(CURDIR):/repo" -v /repo/$(TESTS)/node_modules -w /repo/$(TESTS) \
 	  $(PLAYWRIGHT_IMAGE) sh -c "npm ci --no-fund --no-audit --loglevel=error && npx playwright test" 
 
+# Takes the stack down and up again (named volumes kept), so it runs last.
+test-persistence: ## Data survives docker compose down && up (AC-S01-08)
+	SLOW=1 npm --prefix $(TESTS) run test:integration -- platform.slow
+
 test-stack: test-integration test-e2e ## All stack suites
 
 smoke: ## Quick health check of a running stack
 	scripts/smoke.sh
 
-test: reset lint test-unit test-stack smoke ## Full run from a clean state
+test: reset lint test-unit test-stack smoke test-persistence ## Full run from a clean state

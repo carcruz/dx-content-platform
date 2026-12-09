@@ -47,6 +47,8 @@ jobs:
         run: make smoke
       - name: E2E and accessibility
         run: make test-e2e
+      - name: Persistence across down and up (slow)
+        run: make test-persistence
       - name: Collect logs
         if: failure()
         run: |
