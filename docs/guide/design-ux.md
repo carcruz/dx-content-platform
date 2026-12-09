@@ -57,6 +57,7 @@ framework.
   <figure><img src="../screenshots/ux-forbidden.png" alt="Reader on an editor page: 403" loading="lazy" /><figcaption>Reader on an editor page: 403</figcaption></figure>
   <figure><img src="../screenshots/ux-editor-dashboard.png" alt="Editor dashboard: every item, drafts included" loading="lazy" /><figcaption>Editor dashboard: every item, drafts included</figcaption></figure>
   <figure><img src="../screenshots/ux-mobile-results.png" alt="Search results on a phone" loading="lazy" /><figcaption>Search results on a phone</figcaption></figure>
+  <figure><img src="../screenshots/ux-api-docs.png" alt="API reference at /api-docs" loading="lazy" /><figcaption>API reference at /api-docs, built from the OpenAPI document</figcaption></figure>
 </div>
 
 ## Content design

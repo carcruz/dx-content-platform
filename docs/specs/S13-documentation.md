@@ -6,7 +6,7 @@
 A reviewer can clone, run, log in, explore and understand every decision without asking anyone.
 
 ## Owns
-`README.md`, `docs/architecture.md` (Mermaid diagrams), `docs/decisions.md` (final pass), the `/api-docs` page in the frontend (Swagger UI from the npm package, no CDN)
+`README.md`, `docs/architecture.md` (Mermaid diagrams), `docs/decisions.md` (final pass), the `/api-docs` page in the frontend (server-rendered from the OpenAPI document, no CDN; see D31)
 
 ## README outline (brief §9 is covered by sections 1–10)
 1. Overview and features: what it does, with screenshots.
@@ -29,10 +29,13 @@ A reviewer can clone, run, log in, explore and understand every decision without
 - **AC-S13-02** Every URL in the README answers on a running stack (checked by `scripts/smoke.sh`).
 - **AC-S13-03** Every requirement ID in `requirements.md` maps to at least one AC, and every AC ID appears in at least one test name (checked by `scripts/check-traceability.sh` in `make lint`).
 - **AC-S13-04** `/api-docs` renders the OpenAPI document offline.
+
+> Note: this spec first named Swagger UI for `/api-docs`. It was built as a server-rendered page instead (D31).
 - **AC-S13-05** Every decision in `decisions.md` is Accepted or Superseded. None is left Proposed at submission.
 
 ## Tasks
 - [ ] Architecture diagrams: context, containers, and the request flow for an authenticated write.
 - [ ] `scripts/check-traceability.sh`.
 - [ ] README written section by section as lanes finish.
+- [x] `/api-docs` page (AC-S13-04).
 - [ ] Fresh-clone verification: clone into a temp directory, follow the README word for word, then `make smoke`.

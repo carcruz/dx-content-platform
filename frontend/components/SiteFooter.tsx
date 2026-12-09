@@ -18,8 +18,8 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <a className="vf-footer__link" href="/api/v1/openapi.json">
-                Content API (OpenAPI)
+              <a className="vf-footer__link" href="/api-docs">
+                Content API reference
               </a>
             </li>
           </ul>

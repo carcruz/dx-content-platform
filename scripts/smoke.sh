@@ -30,6 +30,7 @@ echo "Health endpoints"
 expect_status "$CMS/health" 200 "cms /health"
 expect_status "$FRONTEND/api/health" 200 "frontend /api/health"
 expect_status "$FRONTEND/api/health/ready" 200 "frontend /api/health/ready"
+expect_status "$FRONTEND/api-docs" 200 "frontend /api-docs"
 
 echo "Monitoring"
 expect_status "$PROM/-/ready" 200 "prometheus ready"

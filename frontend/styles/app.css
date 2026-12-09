@@ -1003,3 +1003,76 @@ html .vf-body.kh-body {
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
+
+/* API reference (/api-docs, decision D31) */
+.kh-api-docs {
+  padding-block: 2rem 3rem;
+}
+
+.kh-api-docs code {
+  font-size: 0.95em;
+}
+
+.kh-api-docs td p {
+  margin: 0;
+}
+
+.kh-api-docs td:first-child {
+  white-space: nowrap;
+}
+
+.kh-api-docs__toc ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.kh-api-docs__op {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kh-border);
+}
+
+.kh-api-docs__summary {
+  font-weight: 600;
+}
+
+.kh-api-docs__auth-note {
+  color: var(--kh-text-muted);
+}
+
+.kh-api-docs__auth div {
+  margin-bottom: 0.75rem;
+}
+
+.kh-api-docs__auth dd {
+  margin-left: 1.25rem;
+}
+
+.kh-api-docs caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+}
+
+.kh-method {
+  display: inline-block;
+  min-width: 4.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--kh-radius);
+  font-size: 0.8em;
+  text-align: center;
+  color: #fff;
+  background: var(--kh-blue-dark);
+}
+
+.kh-method--get {
+  background: var(--kh-green-darkest);
+}
+
+/* WCAG 2.2 target size: stacked contents links and links inside table cells. */
+.kh-api-docs__toc a,
+.kh-api-docs td a,
+.kh-api-docs header a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}

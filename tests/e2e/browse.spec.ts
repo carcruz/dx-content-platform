@@ -194,3 +194,21 @@ test.describe('E2E-01 browse as anonymous', () => {
     await expectNoA11yViolations(page);
   });
 });
+
+test.describe('API reference', () => {
+  test('[AC-S13-04] /api-docs renders the contract offline and is accessible', async ({ page }) => {
+    const requested: string[] = [];
+    page.on('request', (req) => requested.push(req.url()));
+    const res = await page.goto('/api-docs');
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Knowledge Hub API');
+    await expect(page.getByRole('heading', { name: /GET \/knowledge$/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'KnowledgeSummary' })).toBeVisible();
+    const origin = new URL(page.url()).origin;
+    expect(
+      requested.filter((url) => !url.startsWith(origin)),
+      'no requests leave the site',
+    ).toEqual([]);
+    await expectNoA11yViolations(page);
+  });
+});

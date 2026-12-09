@@ -5,7 +5,8 @@ It is implemented as Next.js route handlers (a backend-for-frontend), and Drupal
 stays internal ([D2](../decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted)).
 
 **Contract:** [`docs/openapi.yaml`](../openapi.yaml) (OpenAPI 3.1). The running stack also
-serves it at `/api/v1/openapi.json`, and contract tests check every response against it.
+serves it at `/api/v1/openapi.json`, renders it as a reference page at `/api-docs` (D31), and
+contract tests check every response against it.
 
 ## Why not expose JSON:API directly?
 

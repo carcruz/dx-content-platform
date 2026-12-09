@@ -178,6 +178,7 @@ Try the keyword **genome**: 3 results anonymously, 4 as a reader.
 | Frontend | http://localhost:3000 | `reader` or `editor` at `/login` |
 | Editor dashboard | http://localhost:3000/editor | `editor` |
 | API | http://localhost:3000/api/v1 | none, cookie or bearer token |
+| API reference | http://localhost:3000/api-docs | |
 | OpenAPI document | http://localhost:3000/api/v1/openapi.json | |
 | CMS administration | http://localhost:8080/user/login | `admin` |
 | Grafana | http://localhost:3001 | `admin` / `grafana-local-only` |
@@ -187,7 +188,7 @@ Try the keyword **genome**: 3 results anonymously, 4 as a reader.
 ## API
 
 The full contract is [docs/openapi.yaml](docs/openapi.yaml), also served at
-`/api/v1/openapi.json`. Paste it into any OpenAPI viewer to browse it.
+`/api/v1/openapi.json` and rendered as a readable reference at `/api-docs`.
 
 | Method | Path | Who | Purpose |
 |---|---|---|---|
