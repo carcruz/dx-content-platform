@@ -110,6 +110,7 @@ export default defineConfig({
             { text: 'Authentication and sessions', link: '/guide/authentication' },
             { text: 'The API (/api/v1)', link: '/guide/api' },
             { text: 'Frontend', link: '/guide/frontend' },
+            { text: 'Design and user experience', link: '/guide/design-ux' },
             { text: 'Observability', link: '/guide/observability' },
             { text: 'Testing and CI/CD', link: '/guide/delivery' },
           ],

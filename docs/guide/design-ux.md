@@ -1,0 +1,104 @@
+# Design and user experience
+
+The brief asks for "a modern accessible frontend", preferably on the EMBL-EBI Visual
+Framework, and assesses "accessibility and user-centred design". This page covers who the
+users are, what each of them can do, how every state of the interface is handled, and how
+accessibility is built in and checked.
+
+## Principles
+
+1. **One clear task per page.** Find content, read it, sign in, or manage it.
+2. **Say what happened and what to do next.** Every empty, error or blocked state explains
+   itself and offers a way forward. None ends in a dead end.
+3. **The page tells the truth.** The HTTP status matches what the user sees (404, 403, 503),
+   and the interface never offers an action the server would refuse.
+4. **Accessible by construction, then verified.** Semantic HTML and Visual Framework
+   components first. Automated axe checks and a keyboard-only journey prove it.
+
+## Users and journeys
+
+| User | Goal | Journey |
+|---|---|---|
+| **Visitor** (anonymous) | Find and read public content | Home → search or filter → result count → detail → PDF download |
+| **Reader** (signed in) | Also read restricted content | Restricted item → "Sign in to view this content" → sign in → back to the item |
+| **Editor** | Publish and maintain content | Sign in → *Manage content* (drafts included) → create or edit → save → item with a "Saved" notice |
+| **Administrator** | Configure the CMS | Works in Drupal's admin UI. The frontend refuses admin sign-ins and points to the CMS |
+
+Each journey is a Playwright test (E2E-01 to E2E-07 in the
+[testing strategy](../specs/testing-strategy.md#e2e-journeys-minimum-set)).
+
+## Visual Framework
+
+The frontend uses the [EMBL-EBI Visual Framework 2](https://stable.visual-framework.dev/)
+through its pinned npm packages (`@visual-framework/vf-*`): global header, buttons, cards,
+badges, form controls, pagination and typography. Local styles (`frontend/styles/app.css`,
+prefixed `kh-`) handle layout and the few patterns VF doesn't have: the search panel, the
+error summary, the notice banners. The design stays recognisably EMBL-EBI without forking the
+framework.
+
+## Every state, designed
+
+| State | What the user sees | Status |
+|---|---|---|
+| Results | A live result count ("3 results for "genome"") and cards with title, summary, image, category, owner and date | 200 |
+| No results | "No content matches …", tips (spelling, what search looks at), *Clear search* and *Browse all content* | 200 |
+| Restricted item, signed out | "Sign in to view this content", with *Sign in* returning to the item | 401 from the API, prompt on the page |
+| Missing item or draft | A "not found" page with a way back | 404 |
+| Reader on an editor page | "You do not have access to this page", with who to ask | 403 |
+| CMS down | "Content is temporarily unavailable", with `Retry-After` | 503 |
+| Form errors | An error summary that takes focus and links to each field, plus inline messages | 422 from the API |
+| Saving | The submit button shows it is busy and can't be pressed twice | |
+| Saved | Full reload of the item with "Saved. This is how the content looks now." | 201 / 200 |
+
+<div class="ux-gallery">
+  <figure><img src="../screenshots/ux-empty-search.png" alt="No results: what to try next" loading="lazy" /><figcaption>No results: what to try next</figcaption></figure>
+  <figure><img src="../screenshots/ux-restricted-prompt.png" alt="Restricted item: sign in to view" loading="lazy" /><figcaption>Restricted item: sign in to view</figcaption></figure>
+  <figure><img src="../screenshots/ux-form-errors.png" alt="Form errors: summary with links to each field" loading="lazy" /><figcaption>Form errors: summary with links to each field</figcaption></figure>
+  <figure><img src="../screenshots/ux-forbidden.png" alt="Reader on an editor page: 403" loading="lazy" /><figcaption>Reader on an editor page: 403</figcaption></figure>
+  <figure><img src="../screenshots/ux-editor-dashboard.png" alt="Editor dashboard: every item, drafts included" loading="lazy" /><figcaption>Editor dashboard: every item, drafts included</figcaption></figure>
+  <figure><img src="../screenshots/ux-mobile-results.png" alt="Search results on a phone" loading="lazy" /><figcaption>Search results on a phone</figcaption></figure>
+</div>
+
+## Content design
+
+- **Plain, specific messages** that start with what to do: "Enter a title", "Choose a
+  category". Not "Title is required" or "Invalid input".
+- **Hints before errors:** field hints ("One or two sentences shown in listings. At most 1000
+  characters.") prevent most errors before they happen.
+- **"(required)" in the label**, not an asterisk, so the meaning doesn't depend on seeing
+  a symbol.
+- **One schema, one set of messages:** the browser form and the API use the same zod schema,
+  so a rule never says one thing in the form and another from the server.
+
+## Accessibility (WCAG 2.2 AA)
+
+| Area | How |
+|---|---|
+| Structure | Landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page, a logical heading order, and a **skip link** to the main content |
+| Keyboard | Everything works without a mouse. Focus is always visible |
+| Forms | Every control has a `<label>`. Hints and errors are linked with `aria-describedby`, invalid fields are marked `aria-invalid`, and the error summary takes focus |
+| Announcements | The result count is an `aria-live` region, so screen-reader users hear "3 results" after a search. Save and status notices use `role="status"` |
+| Search | A `role="search"` landmark with a labelled keyword field and category select |
+| Pagination | `nav` labelled "Pagination", the current page marked `aria-current`, and visually hidden text ("Page 2") |
+| Target size | Radio buttons are 24 px, meeting WCAG 2.2's 2.5.8 target size |
+| Images | Alt text is required on upload. Decorative icons are `aria-hidden` |
+
+**How it's checked:**
+- **axe-core runs on every page visited in the E2E suite.** Any serious or critical violation
+  fails the build.
+- **E2E-07 is keyboard only:** it signs in and submits the create form without a mouse,
+  checking focus is visible at each step.
+- **Component tests** check the accessible states: error summary focus, `aria-invalid`, live
+  regions, and labels.
+
+## Known gaps
+
+- **Body editing is a plain HTML text area.** An accessible rich-text editor was out of reach
+  for the deadline ([D29](../decisions.md#d29--editor-ui-real-403-via-forbidden-session-handled-before-rendering-accepted)).
+- **Alt text** can only be changed together with a new image upload (D29).
+- **A few pixels of horizontal overflow** at some widths (desktop and mobile).
+- **No user research or usability testing**: the journeys come from the brief's roles, not
+  from observed users.
+- **No visual regression tests.** Layer 7 of the testing strategy was optional and not built.
+- **Only automated and keyboard accessibility checks.** No screen-reader walkthrough (NVDA or
+  VoiceOver) has been recorded.

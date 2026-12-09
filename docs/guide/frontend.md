@@ -43,18 +43,10 @@ things that can't happen once rendering has started:
 After sign-in, sign-out and a successful save, the browser does a full page load, so the
 server-rendered header never shows a stale session.
 
-## Accessibility (WCAG 2.2 AA)
+## Design, accessibility and UX
 
-- Semantic landmarks and headings, Visual Framework components, visible focus everywhere.
-- Forms: every field has a label. Errors appear inline and in an **error summary** that takes
-  focus, linked to the fields. Validation runs on blur and on submit with the same zod schema
-  as the API.
-- Radio buttons are 24 px to meet the WCAG 2.2 target-size criterion. The whole app can be used with the keyboard only.
-- Proven by Playwright with **axe-core on every page visited** (fails on serious or critical
-  violations), plus a keyboard-only journey (E2E-07).
-
-The body field is a plain HTML text area. An accessible rich-text editor would have taken
-longer than the deadline allowed, so it is listed as a next step.
+Journeys per role, every empty, error and success state, content design, and how WCAG 2.2 AA
+is built in and checked are covered in [Design and user experience](design-ux.md).
 
 ## The image
 

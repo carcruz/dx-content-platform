@@ -50,3 +50,27 @@
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
 }
+
+/* Screenshot gallery (guide/design-ux.md) */
+.ux-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.ux-gallery figure {
+  margin: 0;
+}
+.ux-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+.ux-gallery figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
