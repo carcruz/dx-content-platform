@@ -1,6 +1,9 @@
-# Baseline alert rules. S11 adds the full set.
+# Alert rules (spec S11, "Alert rules"). Unit-tested in ../tests/platform.test.yml
+# (`make lint-monitoring` runs `promtool test rules`).
+# Alerts are visible in Prometheus (/alerts) and on the Grafana "Platform overview"
+# dashboard. No notification channel is configured: this is a local stack.
 groups:
-  - name: platform
+  - name: availability
     rules:
       - alert: ServiceDown
         expr: up == 0
@@ -9,10 +12,63 @@ groups:
           severity: critical
         annotations:
           summary: "{{ $labels.job }} target {{ $labels.instance }} is down"
+          description: "Prometheus cannot scrape {{ $labels.instance }}. Check `docker compose ps` and the service logs."
+
       - alert: ProbeFailed
         expr: probe_success == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: "Probe {{ $labels.instance }} is failing"
+          summary: "Probe {{ $labels.probe }} is failing"
+          description: "Blackbox probe {{ $labels.probe }} ({{ $labels.instance }}) has failed for 1 minute."
+
+      # Fires immediately: an anonymous request for restricted content did not get a 401.
+      # A 200 means restricted content is leaking; any other code means the guard contract changed.
+      - alert: AccessGuardBroken
+        expr: probe_success{probe="api_restricted_guard"} == 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Anonymous access to restricted content no longer returns 401"
+          description: "The api_restricted_guard probe did not get 401 (see probe_http_status_code{probe=\"api_restricted_guard\"}). Treat a 200 as a data leak."
+
+  - name: api
+    rules:
+      # Share of 5xx responses per route over 5 minutes. Health routes are excluded:
+      # their 503 is the readiness signal, already covered by ProbeFailed.
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum by (route) (rate(http_requests_total{status=~"5..", route!~"/api/health.*"}[5m]))
+            /
+            sum by (route) (rate(http_requests_total{route!~"/api/health.*"}[5m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.route }}: {{ $value | humanizePercentage }} of requests fail with 5xx"
+
+      - alert: SlowApi
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le, route) (rate(http_request_duration_seconds_bucket{route!~"/api/health.*"}[5m]))
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.route }}: p95 latency is {{ $value | humanizeDuration }}"
+
+  - name: containers
+    rules:
+      # cAdvisor has no restart counter; a restart shows up as a new container start time.
+      - alert: ContainerRestarting
+        expr: changes(container_start_time_seconds{compose_service!=""}[10m]) > 2
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container {{ $labels.compose_service }} ({{ $labels.compose_project }}) restarted {{ $value }} times in 10 minutes"
