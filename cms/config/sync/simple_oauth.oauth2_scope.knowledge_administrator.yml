@@ -1,0 +1,22 @@
+uuid: 41fa36ae-aff9-4104-89b5-03a69e79fbea
+langcode: en
+status: true
+dependencies: {  }
+id: knowledge_administrator
+name: 'knowledge:administrator'
+description: 'Identifies administrators to the BFF, which refuses them (they use the CMS UI).'
+grant_types:
+  password:
+    status: true
+    description: 'Identifies administrators to the BFF, which refuses them (they use the CMS UI).'
+  refresh_token:
+    status: true
+    description: 'Identifies administrators to the BFF, which refuses them (they use the CMS UI).'
+  authorization_code:
+    status: true
+    description: 'Identifies administrators to the BFF, which refuses them (they use the CMS UI).'
+umbrella: false
+parent: null
+granularity_id: role
+granularity_configuration:
+  role: administrator
