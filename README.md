@@ -314,11 +314,11 @@ Alert rules (Prometheus, http://localhost:9090/alerts): `ServiceDown`, `ProbeFai
 `ContainerRestarting`. There is no notification channel locally.
 
 **Following a request:** every API response carries `X-Request-Id`, which the frontend
-logs as one JSON line per request and forwards to Drupal.
+logs as one JSON line per request and forwards to Drupal, whose access log records it too.
 
 ```bash
 curl -si http://localhost:3000/api/v1/knowledge | grep -i x-request-id
-docker compose logs frontend | grep <request-id>
+docker compose logs frontend cms | grep <request-id>
 ```
 
 **Common problems:**
@@ -371,8 +371,7 @@ Known trade-offs (each recorded in [docs/decisions.md](docs/decisions.md)):
   a live version (D22).
 - **Access:** per-group restricted access through extra grant realms (D11).
 - **Editing:** an accessible rich-text editor (the body is a plain HTML text area today).
-- **Logs:** Loki for log search in Grafana. Alert notifications. Drupal-side request-id
-  logging (the one remaining pending test, AC-S11-07).
+- **Logs:** Loki for log search in Grafana. Alert notifications.
 - **Rendering edge case:** if the CMS fails between the frontend's health check and the page
   render, the page shows 500 instead of 503 (D20).
 
