@@ -9,7 +9,7 @@ use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Session\AccountInterface;
-use Drupal\jsonapi\Query\Filter as JsonApiFilter;
+use Drupal\jsonapi\JsonApiFilter;
 use Drupal\node\NodeInterface;
 
 /**
