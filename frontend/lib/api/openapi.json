@@ -1,0 +1,881 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Knowledge Hub API",
+    "version": "1.0.0-draft",
+    "summary": "Versioned content API for every channel (websites, apps, integrations).",
+    "description": "Public contract of the Knowledge Hub platform, served by the Next.js\nbackend-for-frontend at `/api/v1`. Drupal JSON:API stays internal.\n\n**Authentication**\n- Browser clients: `POST /auth/login` sets an encrypted, httpOnly session\n  cookie. Tokens never reach the browser.\n- Other channels: send `Authorization: Bearer <token>` obtained from the\n  CMS OAuth server with your own client. Access rules are identical.\n\n**Access** is enforced by the CMS (node access grants). Anonymous callers\nsee public published content; readers also see restricted content; editors\nalso see drafts and can create and update content.\n\n**Versioning**: the major version is in the path. Additive changes\n(new optional fields, new endpoints) stay in v1. Breaking changes ship as\n`/api/v2`; v1 then returns `Deprecation` and `Sunset` headers.\n\n**Errors** always use the `Error` shape. Every response carries\n`X-Request-Id`.\n\nSpecs: docs/specs/S06-authentication.md, S07-api-read.md, S08-api-write.md.\n"
+  },
+  "servers": [{ "url": "http://localhost:3000/api/v1", "description": "Local stack" }],
+  "tags": [
+    { "name": "Content" },
+    { "name": "Taxonomy" },
+    { "name": "Files" },
+    { "name": "Auth" },
+    { "name": "Docs" }
+  ],
+  "security": [{}, { "sessionCookie": [] }, { "bearerAuth": [] }],
+  "paths": {
+    "/knowledge": {
+      "get": {
+        "tags": ["Content"],
+        "operationId": "listKnowledge",
+        "summary": "List, search, filter and paginate content",
+        "description": "Returns only items the caller may see. Unknown query parameters are rejected with 400.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Keyword, matched case-insensitively against title and summary.",
+            "schema": { "type": "string", "minLength": 2, "maxLength": 100 }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Category id. Unknown ids return 422.",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "accessLevel",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/AccessLevel" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "`draft` and `any` require the editor role (403 otherwise).",
+            "schema": {
+              "type": "string",
+              "enum": ["published", "draft", "any"],
+              "default": "published"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["-publishedAt", "publishedAt", "title", "-title", "-updatedAt"],
+              "default": "-publishedAt"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "default": 1 }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of results. A page beyond the last returns an empty `data` array.",
+            "headers": {
+              "X-Request-Id": { "$ref": "#/components/headers/X-Request-Id" },
+              "Cache-Control": { "$ref": "#/components/headers/Cache-Control" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/KnowledgeList" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "422": { "$ref": "#/components/responses/ValidationFailed" },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      },
+      "post": {
+        "tags": ["Content"],
+        "operationId": "createKnowledge",
+        "summary": "Create content (editor)",
+        "security": [{ "sessionCookie": [] }, { "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/KnowledgeInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created.",
+            "headers": {
+              "Location": {
+                "description": "URL of the new item.",
+                "schema": { "type": "string" }
+              },
+              "X-Request-Id": { "$ref": "#/components/headers/X-Request-Id" }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeDetailResponse"
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaType" },
+          "422": { "$ref": "#/components/responses/ValidationFailed" },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      }
+    },
+    "/knowledge/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/Id" }],
+      "get": {
+        "tags": ["Content"],
+        "operationId": "getKnowledge",
+        "summary": "Content details",
+        "description": "Restricted items requested anonymously return 401 (signing in may grant\naccess). Drafts requested by non-editors return 404.\n",
+        "responses": {
+          "200": {
+            "description": "The item.",
+            "headers": {
+              "X-Request-Id": { "$ref": "#/components/headers/X-Request-Id" },
+              "Cache-Control": { "$ref": "#/components/headers/Cache-Control" }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeDetailResponse"
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      },
+      "patch": {
+        "tags": ["Content"],
+        "operationId": "updateKnowledge",
+        "summary": "Update content (editor)",
+        "description": "Partial update. Only the fields sent are changed.",
+        "security": [{ "sessionCookie": [] }, { "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/KnowledgePatch" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeDetailResponse"
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaType" },
+          "422": { "$ref": "#/components/responses/ValidationFailed" },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "operationId": "listCategories",
+        "summary": "All categories",
+        "responses": {
+          "200": {
+            "description": "Categories, sorted by name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data"],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Term" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      }
+    },
+    "/tags": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "operationId": "listTags",
+        "summary": "All tags",
+        "responses": {
+          "200": {
+            "description": "Tags, sorted by name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["data"],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Term" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      }
+    },
+    "/files/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/Id" }],
+      "get": {
+        "tags": ["Files"],
+        "operationId": "downloadFile",
+        "summary": "Download a supporting document",
+        "description": "Streams a private file if the caller may see the content that references it.",
+        "responses": {
+          "200": {
+            "description": "The file.",
+            "content": {
+              "application/pdf": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "503": { "$ref": "#/components/responses/UpstreamUnavailable" }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "tags": ["Docs"],
+        "operationId": "getOpenApi",
+        "summary": "This contract, as JSON",
+        "security": [{}],
+        "responses": {
+          "200": {
+            "description": "The OpenAPI 3.1 document.",
+            "content": {
+              "application/json": { "schema": { "type": "object" } }
+            }
+          }
+        }
+      }
+    },
+    "/uploads/images": {
+      "post": {
+        "tags": ["Files"],
+        "operationId": "uploadImage",
+        "summary": "Upload a featured image (editor)",
+        "description": "JPEG, PNG or WebP, at most 5 MB. The type is checked from the file content.",
+        "security": [{ "sessionCookie": [] }, { "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Uploaded. Use `id` as `featuredImage.id`.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UploadedImage" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "413": { "$ref": "#/components/responses/PayloadTooLarge" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaType" }
+        }
+      }
+    },
+    "/uploads/documents": {
+      "post": {
+        "tags": ["Files"],
+        "operationId": "uploadDocument",
+        "summary": "Upload a supporting PDF (editor)",
+        "description": "PDF only, at most 10 MB.",
+        "security": [{ "sessionCookie": [] }, { "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Uploaded. Use `id` as `supportingDocumentId`.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UploadedDocument" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "413": { "$ref": "#/components/responses/PayloadTooLarge" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaType" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "operationId": "login",
+        "summary": "Sign in (browser clients)",
+        "description": "Sets an httpOnly session cookie. The response never contains a token.\nAdministrators manage the CMS directly and get 403 `admin_use_cms`.\n",
+        "security": [{}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["username", "password"],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Encrypted session cookie (HttpOnly; SameSite=Lax; Path=/).",
+                "schema": { "type": "string" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CurrentUser" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "422": { "$ref": "#/components/responses/ValidationFailed" }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "operationId": "logout",
+        "summary": "Sign out",
+        "security": [{ "sessionCookie": [] }],
+        "responses": { "204": { "description": "Session cleared." } }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": ["Auth"],
+        "operationId": "currentUser",
+        "summary": "The signed-in user",
+        "security": [{ "sessionCookie": [] }, { "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "The current user.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CurrentUser" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "kh_session",
+        "description": "Set by `POST /auth/login`. Cookie-authenticated writes must send a matching `Origin` header."
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Access token from the CMS OAuth server (`/oauth/token`), for non-browser channels."
+      }
+    },
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string", "format": "uuid" }
+      }
+    },
+    "headers": {
+      "X-Request-Id": {
+        "description": "Correlation id. Echoed when sent, generated otherwise.",
+        "schema": { "type": "string" }
+      },
+      "Cache-Control": {
+        "description": "`public, max-age=60` for anonymous responses; `private, no-store` for authenticated ones.",
+        "schema": { "type": "string" }
+      }
+    },
+    "schemas": {
+      "AccessLevel": { "type": "string", "enum": ["public", "restricted"] },
+      "Status": { "type": "string", "enum": ["published", "draft"] },
+      "Term": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" }
+        }
+      },
+      "Image": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "alt", "width", "height"],
+        "properties": {
+          "url": { "type": "string" },
+          "alt": { "type": "string" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" }
+        }
+      },
+      "Document": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "filename", "sizeBytes"],
+        "properties": {
+          "url": { "type": "string", "description": "`/api/v1/files/{id}`" },
+          "filename": { "type": "string" },
+          "sizeBytes": { "type": "integer" }
+        }
+      },
+      "KnowledgeSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "category",
+          "contentOwner",
+          "publishedAt",
+          "updatedAt",
+          "accessLevel",
+          "status",
+          "featuredImage"
+        ],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "category": { "$ref": "#/components/schemas/Term" },
+          "contentOwner": { "type": "string" },
+          "publishedAt": { "type": "string", "format": "date" },
+          "updatedAt": { "type": "string", "format": "date-time" },
+          "accessLevel": { "$ref": "#/components/schemas/AccessLevel" },
+          "status": { "$ref": "#/components/schemas/Status" },
+          "featuredImage": {
+            "oneOf": [{ "$ref": "#/components/schemas/Image" }, { "type": "null" }]
+          }
+        }
+      },
+      "KnowledgeDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "category",
+          "contentOwner",
+          "publishedAt",
+          "updatedAt",
+          "accessLevel",
+          "status",
+          "featuredImage",
+          "body",
+          "tags",
+          "supportingDocument"
+        ],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "category": { "$ref": "#/components/schemas/Term" },
+          "contentOwner": { "type": "string" },
+          "publishedAt": { "type": "string", "format": "date" },
+          "updatedAt": { "type": "string", "format": "date-time" },
+          "accessLevel": { "$ref": "#/components/schemas/AccessLevel" },
+          "status": { "$ref": "#/components/schemas/Status" },
+          "featuredImage": {
+            "oneOf": [{ "$ref": "#/components/schemas/Image" }, { "type": "null" }]
+          },
+          "body": { "type": "string", "description": "Sanitised HTML." },
+          "tags": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Term" }
+          },
+          "supportingDocument": {
+            "oneOf": [{ "$ref": "#/components/schemas/Document" }, { "type": "null" }]
+          }
+        }
+      },
+      "KnowledgeDetailResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/KnowledgeDetail" }
+        }
+      },
+      "KnowledgeList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data", "meta", "links"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/KnowledgeSummary" }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["total", "page", "pageSize", "totalPages"],
+            "properties": {
+              "total": { "type": "integer", "minimum": 0 },
+              "page": { "type": "integer", "minimum": 1 },
+              "pageSize": { "type": "integer", "minimum": 1, "maximum": 50 },
+              "totalPages": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["self", "next", "prev"],
+            "properties": {
+              "self": { "type": "string" },
+              "next": { "type": ["string", "null"] },
+              "prev": { "type": ["string", "null"] }
+            }
+          }
+        }
+      },
+      "KnowledgeInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "summary",
+          "body",
+          "categoryId",
+          "contentOwner",
+          "publishedAt",
+          "accessLevel",
+          "status"
+        ],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 255 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "description": "HTML; sanitised on the server."
+          },
+          "categoryId": { "type": "string", "format": "uuid" },
+          "tagNames": {
+            "type": "array",
+            "maxItems": 10,
+            "items": { "type": "string", "minLength": 1, "maxLength": 50 },
+            "description": "Unknown tags are created; existing ones are matched case-insensitively."
+          },
+          "contentOwner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "publishedAt": { "type": "string", "format": "date" },
+          "accessLevel": { "$ref": "#/components/schemas/AccessLevel" },
+          "status": { "$ref": "#/components/schemas/Status" },
+          "featuredImage": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "alt"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "From `POST /uploads/images`."
+                  },
+                  "alt": { "type": "string", "minLength": 1, "maxLength": 255 }
+                }
+              },
+              { "type": "null" }
+            ]
+          },
+          "supportingDocumentId": {
+            "type": ["string", "null"],
+            "format": "uuid",
+            "description": "From `POST /uploads/documents`."
+          }
+        }
+      },
+      "KnowledgePatch": {
+        "description": "Any subset of KnowledgeInput fields (at least one).",
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 255 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "body": { "type": "string", "minLength": 1 },
+          "categoryId": { "type": "string", "format": "uuid" },
+          "tagNames": {
+            "type": "array",
+            "maxItems": 10,
+            "items": { "type": "string", "minLength": 1, "maxLength": 50 }
+          },
+          "contentOwner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "publishedAt": { "type": "string", "format": "date" },
+          "accessLevel": { "$ref": "#/components/schemas/AccessLevel" },
+          "status": { "$ref": "#/components/schemas/Status" },
+          "featuredImage": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "alt"],
+                "properties": {
+                  "id": { "type": "string", "format": "uuid" },
+                  "alt": { "type": "string", "minLength": 1, "maxLength": 255 }
+                }
+              },
+              { "type": "null" }
+            ]
+          },
+          "supportingDocumentId": {
+            "type": ["string", "null"],
+            "format": "uuid"
+          }
+        }
+      },
+      "UploadedImage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "url", "width", "height"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "url": { "type": "string" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" }
+        }
+      },
+      "UploadedDocument": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "filename", "sizeBytes"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "filename": { "type": "string" },
+          "sizeBytes": { "type": "integer" }
+        }
+      },
+      "CurrentUser": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "roles"],
+        "properties": {
+          "name": { "type": "string" },
+          "roles": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["reader", "editor"] }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "code", "message"],
+            "properties": {
+              "status": { "type": "integer" },
+              "code": {
+                "type": "string",
+                "enum": [
+                  "bad_request",
+                  "authentication_required",
+                  "invalid_credentials",
+                  "forbidden",
+                  "admin_use_cms",
+                  "not_found",
+                  "method_not_allowed",
+                  "payload_too_large",
+                  "unsupported_media_type",
+                  "validation_failed",
+                  "upstream_unavailable",
+                  "internal_error"
+                ]
+              },
+              "message": { "type": "string" },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["field", "message"],
+                  "properties": {
+                    "field": { "type": "string" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Malformed request or unknown/invalid query parameter (`bad_request`).",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Not signed in (`authentication_required`) or wrong credentials (`invalid_credentials`).",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Signed in but not allowed (`forbidden`, `admin_use_cms`), or a cookie-authenticated write from a foreign Origin.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "No such item, or a draft requested by a non-editor (`not_found`).",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "Upload over the size limit (`payload_too_large`).",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "Wrong request content type or file type (`unsupported_media_type`).",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "ValidationFailed": {
+        "description": "Well-formed but invalid input (`validation_failed`), with per-field `details`.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "UpstreamUnavailable": {
+        "description": "The CMS is unreachable or timed out (`upstream_unavailable`).",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      }
+    }
+  }
+}
