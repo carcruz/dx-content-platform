@@ -43,7 +43,7 @@ Each role gets a short welcome strip where its work starts
 
 | Role | Where | Says |
 |---|---|---|
-| Visitor | Listing | Search or browse by category; staff and partners can sign in to read more |
+| Visitor | Listing | Start with a search; staff and partners can sign in to read more |
 | Reader | Listing, after sign-in | Items marked *Signed-in only* now appear in the listing and search |
 | Editor | *Manage content* | How publishing works in three steps, with *Create a draft* |
 

@@ -234,6 +234,14 @@ html .vf-body.kh-body {
 
 .kh-tips__text .vf-badge {
   margin: 0;
+  background: #fff;
+}
+
+/* VF link blue is under 4.5:1 on the tinted strips; the darker VF blue passes. */
+.kh-tips a:not(.vf-button),
+.kh-tips a:not(.vf-button):visited {
+  color: var(--kh-blue-dark);
+  text-decoration: underline; /* not colour alone (WCAG 1.4.1) */
 }
 
 .kh-tips__steps {

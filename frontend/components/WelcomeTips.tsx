@@ -18,7 +18,7 @@ export async function WelcomeTips({ role, next }: { role: TipsRole; next: string
       {role === 'visitor' && (
         <>
           <p id={titleId} className="kh-tips__title">
-            New here? Search, or browse by category
+            New here? Start with a search
           </p>
           <p className="kh-tips__text">
             Anyone can read the published news, guidance, policies and reports below. Staff and
