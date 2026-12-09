@@ -16,7 +16,10 @@ import { cmsGet, createTestItem, drush, patchItem } from './cms-support.js';
 // Spec S05: docs/specs/S05-access-control.md
 // api-v1 rows run through the BFF, which is not built on this branch yet (S07):
 // they are expected to fail until it lands, then must be flipped to `it`.
-const itFor = (channel: Channel) => (channel === 'api-v1' ? it.fails : it);
+// api-v1 rows for signed-in subjects need the BFF cookie session (S06, Wave 2).
+// Pass no subject to keep every api-v1 row of a group pending.
+const itFor = (channel: Channel, subject?: string) =>
+  channel === 'api-v1' && subject !== 'anonymous' ? it.fails : it;
 
 const seeded = new Set(seed.items.map((i) => i.uuid));
 
@@ -62,7 +65,7 @@ describe('S05 access matrix', () => {
   describe('detail', () => {
     for (const row of detailRows) {
       const { channel, subject, item, expected } = row;
-      itFor(channel)(
+      itFor(channel, subject)(
         `[AC-S05-01] ${channel}: ${subject} gets ${expected} for ${item}`,
         async () => {
           const uuid = items[item].uuid;
@@ -102,7 +105,7 @@ describe('S05 access matrix', () => {
   describe('collection', () => {
     for (const { channel, subject, status, expected } of collectionRows) {
       const label = Array.isArray(expected) ? `${expected.length} seeded items` : `${expected}`;
-      itFor(channel)(
+      itFor(channel, subject)(
         `[AC-S05-02] ${channel}${status ? ` status=${status}` : ''}: ${subject} gets ${label}`,
         async () => {
           if (channel === 'jsonapi') {
@@ -120,7 +123,7 @@ describe('S05 access matrix', () => {
     const { keyword } = seed.searchFixtures;
     const draftUuids = new Set(seed.items.filter((i) => i.status === 'draft').map((i) => i.uuid));
     for (const { channel, subject, expected } of searchRows) {
-      itFor(channel)(
+      itFor(channel, subject)(
         `[AC-S05-03] ${channel}: "${keyword}" returns ${expected} items for ${subject}, all openable`,
         async () => {
           let ids: string[];

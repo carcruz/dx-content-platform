@@ -38,23 +38,20 @@ const asRole = async (role: 'anonymous' | SignedInRole) =>
 const ids = (list: List) => list.data.map((i) => i.id);
 
 describe('S07 API v1 read', () => {
-  it.fails(
-    '[AC-S07-01] anonymous list: only public published items, total 12, pageSize 10',
-    async () => {
-      const res = await api<List>('/knowledge');
-      expect(res.status).toBe(200);
-      expect(res.body.meta).toMatchObject({ total: 12, page: 1, pageSize: 10, totalPages: 2 });
-      expect(res.body.data).toHaveLength(10);
-      const all = await api<List>('/knowledge?pageSize=50');
-      expect(ids(all.body).sort()).toEqual(
-        visibleTo('anonymous')
-          .map((i) => i.uuid)
-          .sort(),
-      );
-    },
-  );
+  it('[AC-S07-01] anonymous list: only public published items, total 12, pageSize 10', async () => {
+    const res = await api<List>('/knowledge');
+    expect(res.status).toBe(200);
+    expect(res.body.meta).toMatchObject({ total: 12, page: 1, pageSize: 10, totalPages: 2 });
+    expect(res.body.data).toHaveLength(10);
+    const all = await api<List>('/knowledge?pageSize=50');
+    expect(ids(all.body).sort()).toEqual(
+      visibleTo('anonymous')
+        .map((i) => i.uuid)
+        .sort(),
+    );
+  });
 
-  it.fails('[AC-S07-02] q=genome follows the S05 counts; q=zebrafish is an empty 200', async () => {
+  it('[AC-S07-02] q=genome follows the S05 counts; q=zebrafish is an empty 200', async () => {
     const { keyword, expected, noResultsKeyword } = seed.searchFixtures;
     const anon = await api<List>(`/knowledge?q=${keyword}`);
     expect(anon.body.meta.total).toBe(expected.anonymous);
@@ -68,41 +65,35 @@ describe('S07 API v1 read', () => {
     expect(none.body.meta.total).toBe(0);
   });
 
-  it.fails(
-    '[AC-S07-03] category filter returns only that category; unknown uuid is 422',
-    async () => {
-      const research = categoryId('Research');
-      const res = await api<List>(`/knowledge?category=${research}&pageSize=50`);
-      expect(res.status).toBe(200);
-      const expected = visibleTo('anonymous').filter((i) => i.category === 'Research');
-      expect(ids(res.body).sort()).toEqual(expected.map((i) => i.uuid).sort());
-      expect(res.body.data.every((i) => i.category.id === research)).toBe(true);
+  it('[AC-S07-03] category filter returns only that category; unknown uuid is 422', async () => {
+    const research = categoryId('Research');
+    const res = await api<List>(`/knowledge?category=${research}&pageSize=50`);
+    expect(res.status).toBe(200);
+    const expected = visibleTo('anonymous').filter((i) => i.category === 'Research');
+    expect(ids(res.body).sort()).toEqual(expected.map((i) => i.uuid).sort());
+    expect(res.body.data.every((i) => i.category.id === research)).toBe(true);
 
-      const unknown = await api<ErrorBody>(
-        '/knowledge?category=00000000-0000-4000-8000-000000000000',
-      );
-      expect(unknown.status).toBe(422);
-      expect(unknown.body.error.code).toBe('validation_failed');
-    },
-  );
+    const unknown = await api<ErrorBody>(
+      '/knowledge?category=00000000-0000-4000-8000-000000000000',
+    );
+    expect(unknown.status).toBe(422);
+    expect(unknown.body.error.code).toBe('validation_failed');
+  });
 
-  it.fails(
-    '[AC-S07-04] page=2&pageSize=5 is items 6-10 of the default sort, with links',
-    async () => {
-      const all = await api<List>('/knowledge?pageSize=50');
-      const page2 = await api<List>('/knowledge?page=2&pageSize=5');
-      expect(page2.status).toBe(200);
-      expect(ids(page2.body)).toEqual(ids(all.body).slice(5, 10));
-      expect(page2.body.links).toEqual({
-        self: '/api/v1/knowledge?page=2&pageSize=5',
-        next: '/api/v1/knowledge?page=3&pageSize=5',
-        prev: '/api/v1/knowledge?pageSize=5',
-      });
-      const beyond = await api<List>('/knowledge?page=999');
-      expect(beyond.status).toBe(200);
-      expect(beyond.body.data).toEqual([]);
-    },
-  );
+  it('[AC-S07-04] page=2&pageSize=5 is items 6-10 of the default sort, with links', async () => {
+    const all = await api<List>('/knowledge?pageSize=50');
+    const page2 = await api<List>('/knowledge?page=2&pageSize=5');
+    expect(page2.status).toBe(200);
+    expect(ids(page2.body)).toEqual(ids(all.body).slice(5, 10));
+    expect(page2.body.links).toEqual({
+      self: '/api/v1/knowledge?page=2&pageSize=5',
+      next: '/api/v1/knowledge?page=3&pageSize=5',
+      prev: '/api/v1/knowledge?pageSize=5',
+    });
+    const beyond = await api<List>('/knowledge?page=999');
+    expect(beyond.status).toBe(200);
+    expect(beyond.body.data).toEqual([]);
+  });
 
   it.each(['pageSize=51', 'page=0', 'q=a', 'foo=bar'])(
     '[AC-S07-05] %s is a 400 with the error shape and a field detail',
@@ -147,7 +138,7 @@ describe('S07 API v1 read', () => {
     PD: sample('public', 'draft'),
     RD: sample('restricted', 'draft'),
   };
-  it.fails('[AC-S07-07] detail returns KnowledgeDetail and follows the S05 matrix', async () => {
+  it('[AC-S07-07] detail returns KnowledgeDetail and follows the S05 matrix', async () => {
     const results: Record<string, number> = {};
     for (const role of ['anonymous', 'reader', 'editor'] as const) {
       for (const key of ['PP', 'RP', 'PD', 'RD'] as const) {
@@ -185,7 +176,7 @@ describe('S07 API v1 read', () => {
     expect(generated.headers.get('x-request-id')).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it.fails('[AC-S07-11] the request id reaches the CMS on successful reads too', async () => {
+  it('[AC-S07-11] the request id reaches the CMS on successful reads too', async () => {
     const res = await api('/knowledge', { headers: { 'X-Request-Id': 'ac-s07-11-ok' } });
     expect(res.status).toBe(200);
     expect(res.headers.get('x-request-id')).toBe('ac-s07-11-ok');
@@ -231,7 +222,7 @@ describe('S07 API v1 read', () => {
     ['-title', (a, b) => (a.title.toUpperCase() > b.title.toUpperCase() ? -1 : 1)],
     ['-updatedAt', (a, b) => b.updatedAt.localeCompare(a.updatedAt)],
   ];
-  it.fails('[AC-S07-13] each allowed sort orders the results correctly', async () => {
+  it('[AC-S07-13] each allowed sort orders the results correctly', async () => {
     for (const [sort, compare] of sortCases) {
       const res = await api<List>(`/knowledge?sort=${sort}&pageSize=50`);
       expect(res.status, sort).toBe(200);

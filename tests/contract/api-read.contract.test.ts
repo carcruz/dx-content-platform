@@ -28,24 +28,24 @@ describe('S07 contract', () => {
     await check('getKnowledge', '/knowledge/not-a-uuid', 400);
   });
 
-  it.fails('[AC-S07-08] list, search and filter 200s match the contract', async () => {
+  it('[AC-S07-08] list, search and filter 200s match the contract', async () => {
     await check('listKnowledge', '/knowledge', 200);
     await check('listKnowledge', '/knowledge?q=genome&sort=title&pageSize=5', 200);
     await check('listKnowledge', '/knowledge?page=999', 200);
   });
 
-  it.fails('[AC-S07-08] 422 for an unknown category matches the contract', async () => {
+  it('[AC-S07-08] 422 for an unknown category matches the contract', async () => {
     await check('listKnowledge', '/knowledge?category=00000000-0000-4000-8000-000000000000', 422);
   });
 
-  it.fails('[AC-S07-08] detail 200, 401 and 404 match the contract', async () => {
+  it('[AC-S07-08] detail 200, 401 and 404 match the contract', async () => {
     await check('getKnowledge', `/knowledge/${sample('public', 'published').uuid}`, 200);
     await check('getKnowledge', `/knowledge/${sample('restricted', 'published').uuid}`, 401);
     await check('getKnowledge', `/knowledge/${sample('public', 'draft').uuid}`, 404);
     await check('getKnowledge', '/knowledge/00000000-0000-4000-8000-000000000000', 404);
   });
 
-  it.fails('[AC-S07-08] categories and tags match the contract', async () => {
+  it('[AC-S07-08] categories and tags match the contract', async () => {
     await check('listCategories', '/categories', 200);
     await check('listTags', '/tags', 200);
   });
