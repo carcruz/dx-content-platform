@@ -1,10 +1,11 @@
 import path from 'node:path';
 import { test, type Page } from '@playwright/test';
+import { env } from '../support/env.js';
 import { sample, seed } from '../support/seed.js';
 import { authFile, OUT_DIR } from './setup.js';
 
-// One test per image in docs/screenshots (except the Grafana one, which needs Grafana's
-// own login). File names are the ones the README and the guides already link to.
+// One test per image in docs/screenshots. File names are the ones the README and the
+// guides already link to.
 
 type Role = 'anonymous' | 'reader' | 'editor';
 
@@ -116,3 +117,20 @@ for (const shot of SHOTS) {
     });
   });
 }
+
+test.describe('grafana-overview.png', () => {
+  test.use({
+    // Tall enough that Grafana renders every panel (it only draws panels in view).
+    viewport: { width: 1600, height: 1650 },
+    extraHTTPHeaders: { Authorization: env.grafanaAuth() },
+  });
+
+  test('capture grafana-overview.png', async ({ page }) => {
+    await page.goto(`${env.grafanaUrl}/d/platform-overview?kiosk&from=now-15m&to=now`);
+    await page.getByText('PASS').first().waitFor();
+    await page.getByText('Firing and pending alerts').waitFor();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1500); // time series finish drawing after their data arrives
+    await page.screenshot({ path: path.join(OUT_DIR, 'grafana-overview.png') });
+  });
+});
