@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
+import { unpublishTestItems } from '../support/cleanup.js';
 import { assertMatchesContract } from '../support/contract.js';
 import { env } from '../support/env.js';
 import { fileForm, pdf, png } from '../support/files.js';
@@ -60,6 +61,9 @@ const anonymousCanSee = async (id: string): Promise<boolean> => {
 const fields = (body: unknown) => ((body as ErrorBody).error.details ?? []).map((d) => d.field);
 
 describe('S08 API v1 write', () => {
+  // Leaves no published [test] items behind for later suites (E2E-01 counts the listing).
+  afterAll(() => unpublishTestItems('api write'));
+
   it('[AC-S08-01] editor create: 201, Location, contract-valid body, listed for anonymous', async () => {
     const res = await create();
     const id = res.body.data.id;
