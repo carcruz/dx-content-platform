@@ -208,6 +208,11 @@ test.describe('E2E-05 editor unpublishes', () => {
     await expect(page.getByText('Draft', { exact: true }).first()).toBeVisible();
     // A draft is not published yet, so its date is labelled as the date it is meant to go out.
     await expect(page.locator('dt', { hasText: 'Publish date' })).toBeVisible();
+    // Back on the page later, editors see who can open it (nobody but editors, for a draft).
+    await page.goto(`/knowledge/${id}`);
+    await expect(page.getByRole('complementary', { name: 'Editor view' })).toContainText(
+      'Only editors can see this page.',
+    );
 
     expect((await anonymous.goto(`/knowledge/${id}`))?.status()).toBe(404);
     await anonymous.goto(`/?q=${encodeURIComponent('e2e edit')}`);

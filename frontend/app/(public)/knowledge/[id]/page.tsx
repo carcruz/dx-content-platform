@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { cache } from 'react';
+import { EditorBar } from '@/components/EditorBar';
 import { FormattedDate } from '@/components/FormattedDate';
 import { listingHref } from '@/components/listing-url';
 import { parseSaveOutcome } from '@/components/save-outcome';
@@ -58,6 +59,8 @@ export default async function KnowledgePage({ params, searchParams }: Props) {
     <article className="kh-container kh-detail" aria-labelledby="item-title">
       {/* After a save from the editor form (S10): what happened and where to go next. */}
       {saved && canEdit && <SaveNotice outcome={saved} item={item} />}
+      {/* The save notice already says who can see the item, so the bar waits until next time. */}
+      {canEdit && !saved && <EditorBar item={item} />}
       <nav className="vf-breadcrumbs kh-breadcrumbs" aria-label="Breadcrumb">
         <ul className="vf-breadcrumbs__list kh-breadcrumbs__list">
           <li className="vf-breadcrumbs__item">
@@ -88,16 +91,6 @@ export default async function KnowledgePage({ params, searchParams }: Props) {
           {item.title}
         </h1>
         <p className="vf-text-body vf-text-body--2 kh-detail__summary">{item.summary}</p>
-        {canEdit && (
-          <p className="kh-detail__edit">
-            <Link
-              className="vf-button vf-button--secondary vf-button--sm"
-              href={`/editor/${item.id}/edit`}
-            >
-              Edit<span className="vf-u-sr-only"> {item.title}</span>
-            </Link>
-          </p>
-        )}
         <dl className="kh-detail__meta">
           <div>
             <dt>Content owner</dt>
