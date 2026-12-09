@@ -4,6 +4,7 @@ import {
   getMetrics,
   recordAuthEvent,
   recordContentWrite,
+  recordHttpRequest,
   renderMetrics,
   resetMetricsForTests,
   trackUpstream,
@@ -49,6 +50,13 @@ describe('metrics (S11)', () => {
     const text = (await renderMetrics()).body;
     expect(text).not.toContain('/api/v1/knowledge/abc');
     expect(text).toContain('http_request_duration_seconds_bucket');
+  });
+
+  it('recordHttpRequest records a request handled by another wrapper', async () => {
+    recordHttpRequest('/api/v1/knowledge', 'GET', 200, 0.02);
+    expect(await value('http_requests_total', { route: '/api/v1/knowledge', status: '200' })).toBe(
+      1,
+    );
   });
 
   it('counts a thrown error as 500 and rethrows it', async () => {
