@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
+import { RememberListing } from '@/components/BackToResults';
 import { EmptyState } from '@/components/EmptyState';
 import { KnowledgeCard } from '@/components/KnowledgeCard';
 import { listingHref, parseListingParams } from '@/components/listing-url';
@@ -58,6 +59,7 @@ export default async function ListingPage({
 
   return (
     <>
+      <RememberListing href={listingHref(state)} />
       {tipsRole && <WelcomeTips role={tipsRole} next={listingHref(state)} />}
       <section className="kh-intro" aria-labelledby="page-title">
         <div className="kh-container">

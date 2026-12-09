@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { cache } from 'react';
+import { BackToResults } from '@/components/BackToResults';
 import { EditorBar } from '@/components/EditorBar';
 import { FormattedDate } from '@/components/FormattedDate';
 import { listingHref } from '@/components/listing-url';
@@ -12,7 +13,7 @@ import { SignInPrompt } from '@/components/SignInPrompt';
 import { StatusBadges } from '@/components/StatusBadges';
 import { ApiError } from '@/lib/api/errors';
 import type { KnowledgeDetail } from '@/lib/api/types';
-import { currentAuth, currentUser, getKnowledge } from '@/lib/content';
+import { currentAuth, currentUser, getKnowledge, listKnowledge } from '@/lib/content';
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -54,6 +55,14 @@ export default async function KnowledgePage({ params, searchParams }: Props) {
   if (item === 'sign-in') return <SignInPrompt next={`/knowledge/${id}`} />;
   const saved = parseSaveOutcome((await searchParams).saved);
   const canEdit = (await currentUser())?.roles.includes('editor') ?? false;
+  // Up to three other published items in the same category, as this person may see them.
+  const related = (
+    await listKnowledge({ category: item.category.id, pageSize: 4 }, await currentAuth()).catch(
+      () => null,
+    )
+  )?.data
+    .filter((other) => other.id !== item.id)
+    .slice(0, 3);
 
   return (
     <article className="kh-container kh-detail" aria-labelledby="item-title">
@@ -184,10 +193,33 @@ export default async function KnowledgePage({ params, searchParams }: Props) {
         </aside>
       </div>
 
+      {related && related.length > 0 && (
+        <section className="kh-related" aria-labelledby="related-title">
+          <h2 id="related-title" className="kh-related__title">
+            More in {item.category.name}
+          </h2>
+          <ul className="kh-related__list">
+            {related.map((other) => (
+              <li key={other.id}>
+                <Link className="vf-link kh-related__link" href={`/knowledge/${other.id}`}>
+                  {other.title}
+                </Link>
+                <span className="kh-related__date">
+                  <FormattedDate value={other.publishedAt} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="kh-related__all">
+            <Link className="vf-link" href={listingHref({ category: item.category.id })}>
+              All {item.category.name.toLowerCase()} content
+            </Link>
+          </p>
+        </section>
+      )}
+
       <p className="kh-detail__back">
-        <Link className="vf-link" href="/">
-          ← Back to all content
-        </Link>
+        <BackToResults />
       </p>
     </article>
   );
