@@ -5,7 +5,7 @@ SHELL := /bin/bash
 COMPOSE := docker compose
 TESTS   := tests
 
-.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e test-persistence smoke test
+.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e test-persistence clean-test-content smoke test
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -68,9 +68,14 @@ test-e2e: ## Playwright E2E + accessibility against the running stack
 test-persistence: ## Data survives docker compose down && up (AC-S01-08)
 	SLOW=1 npm --prefix $(TESTS) run test:integration -- platform.slow
 
-test-stack: test-integration test-e2e ## All stack suites
+test-stack: ## All stack suites, then delete the items they created (even when a suite fails)
+	@status=0; $(MAKE) test-integration test-e2e || status=$$?; \
+	  scripts/delete-test-content.sh; exit $$status
+
+clean-test-content: ## Delete the [test] items test suites leave behind (drafts included)
+	scripts/delete-test-content.sh
 
 smoke: ## Quick health check of a running stack
 	scripts/smoke.sh
 
-test: reset lint test-unit test-stack smoke test-persistence ## Full run from a clean state
+test: reset lint test-unit test-stack smoke test-persistence clean-test-content ## Full run from a clean state
