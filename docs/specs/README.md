@@ -7,14 +7,14 @@ These specs turn both into work packages that one agent (or person) can pick up,
 ## How the documents fit together
 
 ```
-docs/brief.md ──► requirements.md ──► S01…S13 specs ──► acceptance criteria (AC-*) ──► tests
+docs/brief.md ──► requirements.md ──► S01…S14 specs ──► acceptance criteria (AC-*) ──► tests
  (client ask)      (R-* IDs,           (work packages,     (Given/When/Then,            (cite AC IDs
                     traceability)       tasks, ownership)    one test each)               in their names)
 ```
 
 - **requirements.md**: every requirement in the brief gets an ID (`R-API-03`) and maps to the spec that delivers it.
 - **testing-strategy.md**: the test layers, tools, conventions and the rules that stop regressions.
-- **S01–S13**: one spec per work package. Each one has its scope, owned paths, dependencies, acceptance criteria and a task checklist.
+- **S01–S14**: one spec per work package. Each one has its scope, owned paths, dependencies, acceptance criteria and a task checklist.
 
 **Traceability rule:** every acceptance criterion has an ID like `AC-S07-04`. The test that proves it carries that ID in its name, for example `it('[AC-S07-04] returns 422 for an unknown category')`. `grep -r "AC-S07-04"` then finds the spec line and its proof. An AC without a test is not done.
 
@@ -35,6 +35,7 @@ docs/brief.md ──► requirements.md ──► S01…S13 specs ──► acce
 | [S11](S11-observability.md) | Observability: Prometheus, Grafana, logs | Ops | 1 | S01 | Done |
 | [S12](S12-ci-cd.md) | CI/CD: GitHub Actions | Ops | 1→3 | S01 | Done |
 | [S13](S13-documentation.md) | README, diagrams, API docs | Integrator | 3 | all | Done |
+| [S14](S14-frontend-overview.md) | Frontend: overview of published content | Frontend | 3 | S07, S09 | In progress |
 | [Testing](testing-strategy.md) | Test harness and cross-cutting suites | QA | 0→3 | S01 | Done |
 
 Status values: **Ready** (can start), **Blocked** (waiting on a decision or dependency), **In progress**, **In review**, **Done** (all ACs proven by passing tests and merged).

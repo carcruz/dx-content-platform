@@ -137,7 +137,7 @@ export default defineConfig({
             { text: 'Requirements', link: '/specs/requirements' },
             { text: 'Testing strategy', link: '/specs/testing-strategy' },
             {
-              text: 'Specs S01–S13',
+              text: 'Specs S01–S14',
               collapsed: true,
               items: [
                 { text: 'S01 Compose and contracts', link: '/specs/S01-platform-compose' },
@@ -153,6 +153,7 @@ export default defineConfig({
                 { text: 'S11 Observability', link: '/specs/S11-observability' },
                 { text: 'S12 CI/CD', link: '/specs/S12-ci-cd' },
                 { text: 'S13 Documentation', link: '/specs/S13-documentation' },
+                { text: 'S14 Home overview', link: '/specs/S14-frontend-overview' },
               ],
             },
           ],

@@ -47,6 +47,7 @@ Channels: `api-v1` (through the BFF) and `jsonapi` (Drupal directly). The `jsona
 | E2E-05 | Edit a published item to Draft: it disappears from the anonymous listing | editor + anonymous |
 | E2E-06 | Log out: the session cookie is cleared and restricted items are no longer visible | reader |
 | E2E-07 | Keyboard only: log in and submit the create form without a mouse; focus is always visible | editor |
+| E2E-08 | Home overview: bands match what the role can read, lanes and bands link through, table equivalent, keyboard caption, hidden once a search runs (S14) | anonymous + reader |
 
 Every page visited in E2E runs `expectNoA11yViolations(page)`, which fails on any `serious` or `critical` axe violation.
 
