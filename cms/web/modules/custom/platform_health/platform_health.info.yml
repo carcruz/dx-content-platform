@@ -1,0 +1,5 @@
+name: Platform health
+type: module
+description: 'Serves /health: a JSON liveness and database check for Docker healthchecks and monitoring.'
+package: Knowledge Hub
+core_version_requirement: ^11
