@@ -37,7 +37,7 @@ Workflow `editorial_knowledge`: states `draft` and `published`; transitions `cre
 - **AC-S03-04** The `publish` transition sets the node to published, and `unpublish` returns it to draft.
 - **AC-S03-05** `field_supporting_document` stores files under `private://`. A direct `/system/files/...` request by anonymous for a restricted item's PDF returns 403.
 - **AC-S03-06** `changed` updates on every save.
-- **AC-S03-07** A published item with a newer draft revision still serves the published revision to anonymous users and readers.
+- **AC-S03-07** *(Superseded by D22.)* A published item with a newer draft revision still serves the published revision to anonymous users and readers.
 - **AC-S03-08** JSON:API exposes `node--knowledge_content`, `taxonomy_term--category` and `taxonomy_term--tags`. Other resource types not needed by consumers (users' emails, config) are disabled or restricted.
 
 ## Tasks

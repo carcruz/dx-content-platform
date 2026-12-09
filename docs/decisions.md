@@ -102,3 +102,21 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Context:** Next.js 16 with Cache Components sends a prerendered shell and commits to HTTP 200 before a page renders, so a missing item could not return 404 (AC-S09-08) and an outage could not return 503 (AC-S09-11). Every content page depends on the caller and the URL, so there is little static shell to gain.
 **Decision:** Cache Components is off. Pages render on the server per request; `notFound()` runs before streaming, giving a real 404. A Proxy (`frontend/proxy.ts`) probes the CMS `/health` (result cached for 2s) before content pages render; when the CMS is down it answers 503 with the prerendered "temporarily unavailable" page. With `API_MOCK=1` the probe is skipped. The image optimiser is off (CMS images are served as-is with dimensions), which keeps sharp out of the image; the runtime stage is plain Alpine plus the Node binary (226 MB).
 **Consequences:** No partial prerendering or partial prefetching. If the CMS fails between the probe and the render, the error page is shown with 500 instead of 503. Next step if page caching is needed: cache at the API layer (S07 already sends `Cache-Control` for anonymous responses), not in the page shell.
+
+## D22 — Two-state workflow: Draft is a default-revision state (Accepted)
+**Context:** AC-S03-04, AC-S05-06 and E2E-05 require that moving a published item to Draft hides it immediately. AC-S03-07 requires a pending draft to sit behind a live published revision. Content Moderation decides "default revision" per state, so both cannot hold with only Draft and Published.
+**Decision:** Draft is a default-revision state; unpublishing takes effect at once. AC-S03-07 is superseded.
+**Consequences:** Editors cannot stage changes to a live item as a draft. A third "Unpublished" state (or forward revisions) restores it later without API changes.
+
+## D23 — Editors see drafts through a third grant realm (Accepted)
+**Decision:** `knowledge_access` adds the realm `knowledge_unpublished` for users with `view any unpublished content`, and implements `hook_jsonapi_node_filter_access`, so editors get drafts in JSON:API collections. Published restricted items denied to a user are forbidden with a reason containing "restricted", which the BFF maps to 401 (drafts map to 404).
+
+## D24 — Password grant via simple_oauth_password_grant, with consumer default scopes (Accepted)
+**Context:** simple_oauth 6 removed the password grant (D5), and tokens get roles only from scopes.
+**Decision:** `drupal/simple_oauth_password_grant` 2.1.0 adds the grant. A decorator in `knowledge_hub` applies the consumer's scopes (`knowledge:reader`, `knowledge:editor`) when a token request names none; simple_oauth still limits a token to roles the user holds. Only the `frontend-bff` consumer can carry the administrator role, so the BFF can refuse admins (`admin_use_cms`). Reader and editor hold `debug simple_oauth tokens` so the BFF can read a bearer caller's roles from `/oauth/debug`. Access tokens last 15 minutes, refresh tokens 14 days.
+
+## D25 — Writable but trimmed JSON:API (Accepted)
+**Decision:** JSON:API is writable (S08 writes go through it with the user's token; entity and field access still apply). An event subscriber in `knowledge_hub` disables every resource type except `node--knowledge_content`, `taxonomy_term--category`, `taxonomy_term--tags`, `file--file` and `user--user`.
+
+## D26 — Health check that answers before Drupal boots (Accepted)
+**Decision:** a file included from `settings.php` answers `/health` with 503 JSON when the database is unreachable (Drupal cannot boot without it); otherwise the `platform_health` module serves the full check. Composer runs in a build stage based on the production PHP image (binary copied from `composer:2.9.8`) so extension checks match the runtime; the runtime stage removes compilers, and a separate `dev` target carries phpcs and PHPUnit.

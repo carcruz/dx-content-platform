@@ -23,9 +23,10 @@ committed lockfiles. Update this file whenever a pin changes.
 
 | Component | Version | Locked by |
 |---|---|---|
-| Drupal core | 11.4.x (11.4.14 at time of writing) | `cms/composer.lock` (S02) |
-| Drush | 13.8.x | `cms/composer.lock` |
-| Simple OAuth | 6.1.x | `cms/composer.lock` |
+| Drupal core | 11.4.14 | `cms/composer.lock` (S02) |
+| Drush | 13.8.1 | `cms/composer.lock` |
+| Simple OAuth | 6.1.5 | `cms/composer.lock` |
+| Simple OAuth password grant | 2.1.0 | `cms/composer.lock` (D24) |
 | Test tooling | Vitest 5.1.1, Playwright 1.59.1, axe-core/playwright 4.14.1, TypeScript 6.0.3 | `tests/package-lock.json` |
 
 npm installs for this repo used `--before=<date two weeks earlier>` so that
