@@ -52,6 +52,14 @@ The strip is part of the page, never a modal: it blocks nothing and holds no foc
 to the page heading and a live region says the tips are hidden. *Show welcome tips again*
 in the footer brings them back. The tips never name or count content the person can't see.
 
+## Identity
+
+Within the Visual Framework (IBM Plex Sans, VF greens and blues, VF components) the site
+adds a wordmark (three stacked index tabs) and one drawing per category, used for the
+sample images and for cards without an image
+([D35](../decisions.md#d35--branding-inside-the-visual-framework-a-wordmark-and-category-drawings-accepted)).
+Labels are in sentence case.
+
 ## Every state, designed
 
 | State | What the user sees | Status |
