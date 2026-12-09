@@ -77,6 +77,8 @@ jobs:
         run: make lint-compose lint-monitoring
       - name: Test code (tsc, eslint, prettier)
         run: npm --prefix tests run lint
+      - name: GitLab CI structure (offline; no GitLab project)
+        run: node scripts/check-gitlab-ci.mjs
 
   cms:
     needs: changes
