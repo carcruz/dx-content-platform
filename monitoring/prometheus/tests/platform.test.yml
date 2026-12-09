@@ -1,0 +1,117 @@
+# Unit tests for the alert rules: `promtool test rules` (run by `make lint-monitoring`).
+# AC-S11-04 (rule logic): a down target or failing probe fires within 2 minutes and clears.
+# AC-S11-09: a stubbed api_restricted_guard probe that sees 200 fires AccessGuardBroken at once.
+rule_files:
+  - ../rules/platform.yml
+
+evaluation_interval: 15s
+
+tests:
+  - name: "[AC-S11-04] ServiceDown and ProbeFailed fire after 1m and clear on recovery"
+    interval: 15s
+    input_series:
+      # cms is down from 1m to 3m (8 samples), then back.
+      - series: 'up{job="probe_platform", instance="http://cms:8080/health"}'
+        values: '1x3 0x8 1x8'
+      - series: 'probe_success{job="probe_platform", probe="cms_health", instance="http://cms:8080/health"}'
+        values: '1x3 0x8 1x8'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: ServiceDown
+        exp_alerts: []
+      - eval_time: 2m15s
+        alertname: ServiceDown
+        exp_alerts:
+          - exp_labels: { severity: critical, job: probe_platform, instance: "http://cms:8080/health" }
+            exp_annotations:
+              summary: "probe_platform target http://cms:8080/health is down"
+              description: "Prometheus cannot scrape http://cms:8080/health. Check `docker compose ps` and the service logs."
+      - eval_time: 2m15s
+        alertname: ProbeFailed
+        exp_alerts:
+          - exp_labels:
+              { severity: critical, job: probe_platform, probe: cms_health, instance: "http://cms:8080/health" }
+            exp_annotations:
+              summary: "Probe cms_health is failing"
+              description: "Blackbox probe cms_health (http://cms:8080/health) has failed for 1 minute."
+      - eval_time: 4m
+        alertname: ProbeFailed
+        exp_alerts: []
+
+  - name: "[AC-S11-09] AccessGuardBroken fires immediately when the guard probe fails"
+    interval: 15s
+    input_series:
+      # Stubbed probe: the restricted item starts answering 200 instead of 401 at 30s.
+      - series: 'probe_success{job="probe_user_paths", probe="api_restricted_guard", instance="guard"}'
+        values: '1 1 0 0'
+      - series: 'probe_http_status_code{job="probe_user_paths", probe="api_restricted_guard", instance="guard"}'
+        values: '401 401 200 200'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: AccessGuardBroken
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: AccessGuardBroken
+        exp_alerts:
+          - exp_labels:
+              { severity: critical, job: probe_user_paths, probe: api_restricted_guard, instance: guard }
+            exp_annotations:
+              summary: "Anonymous access to restricted content no longer returns 401"
+              description: 'The api_restricted_guard probe did not get 401 (see probe_http_status_code{probe="api_restricted_guard"}). Treat a 200 as a data leak.'
+
+  - name: HighErrorRate fires on more than 5% 5xx for 5 minutes, ignoring health routes
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{route="/api/v1/knowledge", method="GET", status="200"}'
+        values: '0+90x15'
+      - series: 'http_requests_total{route="/api/v1/knowledge", method="GET", status="500"}'
+        values: '0+10x15'
+      - series: 'http_requests_total{route="/api/health/ready", method="GET", status="503"}'
+        values: '0+100x15'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: HighErrorRate
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels: { severity: warning, route: /api/v1/knowledge }
+            exp_annotations:
+              summary: "/api/v1/knowledge: 10% of requests fail with 5xx"
+
+  - name: SlowApi fires when p95 latency stays above 1s for 10 minutes
+    interval: 1m
+    input_series:
+      # Every request lands in the 2.5s bucket.
+      - series: 'http_request_duration_seconds_bucket{route="/api/v1/knowledge", method="GET", le="1"}'
+        values: '0x25'
+      - series: 'http_request_duration_seconds_bucket{route="/api/v1/knowledge", method="GET", le="2.5"}'
+        values: '0+10x25'
+      - series: 'http_request_duration_seconds_bucket{route="/api/v1/knowledge", method="GET", le="+Inf"}'
+        values: '0+10x25'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: SlowApi
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: SlowApi
+        exp_alerts:
+          - exp_labels: { severity: warning, route: /api/v1/knowledge }
+            exp_annotations:
+              summary: "/api/v1/knowledge: p95 latency is 2.425s"
+
+  - name: ContainerRestarting fires on the third restart within 10 minutes
+    interval: 1m
+    input_series:
+      - series: 'container_start_time_seconds{compose_service="cms", compose_project="dx"}'
+        values: '100 100 200 300 400 400'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: ContainerRestarting
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: ContainerRestarting
+        exp_alerts:
+          - exp_labels: { severity: warning, compose_service: cms, compose_project: dx }
+            exp_annotations:
+              summary: "Container cms (dx) restarted 3 times in 10 minutes"
