@@ -121,7 +121,10 @@ export async function renderMetrics(): Promise<{ body: string; contentType: stri
 type Handler<C> = (req: Request, ctx: C) => Response | Promise<Response>;
 
 export interface WithMetricsOptions {
-  /** Log only failures (status >= 500). For high-frequency probes such as health checks. */
+  /**
+   * Log only failures (status >= 500) and requests that arrive with their own X-Request-Id
+   * (someone is tracing them). For high-frequency probes such as health checks.
+   */
   quiet?: boolean;
 }
 
@@ -148,6 +151,7 @@ export function withMetrics<C = unknown>(
 ): (req: Request, ctx: C) => Promise<Response> {
   return (req, ctx) => {
     const requestId = resolveRequestId(req.headers);
+    const traced = req.headers.get(REQUEST_ID_HEADER) === requestId;
     return runWithRequestId(requestId, async () => {
       const m = getMetrics();
       const method = req.method;
@@ -164,7 +168,7 @@ export function withMetrics<C = unknown>(
         const seconds = (performance.now() - started) / 1000;
         m.httpRequests.inc({ route, method, status: String(status) });
         m.httpDuration.observe({ route, method }, seconds);
-        if (!options.quiet || status >= 500) {
+        if (!options.quiet || traced || status >= 500) {
           const level = status >= 500 ? 'error' : status >= 400 ? 'warn' : 'info';
           logger[level]('request', {
             route,
