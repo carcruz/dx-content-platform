@@ -9,9 +9,12 @@ import { SignInPrompt } from '@/components/SignInPrompt';
 import { StatusBadges } from '@/components/StatusBadges';
 import { ApiError } from '@/lib/api/errors';
 import type { KnowledgeDetail } from '@/lib/api/types';
-import { currentAuth, getKnowledge } from '@/lib/content';
+import { currentAuth, currentUser, getKnowledge } from '@/lib/content';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 /**
  * Loads the item once per request (shared by the page and its metadata).
@@ -41,14 +44,20 @@ const formatSize = (bytes: number): string =>
     ? `${(bytes / 1_048_576).toFixed(1)} MB`
     : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
-export default async function KnowledgePage({ params }: Props) {
+export default async function KnowledgePage({ params, searchParams }: Props) {
   await connection();
   const { id } = await params;
   const item = await load(id);
   if (item === 'sign-in') return <SignInPrompt next={`/knowledge/${id}`} />;
+  const saved = (await searchParams).saved === '1';
+  const canEdit = (await currentUser())?.roles.includes('editor') ?? false;
 
   return (
     <article className="kh-container kh-detail" aria-labelledby="item-title">
+      {/* Announced after a save from the editor form (S10). */}
+      <div role="status" className={saved ? 'kh-notice' : undefined}>
+        {saved && <p>Saved. This is how the content looks now.</p>}
+      </div>
       <nav className="vf-breadcrumbs kh-breadcrumbs" aria-label="Breadcrumb">
         <ul className="vf-breadcrumbs__list kh-breadcrumbs__list">
           <li className="vf-breadcrumbs__item">
@@ -79,6 +88,16 @@ export default async function KnowledgePage({ params }: Props) {
           {item.title}
         </h1>
         <p className="vf-text-body vf-text-body--2 kh-detail__summary">{item.summary}</p>
+        {canEdit && (
+          <p className="kh-detail__edit">
+            <Link
+              className="vf-button vf-button--secondary vf-button--sm"
+              href={`/editor/${item.id}/edit`}
+            >
+              Edit<span className="vf-u-sr-only"> {item.title}</span>
+            </Link>
+          </p>
+        )}
         <dl className="kh-detail__meta">
           <div>
             <dt>Content owner</dt>
