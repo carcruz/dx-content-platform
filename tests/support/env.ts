@@ -22,8 +22,17 @@ export const env = {
   frontendUrl:
     process.env.TEST_FRONTEND_URL ?? process.env.FRONTEND_PUBLIC_URL ?? 'http://localhost:3000',
   cmsUrl: process.env.TEST_CMS_URL ?? process.env.CMS_PUBLIC_URL ?? 'http://localhost:8080',
-  prometheusUrl: process.env.TEST_PROMETHEUS_URL ?? 'http://localhost:9090',
-  grafanaUrl: process.env.TEST_GRAFANA_URL ?? 'http://localhost:3001',
+  prometheusUrl:
+    process.env.TEST_PROMETHEUS_URL ?? `http://localhost:${process.env.PROMETHEUS_PORT ?? '9090'}`,
+  grafanaUrl:
+    process.env.TEST_GRAFANA_URL ?? `http://localhost:${process.env.GRAFANA_PORT ?? '3001'}`,
+  /** Host ports from .env (S01 contract). */
+  ports: {
+    frontend: Number(process.env.FRONTEND_PORT ?? 3000),
+    grafana: Number(process.env.GRAFANA_PORT ?? 3001),
+    cms: Number(process.env.CMS_PORT ?? 8080),
+    prometheus: Number(process.env.PROMETHEUS_PORT ?? 9090),
+  },
   get frontendOrigin(): string {
     return required('FRONTEND_PUBLIC_URL');
   },

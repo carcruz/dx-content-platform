@@ -58,7 +58,7 @@ services:
       - cms-files-private:/var/www/private
       - cms-keys:/var/www/keys
     ports:
-      - "8080:8080"
+      - "${CMS_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -78,7 +78,7 @@ services:
       OAUTH_CLIENT_SECRET: ${OAUTH_CLIENT_SECRET}
       SESSION_SECRET: ${SESSION_SECRET}
     ports:
-      - "3000:3000"
+      - "${FRONTEND_PORT:-3000}:3000"
     depends_on:
       cms:
         condition: service_healthy
@@ -97,7 +97,7 @@ services:
       - ./monitoring/prometheus:/etc/prometheus:ro
       - prometheus-data:/prometheus
     ports:
-      - "9090:9090"
+      - "${PROMETHEUS_PORT:-9090}:9090"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/ready"]
       interval: 10s
@@ -121,7 +121,7 @@ services:
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     ports:
-      - "3001:3000"
+      - "${GRAFANA_PORT:-3001}:3000"
     depends_on:
       prometheus:
         condition: service_healthy
@@ -182,7 +182,6 @@ services:
 
 networks:
   platform:
-    name: dx-platform
 
 volumes:
   db-data:

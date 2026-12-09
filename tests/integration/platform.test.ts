@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { composeConfig, composeConfigWarnings, composePs } from '../support/docker.js';
+import { env } from '../support/env.js';
 
 // Spec S01: docs/specs/S01-platform-compose.md
 describe('S01 platform', () => {
@@ -27,12 +28,13 @@ describe('S01 platform', () => {
     expect(composeConfigWarnings().trim()).toBe('');
   });
 
-  it('[AC-S01-03] only ports 3000, 3001, 8080 and 9090 are published on the host', () => {
+  it('[AC-S01-03] only the frontend, Grafana, CMS and Prometheus ports are published', () => {
     const published = Object.values(composeConfig().services)
       .flatMap((s) => s.ports ?? [])
       .map((p) => Number(p.published))
       .sort((a, b) => a - b);
-    expect(published).toEqual([3000, 3001, 8080, 9090]);
+    const { frontend, grafana, cms, prometheus } = env.ports;
+    expect(published).toEqual([frontend, grafana, cms, prometheus].sort((a, b) => a - b));
   });
 
   it('[AC-S01-04] the database is not published on the host', () => {

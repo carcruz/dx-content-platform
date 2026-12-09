@@ -22,7 +22,7 @@ A repository skeleton and Compose file that fix every shared contract (service n
 | `blackbox` | `prom/blackbox-exporter:<tag>` | 9115 | – | `GET /-/healthy` |
 | `mysqld-exporter` | `prom/mysqld-exporter:<tag>` | 9104 | – | (none; Prometheus `up` covers it) |
 
-One user-defined network, `platform`. Named volumes: `db-data`, `cms-files-public`, `cms-files-private`, `cms-keys` (OAuth keys), `prometheus-data`, `grafana-data`.
+Host ports are configurable in `.env` (`FRONTEND_PORT`, `GRAFANA_PORT`, `CMS_PORT`, `PROMETHEUS_PORT`, defaults as above) together with `COMPOSE_PROJECT_NAME`, so several stacks (one per git worktree) can run side by side. One user-defined network, `platform`. Named volumes: `db-data`, `cms-files-public`, `cms-files-private`, `cms-keys` (OAuth keys), `prometheus-data`, `grafana-data`.
 
 ### Environment variables (`.env.example`; every value is a safe local default)
 ```
