@@ -1,0 +1,9 @@
+uuid: b163fdc9-ab3e-4610-b587-e8acd7309c56
+langcode: en
+status: true
+dependencies: {  }
+name: Tags
+vid: tags
+description: 'Free tagging for Knowledge Content.'
+weight: 0
+new_revision: false

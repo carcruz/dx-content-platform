@@ -1,0 +1,23 @@
+uuid: a6b6ec88-da2f-43ff-bf54-2ea65b1bce98
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_access_level
+    - node.type.knowledge_content
+  module:
+    - options
+id: node.knowledge_content.field_access_level
+field_name: field_access_level
+entity_type: node
+bundle: knowledge_content
+label: 'Access level'
+description: 'Restricted content is visible only to signed-in readers and editors.'
+required: true
+translatable: true
+default_value:
+  -
+    value: public
+default_value_callback: ''
+settings: {  }
+field_type: list_string

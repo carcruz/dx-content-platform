@@ -1,0 +1,27 @@
+uuid: 6ec9a4e2-08b1-46c4-a305-fc6a76566117
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_access_level
+field_name: field_access_level
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: public
+      label: Public
+    -
+      value: restricted
+      label: Restricted
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

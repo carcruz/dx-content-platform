@@ -1,0 +1,34 @@
+uuid: 3480f3dc-5b9a-4cd9-8c00-34231ab200df
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - node.type.knowledge_content
+    - taxonomy.vocabulary.tags
+    - workflows.workflow.editorial_knowledge
+  module:
+    - content_moderation
+    - filter
+    - knowledge_access
+    - node
+    - simple_oauth
+    - system
+    - taxonomy
+id: editor
+label: Editor
+weight: 3
+is_admin: false
+permissions:
+  - 'access content'
+  - 'debug simple_oauth tokens'
+  - 'create knowledge_content content'
+  - 'create terms in tags'
+  - 'edit any knowledge_content content'
+  - 'use editorial_knowledge transition create_new_draft'
+  - 'use editorial_knowledge transition publish'
+  - 'use editorial_knowledge transition unpublish'
+  - 'use text format basic_html'
+  - 'view any unpublished content'
+  - 'view knowledge_content revisions'
+  - 'view restricted knowledge content'

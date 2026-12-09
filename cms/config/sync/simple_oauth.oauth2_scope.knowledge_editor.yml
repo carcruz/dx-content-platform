@@ -1,0 +1,22 @@
+uuid: ba82f376-4947-4e03-bf35-964932b62b86
+langcode: en
+status: true
+dependencies: {  }
+id: knowledge_editor
+name: 'knowledge:editor'
+description: 'Create, edit and publish Knowledge Content.'
+grant_types:
+  password:
+    status: true
+    description: 'Create, edit and publish Knowledge Content.'
+  refresh_token:
+    status: true
+    description: 'Create, edit and publish Knowledge Content.'
+  authorization_code:
+    status: true
+    description: 'Create, edit and publish Knowledge Content.'
+umbrella: false
+parent: null
+granularity_id: role
+granularity_configuration:
+  role: editor

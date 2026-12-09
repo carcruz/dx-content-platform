@@ -1,0 +1,19 @@
+uuid: 360a6ef4-c497-429b-9a9d-1439f2baf342
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_owner
+    - node.type.knowledge_content
+id: node.knowledge_content.field_content_owner
+field_name: field_content_owner
+entity_type: node
+bundle: knowledge_content
+label: 'Author / content owner'
+description: 'The team or person responsible for this content.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,22 @@
+uuid: d6a7db33-5cef-4425-a6dc-cb17d0890723
+langcode: en
+status: true
+dependencies: {  }
+id: knowledge_reader
+name: 'knowledge:reader'
+description: 'Read published content, including restricted items.'
+grant_types:
+  password:
+    status: true
+    description: 'Read published content, including restricted items.'
+  refresh_token:
+    status: true
+    description: 'Read published content, including restricted items.'
+  authorization_code:
+    status: true
+    description: 'Read published content, including restricted items.'
+umbrella: false
+parent: null
+granularity_id: role
+granularity_configuration:
+  role: reader

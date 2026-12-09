@@ -1,0 +1,16 @@
+uuid: dcfb69df-9e94-4368-b98b-cd0b9f88dec8
+langcode: en
+status: true
+dependencies:
+  module:
+    - knowledge_access
+    - simple_oauth
+    - system
+id: reader
+label: Reader
+weight: 2
+is_admin: false
+permissions:
+  - 'access content'
+  - 'debug simple_oauth tokens'
+  - 'view restricted knowledge content'

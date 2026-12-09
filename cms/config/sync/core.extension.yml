@@ -1,0 +1,36 @@
+_core:
+  default_config_hash: 4GIX5Esnc_umpXUBj4IIocRX7Mt5fPhm4AgXfE3E56E
+module:
+  block: 0
+  breakpoint: 0
+  consumers: 0
+  content_moderation: 0
+  datetime: 0
+  dblog: 0
+  dynamic_page_cache: 0
+  field: 0
+  file: 0
+  filter: 0
+  image: 0
+  jsonapi: 0
+  knowledge_access: 0
+  knowledge_hub: 0
+  mysql: 0
+  node: 0
+  options: 0
+  path_alias: 0
+  platform_health: 0
+  serialization: 0
+  simple_oauth: 0
+  simple_oauth_password_grant: 0
+  system: 0
+  taxonomy: 0
+  text: 0
+  toolbar: 0
+  user: 0
+  workflows: 0
+  minimal: 1000
+theme:
+  stark: 0
+  claro: 0
+profile: minimal
