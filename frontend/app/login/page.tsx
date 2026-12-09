@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { LoginForm } from '@/components/forms/LoginForm';
 import { currentUser } from '@/lib/content';
+import { demoAccounts } from '@/lib/demo-accounts';
 import { safeNext } from '@/lib/safe-next';
 
 export const metadata: Metadata = { title: 'Sign in', robots: { index: false } };
@@ -21,7 +22,34 @@ export default async function LoginPage({ searchParams }: Props) {
         Sign in to read restricted content, or to create and edit content if you are an editor. CMS
         administrators sign in to the CMS directly.
       </p>
+      <DemoAccounts />
       <LoginForm next={next} />
     </div>
+  );
+}
+
+/** Public demo only (DEMO_ACCOUNTS, decision D33): the throwaway logins, so visitors can try each role. */
+function DemoAccounts() {
+  const accounts = demoAccounts();
+  if (accounts.length === 0) return null;
+  return (
+    <section className="kh-demo-accounts" aria-labelledby="demo-accounts-title">
+      <h2 id="demo-accounts-title" className="kh-demo-accounts__title">
+        Demo accounts
+      </h2>
+      <p className="kh-demo-accounts__note">
+        Try each role. Content goes back to the sample set every night.
+      </p>
+      <dl className="kh-demo-accounts__list">
+        {accounts.map((account) => (
+          <div key={account.username}>
+            <dt>
+              Username <code>{account.username}</code>, password <code>{account.password}</code>
+            </dt>
+            <dd>{account.canDo}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

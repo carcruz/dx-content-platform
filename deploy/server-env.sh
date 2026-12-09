@@ -27,6 +27,8 @@ if [[ ! -f .env ]]; then
   echo "server-env: created .env with new secrets"
 fi
 
+# Shown on the sign-in page (D33); the same public logins as above.
+set_var DEMO_ACCOUNTS "reader:$(grep '^DRUPAL_READER_PASSWORD=' .env | cut -d= -f2),editor:$(grep '^DRUPAL_EDITOR_PASSWORD=' .env | cut -d= -f2)"
 set_var COMPOSE_FILE docker-compose.yml:deploy/docker-compose.demo.yml
 set_var IMAGE_TAG "$tag"
 set_var DEMO_HOST "$host"

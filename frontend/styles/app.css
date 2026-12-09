@@ -973,6 +973,44 @@ html .vf-body.kh-body {
   margin: 0;
 }
 
+/* Public demo sign-in hint (D33) */
+.kh-demo-accounts {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: calc(var(--kh-radius) * 2);
+  background: var(--kh-surface);
+}
+
+.kh-demo-accounts__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.kh-demo-accounts__note {
+  margin: 0 0 0.75rem;
+  color: var(--kh-text-muted);
+}
+
+.kh-demo-accounts__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.kh-demo-accounts__list dt {
+  font-weight: 500;
+}
+
+.kh-demo-accounts code {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.kh-demo-accounts__list dd {
+  margin: 0;
+  color: var(--kh-text-muted);
+}
+
 /* --- Editor dashboard (S10 stretch) --------------------------------------------- */
 
 .kh-dashboard {

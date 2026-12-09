@@ -79,6 +79,8 @@ services:
       SESSION_SECRET: ${SESSION_SECRET}
       # 1 = serve content from the seed fixture instead of the CMS (frontend-only development).
       API_MOCK: ${API_MOCK:-0}
+      # Public demo only: logins shown on the sign-in page (decision D33). Empty = no hint.
+      DEMO_ACCOUNTS: ${DEMO_ACCOUNTS:-}
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
     depends_on:
