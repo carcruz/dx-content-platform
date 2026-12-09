@@ -5,7 +5,7 @@ import { StatusPage } from './StatusPage';
 export function SignInPrompt({ next }: { next: string }) {
   return (
     <div className="kh-container">
-      <StatusPage eyebrow="Restricted content" title="Sign in to view this content" tone="warning">
+      <StatusPage eyebrow="Signed-in only" title="Sign in to view this content" tone="warning">
         <p className="vf-text-body vf-text-body--2">
           This item is available to signed-in staff and partners only. Sign in with your Knowledge
           Hub account to read it.

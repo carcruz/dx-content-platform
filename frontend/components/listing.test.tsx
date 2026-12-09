@@ -75,7 +75,7 @@ describe('StatusBadges', () => {
 
   it('labels restricted items and drafts in text', () => {
     render(<StatusBadges item={{ accessLevel: 'restricted', status: 'draft' }} />);
-    expect(screen.getByText('Restricted')).toBeInTheDocument();
+    expect(screen.getByText('Signed-in only')).toBeInTheDocument();
     expect(screen.getByText('Draft')).toBeInTheDocument();
   });
 });

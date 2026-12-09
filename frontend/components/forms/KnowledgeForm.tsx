@@ -352,7 +352,7 @@ export function KnowledgeForm({
       />
       {radio('accessLevel', [
         ['public', 'Public', '(anyone can read it)'],
-        ['restricted', 'Restricted', '(signed-in users only)'],
+        ['restricted', 'Signed-in only', '(readers must sign in)'],
       ])}
       {radio('status', [
         ['draft', 'Draft', '(only editors can see it)'],

@@ -66,6 +66,8 @@ framework.
   category". Not "Title is required" or "Invalid input".
 - **Hints before errors:** field hints ("One or two sentences shown in listings. At most 1000
   characters.") prevent most errors before they happen.
+- **Say who can see it, not the system's term.** The access level `restricted` appears in the
+  interface as "Signed-in only", which tells readers and editors who can open the item.
 - **"(required)" in the label**, not an asterisk, so the meaning doesn't depend on seeing
   a symbol.
 - **One schema, one set of messages:** the browser form and the API use the same zod schema,

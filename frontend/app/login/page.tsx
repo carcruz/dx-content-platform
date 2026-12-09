@@ -19,8 +19,8 @@ export default async function LoginPage({ searchParams }: Props) {
     <div className="kh-container kh-narrow">
       <h1 className="vf-text vf-text-heading--1">Sign in</h1>
       <p className="vf-text-body vf-text-body--2">
-        Sign in to read restricted content, or to create and edit content if you are an editor. CMS
-        administrators sign in to the CMS directly.
+        Sign in to read signed-in only content, or to create and edit content if you are an editor.
+        CMS administrators sign in to the CMS directly.
       </p>
       <DemoAccounts />
       <LoginForm next={next} />
