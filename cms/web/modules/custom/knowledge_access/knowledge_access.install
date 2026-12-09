@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall hooks for the knowledge_access module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function knowledge_access_install(): void {
+  // Existing nodes need their grants written before the new rules apply.
+  node_access_rebuild();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function knowledge_access_uninstall(): void {
+  node_access_rebuild();
+}

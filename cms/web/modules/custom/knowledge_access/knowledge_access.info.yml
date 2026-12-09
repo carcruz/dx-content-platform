@@ -1,0 +1,8 @@
+name: Knowledge access
+type: module
+description: 'Server-side access control for Knowledge Content: node grants keyed on access level and publication status.'
+package: Knowledge Hub
+core_version_requirement: ^11.1
+dependencies:
+  - drupal:node
+  - drupal:options
