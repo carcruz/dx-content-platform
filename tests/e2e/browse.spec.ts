@@ -41,9 +41,12 @@ test.describe('E2E-01 browse as anonymous', () => {
     await expect(card).toContainText(first.contentOwner);
     await expect(card.locator(`time[datetime="${first.publishedDate}"]`)).toBeVisible();
 
-    // A seeded item with a featured image shows it with the API's alt text.
+    // A seeded item with a featured image shows it; on a card it is decorative (alt=""),
+    // because the linked title already names the item.
     const withImage = newestFirst.slice(0, PAGE_SIZE).find((i) => i.featuredImage)!;
-    await expect(page.getByRole('img', { name: withImage.featuredImage!.alt })).toBeVisible();
+    const image = page.getByRole('article').filter({ hasText: withImage.title }).locator('img');
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute('alt', '');
     await expectNoA11yViolations(page);
   });
 

@@ -11,10 +11,12 @@ export function KnowledgeCard({ item }: { item: KnowledgeSummary }) {
       {item.featuredImage ? (
         // Images come from the CMS public URL; the Next image optimiser is not used (keeps the
         // runtime image small and avoids proxying CMS files), so a plain <img> with dimensions.
+        // Decorative here: the linked title says what the card is, and repeating the alt text
+        // would make every card read twice. The detail page uses the CMS alt text.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={item.featuredImage.url}
-          alt={item.featuredImage.alt}
+          alt=""
           width={item.featuredImage.width}
           height={item.featuredImage.height}
           loading="lazy"

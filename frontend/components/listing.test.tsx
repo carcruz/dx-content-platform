@@ -44,15 +44,15 @@ describe('listing URL state', () => {
 
 describe('KnowledgeCard', () => {
   it('[AC-S09-01] shows title, summary, image, category, content owner and published date', () => {
-    render(<KnowledgeCard item={item} />);
+    const { container } = render(<KnowledgeCard item={item} />);
     const link = screen.getByRole('link', { name: item.title });
     expect(link).toHaveAttribute('href', `/knowledge/${item.id}`);
     expect(screen.getByRole('heading', { level: 3, name: item.title })).toBeInTheDocument();
     expect(screen.getByText(item.summary)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Genome illustration' })).toHaveAttribute(
-      'src',
-      '/img.png',
-    );
+    // The image repeats what the linked title says, so it is decorative (alt="").
+    const image = container.querySelector('img');
+    expect(image).toHaveAttribute('src', '/img.png');
+    expect(image).toHaveAttribute('alt', '');
     expect(screen.getByText('Research')).toBeInTheDocument();
     expect(screen.getByText('Data Services Team')).toBeInTheDocument();
     const time = screen.getByText('12 March 2026');
