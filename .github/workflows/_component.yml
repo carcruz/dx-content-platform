@@ -1,0 +1,158 @@
+# Reusable per-component pipeline (spec S12, decision D18): lint -> unit -> build -> scan.
+# Called by ci.yml once per changed component. The built image is handed to the stack
+# job as an artifact (image-<component>), so the stack tests run the exact image that
+# was scanned. Publishing happens in _publish.yml, only after the stack job is green.
+name: component
+
+on:
+  workflow_call:
+    inputs:
+      component:
+        description: Component name, also the image name (cms or frontend)
+        required: true
+        type: string
+      context:
+        description: Docker build context and source directory
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TRIVY_IMAGE: aquasec/trivy:0.76.2
+  HADOLINT_IMAGE: hadolint/hadolint:v2.15.1
+  # Tag the stack job uses (IMAGE_TAG=ci): never pushed anywhere.
+  LOCAL_IMAGE: ghcr.io/${{ github.repository }}/${{ inputs.component }}:ci
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: hadolint
+        run: docker run --rm -v "$PWD:/repo" -w /repo "$HADOLINT_IMAGE" hadolint "${{ inputs.context }}/Dockerfile"
+      - name: Detect toolchain
+        id: tool
+        run: |
+          echo "node=$([[ -f '${{ inputs.context }}/package.json' ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "php=$([[ -f '${{ inputs.context }}/composer.json' ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.tool.outputs.node == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ${{ inputs.context }}/.nvmrc
+          cache: npm
+          cache-dependency-path: ${{ inputs.context }}/package-lock.json
+      - if: steps.tool.outputs.node == 'true'
+        name: tsc, ESLint, Prettier
+        working-directory: ${{ inputs.context }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+      - if: steps.tool.outputs.php == 'true'
+        name: phpcs (Drupal, DrupalPractice) on custom modules
+        working-directory: ${{ inputs.context }}
+        run: |
+          if [[ ! -d web/modules/custom ]] || ! grep -q '"drupal/coder"' composer.json; then
+            echo "No custom modules or drupal/coder yet: skipping phpcs"; exit 0
+          fi
+          docker run --rm -v "$PWD:/app" -w /app composer:2.9.8 sh -c \
+            "composer install --no-interaction --no-progress --ignore-platform-reqs >/dev/null && vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom"
+      - name: Trivy filesystem scan (lockfiles, secrets)
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" "$TRIVY_IMAGE" fs --quiet \
+            --scanners vuln,secret --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 \
+            --skip-dirs node_modules --skip-dirs vendor "/repo/${{ inputs.context }}"
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Detect tests
+        id: tool
+        run: |
+          echo "node=$([[ -f '${{ inputs.context }}/package.json' ]] && grep -q '"test"' '${{ inputs.context }}/package.json' && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "phpunit=$([[ -f '${{ inputs.context }}/phpunit.xml.dist' || -f '${{ inputs.context }}/phpunit.xml' ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.tool.outputs.node == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ${{ inputs.context }}/.nvmrc
+          cache: npm
+          cache-dependency-path: ${{ inputs.context }}/package-lock.json
+      - if: steps.tool.outputs.node == 'true'
+        name: Vitest
+        working-directory: ${{ inputs.context }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - if: steps.tool.outputs.phpunit == 'true'
+        name: PHPUnit (kernel tests)
+        working-directory: ${{ inputs.context }}
+        run: |
+          docker run --rm -v "$PWD:/app" -w /app composer:2.9.8 sh -c \
+            "composer install --no-interaction --no-progress --ignore-platform-reqs >/dev/null && vendor/bin/phpunit"
+      - if: steps.tool.outputs.node != 'true' && steps.tool.outputs.phpunit != 'true'
+        run: echo "No unit tests for ${{ inputs.component }} yet"
+
+  build:
+    needs: [lint, unit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build (BuildKit, GitHub Actions layer cache)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ inputs.context }}
+          tags: ${{ env.LOCAL_IMAGE }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=${{ inputs.component }}
+          cache-to: type=gha,scope=${{ inputs.component }},mode=max
+          outputs: type=docker,dest=${{ runner.temp }}/image.tar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-${{ inputs.component }}
+          path: ${{ runner.temp }}/image.tar
+          retention-days: 1
+
+  scan:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image-${{ inputs.component }}
+          path: ${{ runner.temp }}
+      # Trivy runs from its pinned image rather than a third-party action (smaller supply-chain surface).
+      - name: Trivy image scan (fail on fixable CRITICAL/HIGH)
+        run: |
+          docker run --rm -v "${{ runner.temp }}:/scan" -v "$PWD/.trivyignore:/.trivyignore:ro" "$TRIVY_IMAGE" image \
+            --quiet --input /scan/image.tar --ignorefile /.trivyignore \
+            --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 --format table
+      - name: SBOM (CycloneDX)
+        if: always()
+        run: |
+          docker run --rm -v "${{ runner.temp }}:/scan" "$TRIVY_IMAGE" image --quiet \
+            --input /scan/image.tar --format cyclonedx --output /scan/sbom-${{ inputs.component }}.cdx.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sbom-${{ inputs.component }}
+          path: ${{ runner.temp }}/sbom-${{ inputs.component }}.cdx.json
+          if-no-files-found: ignore
+          retention-days: 30
