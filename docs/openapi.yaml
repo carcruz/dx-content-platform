@@ -34,6 +34,7 @@ tags:
   - name: Taxonomy
   - name: Files
   - name: Auth
+  - name: Docs
 
 security:
   - {}
@@ -88,6 +89,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/KnowledgeList' }
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '503': { $ref: '#/components/responses/UpstreamUnavailable' }
@@ -223,8 +225,24 @@ paths:
           content:
             application/pdf:
               schema: { type: string, format: binary }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/UpstreamUnavailable' }
+
+  /openapi.json:
+    get:
+      tags: [Docs]
+      operationId: getOpenApi
+      summary: This contract, as JSON
+      security:
+        - {}
+      responses:
+        '200':
+          description: The OpenAPI 3.1 document.
+          content:
+            application/json:
+              schema: { type: object }
 
   /uploads/images:
     post:
