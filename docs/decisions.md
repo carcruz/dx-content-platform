@@ -21,7 +21,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 
 ## D4 — Publication workflow with core Content Moderation (Accepted)
 **Decision:** An editorial workflow with Draft and Published states, using core Content Moderation.
-**Consequences:** Matches the required publication status and leaves room for review states later. Editors get "use editorial transition publish".
+**Consequences:** Matches the required publication status and leaves room for review states later. The workflow is `editorial_knowledge`; editors get its `create_new_draft`, `publish` and `unpublish` transitions.
 
 ## D5 — Authentication flow (Accepted)
 **Context:** The frontend must log users in and call protected operations securely.
@@ -41,12 +41,12 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Consequences:** No extra search service at this scale. As content grows, the next step is Search API with Solr or OpenSearch (relevance ranking, facets, full-text body search), behind the same `/api/v1` contract.
 
 ## D8 — Monitoring with Prometheus + Grafana (Accepted)
-**Decision:** Prometheus scrapes cAdvisor (container metrics) and the frontend's `/metrics`. Grafana ships with a provisioned dashboard. Every service has a healthcheck and logs to stdout.
-**Consequences:** Runs locally with no paid tooling. Alert rules live in `monitoring/prometheus/rules/` with promtool unit tests. Next step: Loki for log aggregation and an Alertmanager route.
+**Decision:** Prometheus scrapes the frontend's `/api/metrics`, blackbox probes of user paths, cAdvisor (container metrics) and mysqld-exporter (MariaDB). Grafana ships with three provisioned dashboards. Every service logs to stdout, and every service has a healthcheck except `mysqld-exporter`, whose distroless image has no shell to run one (Prometheus reports it as a target).
+**Consequences:** Runs locally with no paid tooling. Prometheus evaluates the alert rules in `monitoring/prometheus/rules/`, which have promtool unit tests. There is no notification channel locally. Next step: Loki for log aggregation and an Alertmanager route.
 
 ## D9 — CI on GitHub Actions only (Accepted)
-**Context:** The brief's stack table allows "GitHub Actions or GitLab CI/CD", while §8 mentions both. The repository is hosted on GitHub; there is no GitLab project or runner.
-**Decision:** One pipeline, on GitHub Actions: lint, unit, build, Trivy scan, full-stack tests, push to GHCR. An earlier parallel GitLab pipeline was removed because it could never run here, so it was unverified code.
+**Context:** §8 of the brief asks for a pipeline on GitHub Actions *and* GitLab CI/CD; its stack table says "GitHub Actions or GitLab CI/CD". The repository is hosted on GitHub; there is no GitLab project or runner.
+**Decision:** Deliberately meet only half of that requirement. One pipeline, on GitHub Actions: lint, unit, build, Trivy scan, full-stack tests, push to GHCR. An earlier parallel GitLab pipeline was removed because it could never run here, so it was unverified code.
 **Consequences:** No duplicated pipeline to keep in step. Porting is mechanical: reusable workflows become `include` + `extends`, path filters become `rules: changes:`, GHCR becomes the GitLab Container Registry, and the Trivy step already runs from a plain image (D21).
 
 ## D10 — Drupal served by a single php:apache image (Accepted)
@@ -113,7 +113,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 - **ContainerRestarting** uses `changes(container_start_time_seconds[10m])`: cAdvisor has no restart counter.
 - **Trivy from its pinned image**, not `aquasecurity/trivy-action`: fewer third-party actions with write access to the runner, and the same invocation works on any CI platform.
 - **Publish after the stack tests** (`_publish.yml`), not inside `_component.yml`: an image that failed the stack suites is never pushed. Publishing rebuilds from the GitHub Actions layer cache of the scanned build.
-- **Artifact attestations** (`actions/attest-build-provenance`) need a public repository or GitHub Enterprise Cloud. While the repository is private the step is skipped; BuildKit provenance and SBOM are still pushed with the image.
+- **Artifact attestations** (`actions/attest-build-provenance`) need a public repository or GitHub Enterprise Cloud. The repository is public, so they run; on a private repository the step is skipped, and BuildKit provenance and SBOM are still pushed with the image.
 **Consequences:** `/api/v1` handlers record RED metrics with one call (`recordHttpRequest`) from their shared wrapper, and upstream calls go through `trackUpstream`.
 
 ## D22 — Two-state workflow: Draft is a default-revision state (Accepted)
@@ -137,7 +137,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 ## D27 — BFF session: AES-256-GCM cookie with Node crypto, revocation in memory (Accepted)
 **Context:** S06 needs an encrypted, signed `kh_session` cookie holding the Drupal tokens, refreshed once when the access token expires, and a logout after which the same cookie stops working (AC-S06-04). Simple OAuth 6 has no token revocation endpoint.
 **Options:** (a) `iron-session` (small, audited, but one more dependency and its own cookie API), (b) Node's built-in `crypto` with AES-256-GCM, (c) a server-side session store (Redis) with an opaque cookie id.
-**Decision:** (b). AES-256-GCM gives confidentiality and integrity in one standard primitive, in about 60 lines (`frontend/lib/auth/session.ts`), with no new dependency to pin and audit; the key is SHA-256 of `SESSION_SECRET` (at least 32 characters). The cookie is `HttpOnly; SameSite=Lax; Path=/`, `Secure` when `FRONTEND_PUBLIC_URL` is HTTPS, and lives 14 days like the refresh token (about 3 KB). Each session has a random id; logout puts it on an in-memory revocation list until it could have expired, so a kept copy of the cookie is refused. An expired access token is refreshed once by the API wrapper or, for pages, by `proxy.ts`, which writes the renewed cookie back; a failed refresh clears the cookie and answers 401. Cookie-authenticated writes must carry `Origin: FRONTEND_PUBLIC_URL` (login too, against login CSRF); bearer requests skip the check.
+**Decision:** (b). AES-256-GCM gives confidentiality and integrity in one standard primitive, in one small module (`frontend/lib/auth/session.ts`, about 125 lines with the cookie helpers), with no new dependency to pin and audit; the key is SHA-256 of `kh_session:` plus `SESSION_SECRET` (at least 32 characters). The cookie is `HttpOnly; SameSite=Lax; Path=/`, `Secure` when `FRONTEND_PUBLIC_URL` is HTTPS, and lives 14 days like the refresh token (about 3 KB). Each session has a random id; logout puts it on an in-memory revocation list until it could have expired, so a kept copy of the cookie is refused. An expired access token is refreshed once by the API wrapper or, for pages, by `proxy.ts`, which writes the renewed cookie back; a failed refresh clears the cookie and answers 401. Cookie-authenticated writes must carry `Origin: FRONTEND_PUBLIC_URL` (login too, against login CSRF); bearer requests skip the check.
 **Consequences:** No session store to run. The revocation list is per process: with several frontend instances, or after a restart, a copied cookie would work again until its refresh token expires; (c) with Redis is the step for a multi-instance deployment. The Drupal tokens of a logged-out session stay valid in Drupal until they expire (15 minutes / 14 days), but they never left the server. Two parallel requests that both refresh the same expired token race on Simple OAuth's refresh-token rotation; the loser clears the session (the user signs in again). Rare at a 15-minute token life; a per-session refresh lock fixes it if needed.
 
 ## D28 — API v1 write side: validate in the BFF, decide in Drupal (Accepted)
@@ -163,7 +163,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Context:** The documentation is spread over the README, the decision log, diagrams, versions and thirteen specs. Reviewers and future maintainers need one place to read it, with diagrams rendered and a short summary up front.
 **Options:** (a) VitePress, (b) MkDocs Material, (c) Astro Starlight.
 **Decision:** (a). It renders the existing markdown in `docs/` in place: no copies, the files still read correctly on GitHub. It is Node-based like the rest of the repository (pinned, lockfile committed), and has built-in search. Mermaid diagrams are rendered by a small component that loads the library only on pages with a diagram (bundling it into every page, as `vitepress-plugin-mermaid` does, made the site slow to become interactive). A small markdown-it rule turns links that leave `docs/` (to code and config) into GitHub links, so the README is included as a page unchanged. The new pages are `docs/index.md` (a one-page summary of the architecture and decisions) and `docs/guide/` (one explainer per area). `.github/workflows/docs.yml` builds the site on every docs change, so a dead link fails the build, and deploys it from `main`.
-**Consequences:** One more small Node package (`docs/package.json`). (b) is in maintenance mode, and (c) needs more setup for Mermaid. GitHub Pages needs a public repository (or a paid plan for a private one). Until then the deploy job is skipped and the site is built and checked only.
+**Consequences:** One more small Node package (`docs/package.json`). (b) is in maintenance mode, and (c) needs more setup for Mermaid. GitHub Pages needs a public repository (or a paid plan for a private one). The repository is public, so the site deploys from `main`; on a private copy the deploy job is skipped and the site is only built and checked.
 
 
 ## D31 — API reference at `/api-docs` rendered on the server, not Swagger UI (Accepted)
