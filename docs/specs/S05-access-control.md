@@ -60,7 +60,7 @@ Items (seeded, from S04): **PP** = public published, **RP** = restricted publish
 - **AC-S05-08** Module passes phpcs (Drupal and DrupalPractice standards).
 
 ## Tasks
-- [ ] Module: `.info.yml`, `.permissions.yml`, `.module` (two hooks plus an entity save hook if a grant refresh is needed), `.install`.
-- [ ] Kernel test (AC-S05-07).
-- [ ] `tests/integration/access-matrix.ts`: the data-driven table, written first by the QA lane with `it.fails`.
-- [ ] Record the 401 vs 404 vs 403 choices (D15) in decisions.md.
+- [x] Module: `.info.yml`, `.permissions.yml`, `.module` (two hooks plus an entity save hook if a grant refresh is needed), `.install`.
+- [x] Kernel test (AC-S05-07).
+- [x] `tests/integration/access-matrix.ts`: the data-driven table, written first by the QA lane with `it.fails`.
+- [x] Record the 401 vs 404 vs 403 choices (D15) in decisions.md.

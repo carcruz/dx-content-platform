@@ -56,8 +56,8 @@ Seed script: `drush php:script seed.php` reads the JSON, creates the terms and n
 - **AC-S04-06** Every category has at least one public published item.
 
 ## Tasks
-- [ ] Write `content.json` with realistic, original life-science flavoured copy (Wave 0 delivers this file early for the other lanes).
-- [ ] Image and PDF fixtures.
-- [ ] Role config with exactly the permissions above.
-- [ ] Seed script, called from `init.sh` on first install.
-- [ ] Tests: AC-S04-01..06 in `tests/integration/seed.test.ts` and `roles.test.ts`.
+- [x] Write `content.json` with realistic, original life-science flavoured copy (Wave 0 delivers this file early for the other lanes).
+- [x] Image and PDF fixtures.
+- [x] Role config with exactly the permissions above.
+- [x] Seed script, called from `init.sh` on first install.
+- [x] Tests: AC-S04-01..06 in `tests/integration/seed.test.ts` and `roles.test.ts`. (Delivered as `tests/integration/cms-seed-roles.test.ts`.)
