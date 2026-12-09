@@ -17,6 +17,10 @@
 //   - A thrown error is counted as status 500 and rethrown. Map expected errors to responses
 //     (lib/api/errors.ts) inside the handler so the real status code is recorded.
 //
+//   Handlers that already have their own wrapper (lib/api/http.ts `handle`) record the
+//   request with one call at the end instead:
+//     recordHttpRequest('/api/v1/knowledge', request.method, response.status, seconds);
+//
 //   Upstream calls to Drupal:   const res = await trackUpstream('knowledge.list', () => fetch(url, { headers: { ...requestIdHeader() } }));
 //   Auth events (S06):          recordAuthEvent('login_success');
 //   Content writes (S08):       recordContentWrite('create', 'validation');
@@ -118,6 +122,18 @@ export async function renderMetrics(): Promise<{ body: string; contentType: stri
   return { body: await registry.metrics(), contentType: registry.contentType };
 }
 
+/** Records one handled request (RED). `route` is the route template. */
+export function recordHttpRequest(
+  route: string,
+  method: string,
+  status: number,
+  seconds: number,
+): void {
+  const m = getMetrics();
+  m.httpRequests.inc({ route, method, status: String(status) });
+  m.httpDuration.observe({ route, method }, seconds);
+}
+
 type Handler<C> = (req: Request, ctx: C) => Response | Promise<Response>;
 
 export interface WithMetricsOptions {
@@ -153,7 +169,6 @@ export function withMetrics<C = unknown>(
     const requestId = resolveRequestId(req.headers);
     const traced = req.headers.get(REQUEST_ID_HEADER) === requestId;
     return runWithRequestId(requestId, async () => {
-      const m = getMetrics();
       const method = req.method;
       const started = performance.now();
       let status = 500;
@@ -166,8 +181,7 @@ export function withMetrics<C = unknown>(
         throw error;
       } finally {
         const seconds = (performance.now() - started) / 1000;
-        m.httpRequests.inc({ route, method, status: String(status) });
-        m.httpDuration.observe({ route, method }, seconds);
+        recordHttpRequest(route, method, status, seconds);
         if (!options.quiet || traced || status >= 500) {
           const level = status >= 500 ? 'error' : status >= 400 ? 'warn' : 'info';
           logger[level]('request', {
