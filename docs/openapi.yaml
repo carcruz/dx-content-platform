@@ -12,6 +12,8 @@ info:
       cookie. Tokens never reach the browser.
     - Other channels: send `Authorization: Bearer <token>` obtained from the
       CMS OAuth server with your own client. Access rules are identical.
+    - Cookie-authenticated writes must carry the frontend's own `Origin`
+      header (CSRF defence); bearer requests need no `Origin`.
 
     **Access** is enforced by the CMS (node access grants). Anonymous callers
     see public published content; readers also see restricted content; editors
@@ -119,6 +121,7 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
         '415': { $ref: '#/components/responses/UnsupportedMediaType' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '503': { $ref: '#/components/responses/UpstreamUnavailable' }
@@ -169,6 +172,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
         '415': { $ref: '#/components/responses/UnsupportedMediaType' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '503': { $ref: '#/components/responses/UpstreamUnavailable' }
@@ -268,10 +272,13 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/UploadedImage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '413': { $ref: '#/components/responses/PayloadTooLarge' }
         '415': { $ref: '#/components/responses/UnsupportedMediaType' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/UpstreamUnavailable' }
 
   /uploads/documents:
     post:
@@ -297,10 +304,13 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/UploadedDocument' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '413': { $ref: '#/components/responses/PayloadTooLarge' }
         '415': { $ref: '#/components/responses/UnsupportedMediaType' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/UpstreamUnavailable' }
 
   /auth/login:
     post:
@@ -310,6 +320,7 @@ paths:
       description: |
         Sets an httpOnly session cookie. The response never contains a token.
         Administrators manage the CMS directly and get 403 `admin_use_cms`.
+        A request whose `Origin` is not the frontend's own gets 403 (login CSRF).
       security:
         - {}
       requestBody:
@@ -336,18 +347,24 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '415': { $ref: '#/components/responses/UnsupportedMediaType' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
+        '503': { $ref: '#/components/responses/UpstreamUnavailable' }
 
   /auth/logout:
     post:
       tags: [Auth]
       operationId: logout
       summary: Sign out
+      description: |
+        Revokes the session (a kept copy of the cookie stops working) and clears it.
+        Like every cookie-authenticated write, it must come from the frontend's own `Origin`.
       security:
         - sessionCookie: []
       responses:
         '204':
           description: Session cleared.
+        '403': { $ref: '#/components/responses/Forbidden' }
 
   /auth/me:
     get:
