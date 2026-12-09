@@ -55,7 +55,7 @@ The first hour is serial on purpose. Parallel agents only work if the shared con
 |---|---|---|
 | CMS | S02 → S03 → S04 → S05 | real Drupal in Compose |
 | API | S07 | recorded Drupal JSON:API fixtures, then the real CMS once S04 lands |
-| Frontend | S09 | mock of `/api/v1` generated from `openapi.yaml` |
+| Frontend | S09 | in-process mock of the API layer serving the seed fixture (`API_MOCK=1`) |
 | Ops | S11, S12 (build and scan jobs) | Compose stack |
 | QA | access matrix, contract suite, E2E skeletons from ACs, marked as expected-to-fail | spec ACs |
 

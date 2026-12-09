@@ -19,7 +19,7 @@ flowchart LR
 
 | Source | Gives |
 |---|---|
-| Frontend `/api/metrics` (`prom-client`) | Requests, errors and latency per **route template** (bounded label values), Drupal upstream calls, sign-in events, content writes, Node.js runtime |
+| Frontend `/api/metrics` (`prom-client`) | Requests, errors and latency per **route template** (bounded label values), every call to Drupal by operation, sign-in events, content writes, Node.js runtime |
 | Blackbox probes | `cms_health`, `frontend_ready`, `home_page`, `api_list`, **`api_restricted_guard`** |
 | cAdvisor | Per-container CPU, memory, network, restarts |
 | mysqld-exporter | Connections, queries, slow queries, buffer pool |
@@ -53,8 +53,8 @@ unit-tested with `promtool test rules`:
 | `ServiceDown` | a scrape target is down |
 | `ProbeFailed` | any synthetic probe fails |
 | `AccessGuardBroken` | the restricted-item probe gets anything but 401 |
-| `HighErrorRate` | more than 5% of a route's responses are 5xx |
-| `SlowApi` | p95 latency is too high |
+| `HighErrorRate` | more than 5% of a route's responses are 5xx for 5 minutes (health routes excluded) |
+| `SlowApi` | a route's p95 latency stays above 1 second for 10 minutes |
 | `ContainerRestarting` | a container restarted more than twice in 10 minutes |
 
 No notification channel is set up locally. Alertmanager is the next step.
@@ -81,5 +81,5 @@ docker compose logs frontend cms | grep <request-id>
 | Slow API | API (RED) dashboard: is the time in the BFF or in upstream Drupal? |
 | Content looks wrong after experiments | `make reset` reinstalls Drupal and the seed content |
 
-More symptoms: [README → Monitoring and troubleshooting](../../README.md#monitoring-and-troubleshooting).
+More symptoms (ports, Docker resources): [README → Monitoring, security and limitations](../../README.md#monitoring-security-and-limitations).
 Spec: [S11](../specs/S11-observability.md).

@@ -7,7 +7,7 @@
 Users log in through the frontend. The Next.js server holds the Drupal access token; the browser only ever sees an httpOnly session cookie. Other consumers (apps, other sites) can call `/api/v1` with a bearer token from their own OAuth client.
 
 ## Owns
-`frontend/lib/auth/`, `frontend/app/api/v1/auth/`, `frontend/middleware.ts`, `cms/config/sync/simple_oauth.*` and the consumer entity creation in `cms/scripts/init.sh` (coordinate with the CMS lane)
+`frontend/lib/auth/`, `frontend/app/api/v1/auth/`, `frontend/proxy.ts` (named `middleware.ts` before Next.js 16), `cms/config/sync/simple_oauth.*` and the consumer entity creation in `cms/scripts/oauth.php` (coordinate with the CMS lane)
 
 ## Design
 - Simple OAuth consumer `frontend-bff` is confidential, with the secret from `.env`. It is created by `init.sh`. Keys are generated into the `cms-keys` volume, never committed.

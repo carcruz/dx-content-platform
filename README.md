@@ -24,7 +24,7 @@ decisions, then read the guides. Preview it locally: `npm ci --prefix docs && np
 ## Contents
 1. [Architecture](#architecture)
 2. [Technology stack and prerequisites](#technology-stack-and-prerequisites)
-3. [Quick start](#quick-start)
+3. [Quick start](#quick-start) and [a 10-minute tour](#evaluate-it-in-10-minutes)
 4. [Environment variables](#environment-variables)
 5. [Database initialisation and CMS configuration](#database-initialisation-and-cms-configuration)
 6. [Sample content and test users](#sample-content-and-test-users)
@@ -32,10 +32,8 @@ decisions, then read the guides. Preview it locally: `npm ci --prefix docs && np
 8. [API](#api)
 9. [Testing](#testing)
 10. [CI/CD](#cicd)
-11. [Monitoring and troubleshooting](#monitoring-and-troubleshooting)
-12. [Security notes](#security-notes)
-13. [Limitations and next steps](#limitations-and-next-steps)
-14. [Further documentation](#further-documentation)
+11. [Monitoring, security and limitations](#monitoring-security-and-limitations)
+12. [Further documentation](#further-documentation)
 
 ## Architecture
 
@@ -51,12 +49,12 @@ Prometheus ◄── frontend /api/metrics, blackbox probes, cAdvisor, mysqld-ex
   grants from the Access level field, so restricted and draft content are protected in
   JSON:API, views and entity queries alike.
 - **Next.js (frontend + backend-for-frontend):** renders pages on the server and exposes the
-  public `/api/v1`. It keeps OAuth tokens on the server (the browser holds only an
-  encrypted httpOnly cookie) and calls Drupal with the user's own token, so Drupal makes
-  every access decision.
+  public `/api/v1`. It keeps the OAuth tokens encrypted in an `HttpOnly` cookie that page
+  scripts cannot read, and calls Drupal with the user's own token, so Drupal makes every
+  access decision.
 - **Monitoring:** Prometheus scrapes application metrics, container metrics, MariaDB
-  metrics and synthetic probes of real user paths. Grafana ships with three provisioned
-  dashboards and six alert rules.
+  metrics and synthetic probes of real user paths. Prometheus evaluates six alert rules;
+  Grafana ships with three provisioned dashboards.
 
 Diagrams (context, containers, where access is decided, the authenticated write flow):
 [docs/architecture.md](docs/architecture.md). Every significant choice, with its
@@ -104,9 +102,27 @@ make smoke
 Then open http://localhost:3000. To stop: `docker compose down`. To start again from
 nothing: `make reset` (deletes all volumes).
 
-**Running the published images instead of building:** set `IMAGE_TAG=main` (or a release
-tag) in `.env`, then `docker compose pull && docker compose up -d --wait`. The images are
-in the repository's private GHCR packages, so this needs `docker login ghcr.io`.
+**Running the published images instead of building:** set `IMAGE_TAG=v1.0.0` (or `main`)
+in `.env`, then `docker compose pull && docker compose up -d --wait`. The images are public
+packages on GHCR (`ghcr.io/carcruz/dx-content-platform/{cms,frontend}`).
+
+### Evaluate it in 10 minutes
+
+1. **Anonymous:** open http://localhost:3000, search for **genome** (3 results), filter by a
+   category, open an item. Open a restricted item: you are asked to sign in.
+2. **Reader:** sign in as `reader` / `reader-local-only`. **genome** now gives 4 results, and
+   restricted items open. Drafts stay invisible.
+3. **Editor:** sign in as `editor` / `editor-local-only`. The editor dashboard lists drafts
+   too. Create an item with an image and a PDF, save it as a draft, then publish it.
+4. **The server decides, not the page:** run the `curl` examples in [API](#api). A restricted
+   item is 401 without a session, and Drupal's own JSON:API gives the same answer
+   (`curl -s http://localhost:8080/jsonapi/node/knowledge_content | jq '.data | length'`
+   returns only the 12 public, published items).
+5. **API reference:** http://localhost:3000/api-docs.
+6. **Monitoring:** Grafana at http://localhost:3001 (`admin` / `grafana-local-only`) opens on
+   the platform overview, including the probe that checks restricted content stays closed.
+7. **Decisions:** the one-page summary at
+   [carcruz.github.io/dx-content-platform](https://carcruz.github.io/dx-content-platform/).
 
 ## Environment variables
 
@@ -148,8 +164,13 @@ MariaDB itself is initialised by the official image. A script in
 `monitoring/mariadb/initdb/` adds a read-only user for the metrics exporter.
 
 To export CMS config after changing it in the admin UI:
-`docker compose exec cms drush config:export -y`, then copy the files from the container
-into `cms/config/sync` and commit them.
+
+```bash
+docker compose exec cms drush config:export -y
+docker compose cp cms:/var/www/html/config/sync/. cms/config/sync/
+```
+
+then review and commit the changes.
 
 ## Sample content and test users
 
@@ -177,10 +198,11 @@ Try the keyword **genome**: 3 results anonymously, 4 as a reader.
 |---|---|---|
 | Frontend | http://localhost:3000 | `reader` or `editor` at `/login` |
 | Editor dashboard | http://localhost:3000/editor | `editor` |
-| API | http://localhost:3000/api/v1 | none, cookie or bearer token |
+| API | http://localhost:3000/api/v1/knowledge (base path `/api/v1`) | none, cookie or bearer token |
 | API reference | http://localhost:3000/api-docs | |
 | OpenAPI document | http://localhost:3000/api/v1/openapi.json | |
 | CMS administration | http://localhost:8080/user/login | `admin` |
+| CMS JSON:API (internal; published locally for the access tests) | http://localhost:8080/jsonapi | |
 | Grafana | http://localhost:3001 | `admin` / `grafana-local-only` |
 | Prometheus | http://localhost:9090 (alerts: `/alerts`) | |
 | Health | http://localhost:3000/api/health, http://localhost:8080/health | |
@@ -276,7 +298,8 @@ One repository, one pipeline per component, one image per component
 **GitHub Actions** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), on every pull
 request and push to `main`:
 
-1. **changes:** path filters decide which components changed.
+1. **changes:** on pull requests, path filters decide which components changed. Pushes to
+   `main` and tags run everything.
 2. **lint:** repository checks (pinned images, secrets, traceability, actionlint, hadolint, promtool).
 3. **Per component** (`_component.yml`, only if that component changed): lint, unit tests,
    image build with layer cache, Trivy scan of the image and the lockfiles (fails on fixable
@@ -286,8 +309,8 @@ request and push to `main`:
 5. **publish** (`_publish.yml`, `main` and `v*` tags only, after the stack passed): pushes
    `ghcr.io/carcruz/dx-content-platform/{cms,frontend}` tagged `sha-…`, `main` and the version,
    with SBOM and provenance.
-6. **ci-ok:** the single required status check. It passes when every job passed or was
-   correctly skipped.
+6. **ci-ok:** one aggregate status for the whole run. It is green only when every job passed
+   or was correctly skipped, so it is the check to require if branch protection is turned on.
 
 Actions are pinned by commit SHA and jobs get least-privilege tokens.
 
@@ -295,102 +318,68 @@ Actions are pinned by commit SHA and jobs get least-privilege tokens.
 `IMAGE_TAG=<version> docker compose pull && docker compose up -d --wait && make smoke`.
 There is no hosted target, because the brief rules out paid cloud services.
 
-**Why GitHub Actions only:** the repository lives on GitHub, so one pipeline that really
-runs on every push is worth more than a second one that never could (decision D9). The
-pipeline maps one-to-one onto GitLab CI (reusable workflows become `include` + `extends`,
-path filters become `rules: changes:`, GHCR becomes the GitLab Container Registry).
+**Why GitHub Actions only:** the brief asks for GitHub Actions *and* GitLab CI. Only the first
+is built: the repository lives on GitHub, and a GitLab pipeline that never runs would be
+unverified code (decision D9). The pipeline maps one-to-one onto GitLab CI (reusable
+workflows become `include` + `extends`, path filters become `rules: changes:`, GHCR becomes
+the GitLab Container Registry).
 
-## Monitoring and troubleshooting
+The documentation site is built on every docs change and deployed to GitHub Pages from
+`main` (`.github/workflows/docs.yml`).
 
-Grafana (http://localhost:3001) opens on **Platform overview**:
-- service up/down;
-- synthetic probes of real user paths (CMS health, frontend readiness, home page, API list);
-- the **access guard probe**, which requests a restricted item anonymously and expects 401;
-- active alerts;
-- API request and error rates.
+## Monitoring, security and limitations
 
-Two more dashboards:
-- **API (RED):** rate, errors and p50/p95/p99 latency per route; Drupal upstream latency and
-  errors; sign-in events; content writes.
-- **Containers:** CPU, memory and restarts per container; MariaDB connections and queries.
-
-Alert rules (Prometheus, http://localhost:9090/alerts): `ServiceDown`, `ProbeFailed`,
-`AccessGuardBroken` (restricted content reachable anonymously), `HighErrorRate`, `SlowApi`,
-`ContainerRestarting`. There is no notification channel locally.
-
-**Following a request:** every API response carries `X-Request-Id`, which the frontend
-logs as one JSON line per request and forwards to Drupal, whose access log records it too.
+**Monitoring.** Grafana (http://localhost:3001) opens on *Platform overview*: services up or
+down, synthetic probes of real user paths, the **access guard probe** (asks for a restricted
+item anonymously every 15 seconds and expects 401), active alerts and API traffic. Two more
+dashboards cover API rate, errors and latency per route, and containers plus MariaDB.
+Prometheus (http://localhost:9090/alerts) evaluates six alert rules, including
+`AccessGuardBroken`. Every API response carries `X-Request-Id`, which appears in both the
+frontend and the CMS logs:
 
 ```bash
 curl -si http://localhost:3000/api/v1/knowledge | grep -i x-request-id
 docker compose logs frontend cms | grep <request-id>
 ```
 
+Details and a troubleshooting table: [Observability](docs/guide/observability.md).
+
 **Common problems:**
 
 | Symptom | Fix |
 |---|---|
 | `port is already allocated` | Change `FRONTEND_PORT`, `CMS_PORT`, `GRAFANA_PORT` or `PROMETHEUS_PORT` in `.env`, keeping `FRONTEND_PUBLIC_URL` and `CMS_PUBLIC_URL` in step |
-| First `up` is slow | Images build from source; later builds use the layer cache |
 | A service is unhealthy | `docker compose ps`, then `docker compose logs <service>`. The CMS logs each init step |
-| Content looks wrong after experiments | `make reset` reinstalls Drupal and the seed content |
 | Pages show "service unavailable" | The CMS is down or still installing: check `docker compose ps cms` |
-| Prometheus or Grafana unhealthy, logs say `prometheus.yml: no such file` | The repo is outside the folders Docker shares with its VM (Colima and Docker Desktop share your home folder by default). Clone it under your home folder |
-| Containers killed or very slow (often on Apple Silicon with Colima or Docker Desktop) | Give Docker at least 4 CPUs and 8 GB RAM |
+| Prometheus or Grafana unhealthy, logs say `prometheus.yml: no such file` | The repo is outside the folders Docker shares with its VM. Clone it under your home folder |
+| Containers killed or very slow (often on Apple Silicon) | Give Docker at least 4 CPUs and 8 GB RAM |
+| Content looks wrong after experiments | `make reset` reinstalls Drupal and the seed content |
 
-## Security notes
+**Security.** Access rules are enforced in Drupal with node grants, for every channel; the
+BFF calls Drupal with the user's own token and may refuse a request early, but never grants
+access Drupal would refuse. Cookie writes are CSRF-checked by `Origin`, input is validated
+twice (zod, then Drupal), body HTML is sanitised, uploads are checked by content, and PDFs
+live in private storage behind access-checked routes. Details and the known gaps (no login
+rate limiting, no security headers yet, a public metrics endpoint):
+[Running it for real](docs/guide/operations.md#security-gaps-before-production).
 
-- **Access control is enforced in Drupal**, with node grants keyed on Access level and
-  publication state. The BFF calls Drupal with the user's own token, never with elevated
-  credentials. The access-matrix tests call Drupal directly to prove the rules hold
-  without the BFF.
-- **Tokens never reach the browser.** The browser holds an AES-256-GCM encrypted,
-  `HttpOnly`, `SameSite=Lax` cookie. Cookie-authenticated writes must send an `Origin` that
-  matches `FRONTEND_PUBLIC_URL` (CSRF protection).
-- **Administrators are kept separate.** They work in the CMS only; the frontend refuses their sign-in.
-- **Input is validated twice:** zod in the BFF (the same schema as the form), then Drupal
-  entity validation. Body HTML is sanitised with an allowlist. Uploads are checked by
-  content (magic bytes), not by extension, with size limits.
-- **Supporting PDFs** are stored on Drupal's private file system and served only through
-  access-checked routes.
-- **No secrets in git.** `.env` is ignored, OAuth keys are generated at first start into a
-  volume, and `.env.example` holds local-only values.
-- **Supply chain:** exact image and package versions, lockfiles committed, actions pinned by
-  SHA, Trivy on every build, non-root containers, minimal runtime images.
-
-Known trade-offs (each recorded in [docs/decisions.md](docs/decisions.md)):
-- **Password grant (D5, D24).** The frontend signs users in with the OAuth password grant,
-  used only by its own server-side client. Authorization code with PKCE is the next step.
-- **Featured images are public (D14).** They are served from public file storage, so a
-  restricted item's image is reachable by anyone who knows its URL.
-- **Logout is tracked in memory (D27).** It only holds for a single frontend instance,
-  because Simple OAuth 6 has no token revocation endpoint.
-
-## Limitations and next steps
-
-- **Search:** move to Search API with Solr or OpenSearch for relevance ranking, facets and
-  full-text body search, behind the same `/api/v1` contract (D7).
-- **Sign-in:** authorization code with PKCE instead of the password grant; shared session
-  revocation (for example Redis) when running several frontend instances.
-- **Editorial workflow:** add a third state, or forward revisions, so a draft can sit behind
-  a live version (D22).
-- **Access:** per-group restricted access through extra grant realms (D11).
-- **Editing:** an accessible rich-text editor (the body is a plain HTML text area today).
-- **Logs:** Loki for log search in Grafana. Alert notifications.
-- **Rendering edge case:** if the CMS fails between the frontend's health check and the page
-  render, the page shows 500 instead of 503 (D20).
+**Limitations and next steps.** Authorization code + PKCE instead of the password grant,
+shared session revocation for several frontend instances, Search API with Solr or OpenSearch,
+per-group restricted access, a rich-text editor, Loki and alert notifications. Each has a
+trigger and a path in [Running it for real](docs/guide/operations.md) and the
+[decision log](docs/decisions.md).
 
 ## Further documentation
 
 | Document | What it covers |
 |---|---|
-| [docs/index.md](docs/index.md), [docs/guide/](docs/guide) | One-page summary, and explainers per area (access control, auth, API, frontend, observability, delivery). Published as the documentation site |
+| [docs/index.md](docs/index.md), [docs/guide/](docs/guide) | One-page summary, and explainers per area (access control, auth, API, frontend, design and UX, observability, delivery, operations). Published as the documentation site |
 | [docs/brief.md](docs/brief.md) | The assessment brief |
-| [docs/specs/README.md](docs/specs/README.md) | How the work was planned and split: work packages, waves, parallel lanes, definitions of ready and done |
+| [docs/specs/README.md](docs/specs/README.md) | How the work was planned: work packages, acceptance criteria, definitions of ready and done |
 | [docs/specs/requirements.md](docs/specs/requirements.md) | Every brief requirement with an ID, mapped to the spec that delivers it |
 | [docs/specs/testing-strategy.md](docs/specs/testing-strategy.md) | Test layers and regression rules |
-| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D30) |
+| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D31) |
 | [docs/architecture.md](docs/architecture.md) | Diagrams |
 | [docs/openapi.yaml](docs/openapi.yaml) | API contract |
 | [docs/versions.md](docs/versions.md) | Pinned versions |
-| [docs/screenshots/](docs/screenshots) | Listing, detail and the Grafana overview |
+| [docs/screenshots/](docs/screenshots) | Listing, detail, user-experience states and the Grafana overview |

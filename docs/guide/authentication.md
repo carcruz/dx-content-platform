@@ -1,7 +1,8 @@
 # Authentication and sessions
 
 **Goal:** users sign in on the frontend, Drupal knows exactly who is calling on every
-request, and **no token ever reaches the browser**.
+request, and **the browser never holds a readable token**: the tokens travel only inside an
+encrypted `HttpOnly` cookie that page scripts cannot read and only the server can decrypt.
 
 ## Two ways in
 
@@ -76,8 +77,9 @@ ambient credential, so they skip the check. `SameSite=Lax` is a second layer.
 The textbook flow is authorization code + PKCE, with Drupal as the authorization server. The
 password grant is deprecated in OAuth 2.1 because the client sees the user's password. Here
 that client is our own server-side BFF, the password goes straight to Drupal, and nothing
-reaches the browser. That keeps the risk low enough for the deadline. Moving to PKCE changes
-only the login routes, not the API contract ([D5](../decisions.md#d5--authentication-flow-accepted)).
+reaches the browser. That keeps the risk low enough for the deadline. Moving to PKCE means a
+redirect to Drupal's login page and a callback route in the BFF; the session cookie, the
+API contract and the access rules stay as they are ([D5](../decisions.md#d5--authentication-flow-accepted)).
 
 ## Where it's tested
 

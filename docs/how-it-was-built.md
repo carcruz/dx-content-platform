@@ -22,13 +22,38 @@ flowchart LR
 5. Decisions made along the way went into the [decision log](decisions.md). Where a decision
    changed a spec (for example D22 superseding AC-S03-07), the spec says so.
 
+## How AI was used
+
+The code and documents were written with AI coding agents (Claude Code), directed and
+reviewed by the author. The method above is what kept that honest:
+
+- **The author owned the decisions.** The architecture, the stack, the access model and every
+  trade-off in the [decision log](decisions.md) were decided by the author. Agents proposed
+  options; a decision was recorded only once it was accepted.
+- **Specs before code.** Agents worked from one spec at a time, with the paths it owns and
+  checkable acceptance criteria. [`AGENTS.md`](../AGENTS.md) is the standing context every
+  agent read first: the non-negotiables, conventions and the definition of done.
+- **Tests as the contract.** An agent's work counted as done only when the tests named after
+  its acceptance criteria passed against the running stack, as anonymous, reader and editor.
+  "It compiles" was never enough.
+- **Small, verified commits.** Each logical change was checked (lint, tests, `make smoke` for
+  stack changes) and committed on its own, so the history shows what changed and why.
+- **Independent review.** Before submission a separate model reviewed the whole documentation
+  against the code and the brief. Its findings were checked by hand and fixed, or recorded as
+  known limitations.
+
+What AI did not change: access control is enforced on the server, nothing is trusted from the
+frontend, and every claim in these docs is meant to be checkable against the code or a test.
+Ideas for AI features *in* the platform are in
+[Running it for real](guide/operations.md#where-ai-fits-next).
+
 ## Where it stands
 
 | | |
 |---|---|
 | Acceptance criteria | 117 |
-| Proven by a test that cites them | 102 |
-| Checked another way | 15: CI behaviour (S12) is checked by running the pipeline, documentation criteria (S13) by review, and one criterion (AC-S03-07) was superseded by D22 |
+| Proven by a test that cites them | 104 |
+| Not cited by a test | 13: nine CI criteria (S12), checked by running the pipeline; three documentation criteria (S13), checked by review and the fresh-clone run; and AC-S03-07, superseded by D22 |
 
 The [testing strategy](specs/testing-strategy.md) describes the test layers and the
 regression rules. [Testing and CI/CD](guide/delivery.md) is the short version.

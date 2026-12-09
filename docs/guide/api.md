@@ -1,8 +1,9 @@
 # The API: `/api/v1`
 
 `/api/v1` is the public contract for every consumer: the frontend and any other site or app.
-It is implemented as Next.js route handlers (a backend-for-frontend), and Drupal JSON:API
-stays internal ([D2](../decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted)).
+It is implemented as Next.js route handlers (a backend-for-frontend, BFF), and Drupal JSON:API
+is not part of the public contract. Locally the CMS port publishes JSON:API so the access
+tests can prove the rules hold without the BFF; in production only the BFF would reach it ([D2](../decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted)).
 
 **Contract:** [`docs/openapi.yaml`](../openapi.yaml) (OpenAPI 3.1). The running stack also
 serves it at `/api/v1/openapi.json`, renders it as a reference page at `/api-docs` (D31), and
@@ -14,8 +15,8 @@ contract tests check every response against it.
 |---|---|---|
 | Shape | Drupal's (`field_*`, `relationships`, `included`) | Plain, purpose-built (`category.name`, `featuredImage.url`) |
 | Stability | Changes with the content model | Versioned. Additive changes only within v1 |
-| Errors | JSON:API error objects | One shape, the right status codes |
-| Tokens | The browser would need one | Stay on the server |
+| Errors | JSON:API error objects; a restricted item is 403 | One shape; restricted is 401 for anonymous callers, drafts 404 |
+| Tokens | The browser would need one in script-readable storage | Encrypted in an `HttpOnly` cookie; bearer tokens for other apps |
 | Search and pagination | Raw filters, no total count | `q`, `category`, `page`, `meta.total` |
 
 The cost is one more layer to maintain. Other channels can still use JSON:API with their own

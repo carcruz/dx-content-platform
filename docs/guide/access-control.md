@@ -3,6 +3,10 @@
 **Rule:** access is decided in Drupal, on the server, for every channel. The frontend only
 reflects the decision. It never makes one.
 
+The BFF may refuse a request early, for example a reader asking for `status=draft` (403) or
+a write without a matching `Origin`, but it never grants access that Drupal would refuse:
+every read and write goes to Drupal with the caller's own token.
+
 ## The rules
 
 | Item | Who can see it |
@@ -91,7 +95,9 @@ Full matrix, with the JSON:API channel: [S05](../specs/S05-access-control.md#acc
   item for another can't pass by accident.
 - **Kernel test:** the grant written for every combination of access level and status.
 - **Changes are immediate:** switching restricted to public, or publishing to draft, takes
-  effect on the next request with no cache clear (AC-S05-05, AC-S05-06).
+  effect on the next request with no cache clear (AC-S05-05, AC-S05-06). The one exception is
+  a shared cache: anonymous API answers allow `max-age=60`, so a proxy or CDN may keep serving
+  a just-unpublished public item for up to a minute. Signed-in answers are never cached.
 - **At runtime:** the `api_restricted_guard` probe requests a restricted item anonymously every
   15 seconds and expects 401. `AccessGuardBroken` fires on any other answer.
 

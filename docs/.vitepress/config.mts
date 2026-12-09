@@ -113,6 +113,7 @@ export default defineConfig({
             { text: 'Design and user experience', link: '/guide/design-ux' },
             { text: 'Observability', link: '/guide/observability' },
             { text: 'Testing and CI/CD', link: '/guide/delivery' },
+            { text: 'Running it for real', link: '/guide/operations' },
           ],
         },
         {

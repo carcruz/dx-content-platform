@@ -9,7 +9,7 @@ A custom, reproducible Drupal 11 image that installs itself from exported config
 Wave 0 left a **placeholder** `cms/Dockerfile` (plain Apache on 8080 as `www-data`, with a static `/health`). Replace it completely. Keep the contract: port 8080, `/health`, the OCI `image.source` label, and the volume paths in `docker-compose.yml` (`/var/www/html/web/sites/default/files`, `/var/www/private`, `/var/www/keys`).
 
 ## Owns
-`cms/Dockerfile`, `cms/.dockerignore`, `cms/composer.json`, `cms/composer.lock`, `cms/docker/` (Apache and PHP config, entrypoint), `cms/scripts/init.sh`, `cms/web/sites/default/settings.php`, `cms/web/modules/custom/platform_health/`
+`cms/Dockerfile`, `cms/.dockerignore`, `cms/composer.json`, `cms/composer.lock`, `cms/docker/` (Apache and PHP config, the `init.sh` entrypoint), `cms/web/sites/default/settings.php`, `cms/web/modules/custom/platform_health/`
 
 ## Design
 - **Build stage** `composer:2.9.8`: `composer install --no-dev --prefer-dist --optimize-autoloader` with only `composer.json` and `composer.lock` copied first, for cache hits.

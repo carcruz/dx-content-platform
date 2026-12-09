@@ -83,7 +83,7 @@ sequenceDiagram
   B->>F: POST /api/v1/auth/login (username, password)
   F->>D: /oauth/token (password grant, frontend-bff client)
   D-->>F: access + refresh token
-  F-->>B: 200 {name, roles} + encrypted httpOnly kh_session cookie
+  F-->>B: 200 {name, roles} + encrypted HttpOnly kh_session cookie
   B->>F: POST /api/v1/uploads/images (cookie, Origin)
   F->>F: Origin check, type by magic bytes, size limit
   F->>D: JSON:API file upload with the editor's token

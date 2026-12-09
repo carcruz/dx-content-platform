@@ -6,9 +6,10 @@ Every requirement in the brief has an ID (`R-API-03`) and maps to a spec (`S07`)
 has acceptance criteria (`AC-S07-04`). **Every acceptance criterion is proven by a test that
 carries its ID in its name**, so `grep -r AC-S07-04` finds the requirement and its proof.
 `scripts/check-traceability.sh` reports any criterion without a test
-([D16](../decisions.md#d16--spec-driven-test-first-delivery-accepted)). The few that remain are
-CI and documentation criteria, checked by running the pipeline and reading the docs rather
-than by a test.
+([D16](../decisions.md#d16--spec-driven-test-first-delivery-accepted)). 104 of 117 criteria
+are cited by a test. The other 13 are CI and documentation criteria, checked by running the
+pipeline and reading the docs, plus one criterion superseded by a decision
+([How it was built](../how-it-was-built.md#where-it-stands)).
 
 How the pieces fit: [Specs overview](../specs/README.md) · [Requirements](../specs/requirements.md) ·
 [Testing strategy](../specs/testing-strategy.md).
@@ -17,12 +18,12 @@ How the pieces fit: [Specs overview](../specs/README.md) · [Requirements](../sp
 
 | Layer | Protects | Tool | Command |
 |---|---|---|---|
-| Static | types, style, Dockerfiles, compose, Prometheus config, pinned images, no secrets | tsc, ESLint, Prettier, phpcs, hadolint, actionlint, promtool | `make lint` |
+| Static | types, style, Dockerfiles, compose, Prometheus config, pinned images, no secrets | tsc, ESLint, Prettier, hadolint, actionlint, promtool | `make lint` |
 | Unit and component | mappers, schemas, session crypto, metrics, UI states | Vitest, Testing Library | `make test-unit` |
 | Contract | every `/api/v1` response matches `openapi.yaml` | Vitest + ajv | `make test-integration` |
 | Integration | the access matrix (via the BFF **and** Drupal directly), auth, writes, CMS install, observability | Vitest against the live stack | `make test-integration` |
 | End-to-end | journeys for each role, with axe accessibility checks on every page | Playwright, in its pinned Docker image | `make test-e2e` |
-| Drupal kernel | the grant logic in isolation | PHPUnit | part of `make test-integration` |
+| Drupal | the grant logic in isolation; Drupal coding standards | PHPUnit kernel tests, phpcs (in the CMS dev image) | part of `make test-integration` |
 | Smoke | health, Prometheus targets, probes, dashboards | `scripts/smoke.sh` | `make smoke` |
 
 `make test` runs all of it from a clean state (`down -v` first). Stack tests use the seed
@@ -46,16 +47,20 @@ flowchart LR
   pub --> ok
 ```
 
-- **Path-filtered components:** a frontend-only change doesn't rebuild the CMS image. Because
-  skipped jobs would block a required check, the **only** required check is the `ci-ok`
-  aggregator ([D18](../decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted)).
+- **Path-filtered components on pull requests:** a frontend-only change doesn't rebuild the CMS
+  image. Pushes to `main` and tags always run everything. Skipped jobs would block a required
+  check, so `ci-ok` aggregates every job into one status, which is the check to require if
+  branch protection is turned on. It isn't on today: the history was built by pushing verified
+  commits straight to `main`
+  ([D18](../decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted)).
 - **The stack job is the reviewer's experience:** it starts from `.env.example` with empty
   volumes, exactly like `docker compose up`. Logs and Playwright traces are uploaded on failure.
 - **Publish only after the stack passes**, so an image that failed the tests is never pushed.
   Images go to `ghcr.io/carcruz/dx-content-platform/{cms,frontend}`, tagged `sha-…`, `main`
   and `vX.Y.Z`, with SBOM and provenance.
-- **Why GitHub Actions only:** the repository lives on GitHub, and a second pipeline that could
-  never run here would be unverified code. Porting to GitLab CI is mechanical
+- **Why GitHub Actions only:** the brief asks for GitHub Actions and GitLab CI. The repository
+  lives on GitHub, and a second pipeline that could never run here would be unverified code.
+  Porting to GitLab CI is mechanical
   ([D9](../decisions.md#d9--ci-on-github-actions-only-accepted)).
 
 ## Supply chain
@@ -76,6 +81,7 @@ IMAGE_TAG=v1.0.0 docker compose pull && docker compose up -d --wait && make smok
 ```
 
 There is no hosted environment, because the brief rules out paid cloud services. This
-documentation site is built and deployed by its own workflow (`docs.yml`).
+documentation site is built and deployed by its own workflow (`docs.yml`). Images, Compose and
+what changes for production: [Running it for real](operations.md).
 
 Spec: [S12](../specs/S12-ci-cd.md).
