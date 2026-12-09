@@ -42,8 +42,10 @@ lint-repo: ## Pinned images, no committed secrets, AC traceability, workflow lin
 lint-compose: env ## Validate docker-compose.yml
 	$(COMPOSE) config -q
 
-lint-monitoring: ## promtool checks for Prometheus config and rules
+lint-monitoring: ## promtool config check + alert rule unit tests, Grafana dashboard lint
 	docker run --rm -v "$(CURDIR)/monitoring/prometheus:/etc/prometheus:ro" --entrypoint promtool prom/prometheus:v3.16.0 check config /etc/prometheus/prometheus.yml
+	docker run --rm -v "$(CURDIR)/monitoring/prometheus:/etc/prometheus:ro" -w /etc/prometheus --entrypoint promtool prom/prometheus:v3.16.0 test rules tests/platform.test.yml
+	scripts/check-dashboards.sh
 
 test-unit: ## Unit and component tests
 	@if [ -f frontend/package.json ] && grep -q '"test"' frontend/package.json; then npm --prefix frontend test; else echo "frontend: no unit tests yet"; fi
