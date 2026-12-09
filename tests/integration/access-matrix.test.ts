@@ -8,18 +8,12 @@ import {
   items,
   restrictedWithPdf,
   searchRows,
-  type Channel,
   type Subject,
 } from './access-matrix.js';
 import { cmsGet, createTestItem, drush, patchItem } from './cms-support.js';
 
 // Spec S05: docs/specs/S05-access-control.md
-// api-v1 rows run through the BFF, which is not built on this branch yet (S07):
-// they are expected to fail until it lands, then must be flipped to `it`.
-// api-v1 rows for signed-in subjects need the BFF cookie session (S06, Wave 2).
-// Pass no subject to keep every api-v1 row of a group pending.
-const itFor = (channel: Channel, subject?: string) =>
-  channel === 'api-v1' && subject !== 'anonymous' ? it.fails : it;
+// Every row runs on both channels: api-v1 (the BFF, cookie session) and jsonapi (Drupal).
 
 const seeded = new Set(seed.items.map((i) => i.uuid));
 
@@ -65,24 +59,21 @@ describe('S05 access matrix', () => {
   describe('detail', () => {
     for (const row of detailRows) {
       const { channel, subject, item, expected } = row;
-      itFor(channel, subject)(
-        `[AC-S05-01] ${channel}: ${subject} gets ${expected} for ${item}`,
-        async () => {
-          const uuid = items[item].uuid;
-          const res =
-            channel === 'jsonapi'
-              ? await jsonapi(`/node/knowledge_content/${uuid}`, { as: subject })
-              : await api(`/knowledge/${uuid}`, { as: subject });
-          expect(res.status).toBe(expected);
-          // api-v1 answers in its contract shape, so a 404 from a missing route does not pass.
-          if (channel === 'api-v1') {
-            expect(res.body).toHaveProperty(
-              expected === 200 ? 'data.id' : 'error.status',
-              expected === 200 ? uuid : expected,
-            );
-          }
-        },
-      );
+      it(`[AC-S05-01] ${channel}: ${subject} gets ${expected} for ${item}`, async () => {
+        const uuid = items[item].uuid;
+        const res =
+          channel === 'jsonapi'
+            ? await jsonapi(`/node/knowledge_content/${uuid}`, { as: subject })
+            : await api(`/knowledge/${uuid}`, { as: subject });
+        expect(res.status).toBe(expected);
+        // api-v1 answers in its contract shape, so a 404 from a missing route does not pass.
+        if (channel === 'api-v1') {
+          expect(res.body).toHaveProperty(
+            expected === 200 ? 'data.id' : 'error.status',
+            expected === 200 ? uuid : expected,
+          );
+        }
+      });
     }
 
     // Integrator contract with the BFF: a 403 for a restricted item says so;
@@ -105,17 +96,14 @@ describe('S05 access matrix', () => {
   describe('collection', () => {
     for (const { channel, subject, status, expected } of collectionRows) {
       const label = Array.isArray(expected) ? `${expected.length} seeded items` : `${expected}`;
-      itFor(channel, subject)(
-        `[AC-S05-02] ${channel}${status ? ` status=${status}` : ''}: ${subject} gets ${label}`,
-        async () => {
-          if (channel === 'jsonapi') {
-            expect(onlySeeded(await jsonapiAll(subject))).toEqual(expected);
-          } else {
-            const got = await apiAll(subject, status ? `&status=${status}` : '');
-            expect(typeof got === 'number' ? got : onlySeeded(got)).toEqual(expected);
-          }
-        },
-      );
+      it(`[AC-S05-02] ${channel}${status ? ` status=${status}` : ''}: ${subject} gets ${label}`, async () => {
+        if (channel === 'jsonapi') {
+          expect(onlySeeded(await jsonapiAll(subject))).toEqual(expected);
+        } else {
+          const got = await apiAll(subject, status ? `&status=${status}` : '');
+          expect(typeof got === 'number' ? got : onlySeeded(got)).toEqual(expected);
+        }
+      });
     }
   });
 
@@ -123,34 +111,31 @@ describe('S05 access matrix', () => {
     const { keyword } = seed.searchFixtures;
     const draftUuids = new Set(seed.items.filter((i) => i.status === 'draft').map((i) => i.uuid));
     for (const { channel, subject, expected } of searchRows) {
-      itFor(channel, subject)(
-        `[AC-S05-03] ${channel}: "${keyword}" returns ${expected} items for ${subject}, all openable`,
-        async () => {
-          let ids: string[];
-          if (channel === 'jsonapi') {
-            const group =
-              `&filter[or][group][conjunction]=OR` +
-              `&filter[t][condition][path]=title&filter[t][condition][operator]=CONTAINS` +
-              `&filter[t][condition][value]=${keyword}&filter[t][condition][memberOf]=or` +
-              `&filter[s][condition][path]=field_summary.value&filter[s][condition][operator]=CONTAINS` +
-              `&filter[s][condition][value]=${keyword}&filter[s][condition][memberOf]=or`;
-            ids = onlySeeded(await jsonapiAll(subject, group));
-          } else {
-            const got = await apiAll(subject, `&q=${keyword}`);
-            expect(typeof got).not.toBe('number');
-            ids = onlySeeded(got as string[]);
-            for (const id of ids) expect(draftUuids.has(id), id).toBe(false);
-          }
-          expect(ids).toHaveLength(expected);
-          for (const id of ids) {
-            const res =
-              channel === 'jsonapi'
-                ? await jsonapi(`/node/knowledge_content/${id}`, { as: subject })
-                : await api(`/knowledge/${id}`, { as: subject });
-            expect(res.status, id).toBe(200);
-          }
-        },
-      );
+      it(`[AC-S05-03] ${channel}: "${keyword}" returns ${expected} items for ${subject}, all openable`, async () => {
+        let ids: string[];
+        if (channel === 'jsonapi') {
+          const group =
+            `&filter[or][group][conjunction]=OR` +
+            `&filter[t][condition][path]=title&filter[t][condition][operator]=CONTAINS` +
+            `&filter[t][condition][value]=${keyword}&filter[t][condition][memberOf]=or` +
+            `&filter[s][condition][path]=field_summary.value&filter[s][condition][operator]=CONTAINS` +
+            `&filter[s][condition][value]=${keyword}&filter[s][condition][memberOf]=or`;
+          ids = onlySeeded(await jsonapiAll(subject, group));
+        } else {
+          const got = await apiAll(subject, `&q=${keyword}`);
+          expect(typeof got).not.toBe('number');
+          ids = onlySeeded(got as string[]);
+          for (const id of ids) expect(draftUuids.has(id), id).toBe(false);
+        }
+        expect(ids).toHaveLength(expected);
+        for (const id of ids) {
+          const res =
+            channel === 'jsonapi'
+              ? await jsonapi(`/node/knowledge_content/${id}`, { as: subject })
+              : await api(`/knowledge/${id}`, { as: subject });
+          expect(res.status, id).toBe(200);
+        }
+      });
     }
   });
 
@@ -165,26 +150,24 @@ describe('S05 access matrix', () => {
         .replace('private://', '/system/files/');
 
     for (const { channel, subject, expected } of fileRows) {
-      itFor(channel)(
-        `[AC-S05-04] ${channel}: ${subject} gets ${expected} for RP's PDF`,
-        async () => {
-          if (channel === 'jsonapi') {
-            const token = subject === 'anonymous' ? undefined : await drupalToken(subject);
-            const res = await cmsGet(pdfPath(), token);
-            expect(res.status).toBe(expected);
-            if (expected === 200) expect(res.text.startsWith('%PDF-')).toBe(true);
-          } else {
-            const detail = await api<{ data: { supportingDocument: { id: string } | null } }>(
-              `/knowledge/${restrictedWithPdf.uuid}`,
-              { as: 'editor' },
-            );
-            const fileId = detail.body.data.supportingDocument?.id;
-            expect(fileId).toBeTruthy();
-            const res = await api(`/files/${fileId}`, { as: subject });
-            expect(res.status).toBe(expected);
-          }
-        },
-      );
+      it(`[AC-S05-04] ${channel}: ${subject} gets ${expected} for RP's PDF`, async () => {
+        if (channel === 'jsonapi') {
+          const token = subject === 'anonymous' ? undefined : await drupalToken(subject);
+          const res = await cmsGet(pdfPath(), token);
+          expect(res.status).toBe(expected);
+          if (expected === 200) expect(res.text.startsWith('%PDF-')).toBe(true);
+        } else {
+          const detail = await api<{ data: { supportingDocument: { url: string } | null } }>(
+            `/knowledge/${restrictedWithPdf.uuid}`,
+            { as: 'editor' },
+          );
+          // The contract exposes the download URL `/api/v1/files/{id}`, not a bare id.
+          const fileId = detail.body.data.supportingDocument?.url.split('/').pop();
+          expect(fileId).toBeTruthy();
+          const res = await api(`/files/${fileId}`, { as: subject });
+          expect(res.status).toBe(expected);
+        }
+      });
     }
   });
 

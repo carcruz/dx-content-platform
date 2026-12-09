@@ -111,20 +111,24 @@ describe('S07 API v1 read', () => {
     expect(res.body.error.code).toBe('forbidden');
   });
 
-  it.fails(
-    '[AC-S07-06] status=any is 403 for reader and returns all 24 items for editor',
-    async () => {
-      const reader = await api<ErrorBody>('/knowledge?status=any', {
-        headers: await bearer('reader'),
-      });
-      expect(reader.status).toBe(403);
-      const editor = await api<List>('/knowledge?status=any&pageSize=50', {
+  it('[AC-S07-06] status=any is 403 for reader and returns all 24 items for editor', async () => {
+    const reader = await api<ErrorBody>('/knowledge?status=any', {
+      headers: await bearer('reader'),
+    });
+    expect(reader.status).toBe(403);
+    // `[test]` items from the write suites are listed too: walk every page, compare the seed.
+    const seeded = new Set(seed.items.map((i) => i.uuid));
+    const found: string[] = [];
+    for (let page = 1; page < 20; page++) {
+      const editor = await api<List>(`/knowledge?status=any&pageSize=50&page=${page}`, {
         headers: await bearer('editor'),
       });
       expect(editor.status).toBe(200);
-      expect(ids(editor.body).sort()).toEqual(seed.items.map((i) => i.uuid).sort());
-    },
-  );
+      found.push(...ids(editor.body).filter((id) => seeded.has(id)));
+      if (editor.body.data.length < 50) break;
+    }
+    expect(found.sort()).toEqual([...seeded].sort());
+  });
 
   // The S05 detail matrix for the api-v1 channel.
   const matrix = {
@@ -155,18 +159,16 @@ describe('S07 API v1 read', () => {
     expect(results).toEqual(expected);
   });
 
-  it.fails(
-    '[AC-S07-10] anonymous 200s are public, max-age=60; authenticated are private, no-store',
-    async () => {
-      const anon = await api('/knowledge');
-      expect(anon.status).toBe(200);
-      expect(anon.headers.get('cache-control')).toBe('public, max-age=60');
-      expect(anon.headers.get('vary')).toBe('Cookie, Authorization');
-      const reader = await api('/knowledge', { headers: await bearer('reader') });
-      expect(reader.status).toBe(200);
-      expect(reader.headers.get('cache-control')).toBe('private, no-store');
-    },
-  );
+  it('[AC-S07-10] anonymous 200s are public, max-age=60; authenticated are private, no-store', async () => {
+    const anon = await api('/knowledge');
+    expect(anon.status).toBe(200);
+    expect(anon.headers.get('cache-control')).toBe('public, max-age=60');
+    // Next.js adds its own RSC and compression values to Vary; ours must be among them.
+    expect(anon.headers.get('vary')).toMatch(/\bCookie, Authorization\b/);
+    const reader = await api('/knowledge', { headers: await bearer('reader') });
+    expect(reader.status).toBe(200);
+    expect(reader.headers.get('cache-control')).toBe('private, no-store');
+  });
 
   it('[AC-S07-11] X-Request-Id is echoed when sent and generated when not', async () => {
     const sent = await api('/knowledge?foo=bar', { headers: { 'X-Request-Id': 'ac-s07-11-test' } });
@@ -182,7 +184,7 @@ describe('S07 API v1 read', () => {
     expect(res.headers.get('x-request-id')).toBe('ac-s07-11-ok');
   });
 
-  it.fails('[AC-S07-12] a <script> saved in the body never reaches the API output', async () => {
+  it('[AC-S07-12] a <script> saved in the body never reaches the API output', async () => {
     const headers = await bearer('editor');
     const created = await jsonapi<{ data: { id: string } }>('/node/knowledge_content', {
       method: 'POST',
