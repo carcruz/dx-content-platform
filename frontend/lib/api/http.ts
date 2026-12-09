@@ -1,8 +1,8 @@
 // Shared plumbing for every /api/v1 route handler: request id, auth resolution,
 // caching headers, the one error shape and one JSON log line per request.
 import { recordHttpRequest } from '@/lib/metrics';
+import { resolveRequestId, runWithRequestId } from '@/lib/request-id';
 import { logUser, resolveAuth } from './auth';
-import { requestIdFrom, runWithContext } from './context';
 import { ApiError, toApiError } from './errors';
 import type { Auth } from './types';
 
@@ -68,13 +68,13 @@ export async function handle(
   options: HandleOptions = {},
 ): Promise<Response> {
   const started = performance.now();
-  const requestId = requestIdFrom(request.headers);
+  const requestId = resolveRequestId(request.headers);
   let auth: Auth = { kind: 'anonymous' };
   let setCookie: string | undefined;
   let response: Response;
   let failure: unknown;
   try {
-    response = await runWithContext({ requestId }, async () => {
+    response = await runWithRequestId(requestId, async () => {
       const resolved = await resolveAuth(request);
       auth = resolved.auth;
       setCookie = resolved.setCookie;

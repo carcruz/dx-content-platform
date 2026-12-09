@@ -1,9 +1,10 @@
 // Request correlation (spec S11, "Logging").
 //
-// Every request handled by `withMetrics` (lib/metrics.ts) runs inside a request
-// context that carries its X-Request-Id: the incoming header if the caller sent a
-// sane one, otherwise a fresh UUID. Code deeper in the call stack (logger, upstream
-// Drupal calls) reads it without threading it through every function signature.
+// Every request handled by `withMetrics` (lib/metrics.ts) or by the /api/v1 wrapper
+// (lib/api/http.ts) runs inside a request context that carries its X-Request-Id: the
+// incoming header if the caller sent a safe one, otherwise a fresh UUID. Code deeper in
+// the call stack (the logger, the Drupal client) reads it without threading it through
+// every function signature, so the content functions keep the signatures pages use.
 //
 // Upstream usage:
 //   await fetch(url, { headers: { ...requestIdHeader(), Accept: 'application/vnd.api+json' } });
@@ -24,7 +25,7 @@ const storage = new AsyncLocalStorage<RequestContext>();
 
 /** The incoming X-Request-Id if it is safe to reuse, otherwise a new UUID. */
 export function resolveRequestId(headers: Headers): string {
-  const incoming = headers.get(REQUEST_ID_HEADER);
+  const incoming = headers.get(REQUEST_ID_HEADER)?.trim();
   return incoming && SAFE_ID.test(incoming) ? incoming : randomUUID();
 }
 

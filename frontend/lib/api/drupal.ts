@@ -3,7 +3,7 @@
 // token through unchanged (Drupal decides access), and turns network failures into
 // 503 upstream_unavailable.
 import { cmsInternalUrl, upstreamTimeoutMs } from './config';
-import { currentRequestId } from './context';
+import { currentRequestId } from '@/lib/request-id';
 import { upstreamUnavailable, UpstreamError } from './errors';
 import type { JsonApiDocument } from './jsonapi';
 import type { Auth } from './types';

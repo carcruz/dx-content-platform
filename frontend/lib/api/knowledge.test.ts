@@ -7,7 +7,7 @@ import notFoundDoc from './__fixtures__/error-404.json';
 import collection from './__fixtures__/node-collection.json';
 import detail from './__fixtures__/node-detail.json';
 import { mockCms, on } from './__fixtures__/mock-cms';
-import { runWithContext } from './context';
+import { runWithRequestId } from '@/lib/request-id';
 import { ApiError } from './errors';
 import { getKnowledge, listCategories, listKnowledge } from './knowledge';
 import type { Auth } from './types';
@@ -66,7 +66,7 @@ describe('listKnowledge', () => {
 
   it('[AC-S07-11] forwards the X-Request-Id of the current request to Drupal', async () => {
     const { calls } = mockCms(on(NODES, { body: collection }));
-    await runWithContext({ requestId: 'req-123' }, () => listKnowledge({}, anonymous));
+    await runWithRequestId('req-123', () => listKnowledge({}, anonymous));
     expect(calls[0]!.headers.get('x-request-id')).toBe('req-123');
   });
 
