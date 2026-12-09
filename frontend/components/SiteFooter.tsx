@@ -24,7 +24,7 @@ export function SiteFooter() {
             </li>
           </ul>
         </nav>
-        <p className="vf-footer__legal kh-footer__legal">
+        <p className="kh-footer__legal">
           Built with the{' '}
           <a href="https://stable.visual-framework.dev/">EMBL-EBI Visual Framework</a>. Sample
           content for demonstration only.
