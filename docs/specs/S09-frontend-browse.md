@@ -6,7 +6,7 @@
 An accessible Next.js frontend, built on the EMBL-EBI Visual Framework, that lets anyone browse, search and read content, with all data fetched on the server.
 
 ## Current state
-Wave 0 left a **placeholder** `frontend/Dockerfile` and `frontend/placeholder/server.mjs` that implement only `/api/health` and `/api/health/ready`. Replace both. Keep the contract: port 3000, both health routes, the OCI `image.source` label, and the runtime env vars listed in `docker-compose.yml`.
+A Next.js 16.4.6 scaffold is on `main` (App Router, TypeScript strict, ESLint, Prettier, Vitest + Testing Library, standalone output, multi-stage non-root Dockerfile, `/api/health` and `/api/health/ready`). Build the pages on top of it. The image is currently 293 MB, so AC-S09-10 (under 250 MB) still needs work. Read `frontend/AGENTS.md`: Next.js 16 differs from older versions, and its docs ship in `node_modules/next/dist/docs/`.
 
 ## Owns
 `frontend/` except the `app/api/` and `lib/api/` and `lib/auth/` folders (S06–S08) and the `app/editor/` and `app/login/` folders (S10): `frontend/Dockerfile`, `frontend/.dockerignore`, `frontend/package.json` + lockfile, `frontend/app/(public)/`, `frontend/components/`, `frontend/styles/`

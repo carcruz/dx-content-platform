@@ -3,4 +3,10 @@
 node_modules/
 .next/
 coverage/
+Dockerfile
+.dockerignore
 *.md
+**/*.test.ts
+**/*.test.tsx
+vitest.config.ts
+vitest.setup.ts
