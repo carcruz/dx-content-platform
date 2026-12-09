@@ -1,0 +1,80 @@
+<?php
+
+/**
+ * @file
+ * OAuth signing keys and consumers (spec S06, Drupal side; decision D5).
+ *
+ * Run by init.sh on every start (`drush php:script`), idempotent:
+ * - generates the RSA key pair into the cms-keys volume if it is missing
+ *   (keys are never in the image or in git: AC-S06-09);
+ * - creates or updates the two confidential consumers from the environment:
+ *   OAUTH_CLIENT_ID (the frontend BFF) and OAUTH_OTHER_CLIENT_ID (a second
+ *   channel, proving other consumers can use the platform), both with the
+ *   password and refresh_token grants and the reader and editor scopes.
+ *   A token only ever carries the roles its user actually has.
+ */
+
+declare(strict_types=1);
+
+use Drupal\consumers\Entity\Consumer;
+use Drupal\simple_oauth\Entity\Oauth2Scope;
+
+$env = static function (string $name): string {
+  $value = getenv($name);
+  if ($value === FALSE || $value === '') {
+    throw new \RuntimeException("Missing environment variable $name");
+  }
+  return $value;
+};
+
+// 1. Keys.
+$config = \Drupal::config('simple_oauth.settings');
+$public = $config->get('public_key');
+$private = $config->get('private_key');
+if (!is_file($public) || !is_file($private)) {
+  $dir = dirname($private);
+  \Drupal::service('simple_oauth.key.generator')->generateKeys($dir);
+  // league/oauth2-server refuses keys that others can read.
+  chmod($private, 0600);
+  chmod($public, 0644);
+  echo "oauth: generated a new key pair in $dir\n";
+}
+else {
+  echo "oauth: key pair present\n";
+}
+
+// 2. Consumers.
+$scopes = array_map(
+  static fn (string $id): array => ['scope_id' => $id],
+  array_keys(Oauth2Scope::loadMultiple(['knowledge_reader', 'knowledge_editor'])),
+);
+$consumers = [
+  [$env('OAUTH_CLIENT_ID'), $env('OAUTH_CLIENT_SECRET'), 'Knowledge Hub frontend (BFF)'],
+  [$env('OAUTH_OTHER_CLIENT_ID'), $env('OAUTH_OTHER_CLIENT_SECRET'), 'Other channel (example consumer)'],
+];
+$storage = \Drupal::entityTypeManager()->getStorage('consumer');
+foreach ($consumers as [$client_id, $secret, $label]) {
+  $existing = $storage->loadByProperties(['client_id' => $client_id]);
+  /** @var \Drupal\consumers\Entity\ConsumerInterface $consumer */
+  $consumer = $existing ? reset($existing) : Consumer::create(['client_id' => $client_id]);
+  $consumer->set('label', $label);
+  $consumer->set('secret', $secret);
+  $consumer->set('confidential', TRUE);
+  $consumer->set('third_party', FALSE);
+  $consumer->set('grant_types', ['password', 'refresh_token']);
+  $consumer->set('scopes', $scopes);
+  // 15 minutes for access tokens, 14 days for refresh tokens.
+  $consumer->set('access_token_expiration', 900);
+  $consumer->set('refresh_token_expiration', 1209600);
+  $consumer->save();
+  echo sprintf("oauth: consumer %s %s\n", $client_id, $existing ? 'updated' : 'created');
+}
+
+// The consumers module installs a "Default Consumer"; it has no secret and
+// no grants, so remove it to keep the client list explicit.
+foreach ($storage->loadByProperties(['is_default' => TRUE]) as $default) {
+  if (!in_array($default->get('client_id')->value, array_column($consumers, 0), TRUE)) {
+    $default->delete();
+    echo "oauth: removed the default consumer\n";
+  }
+}
