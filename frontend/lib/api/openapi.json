@@ -6,9 +6,7 @@
     "summary": "Versioned content API for every channel (websites, apps, integrations).",
     "description": "Public contract of the Knowledge Hub platform, served by the Next.js\nbackend-for-frontend at `/api/v1`. Drupal JSON:API stays internal.\n\n**Authentication**\n- Browser clients: `POST /auth/login` sets an encrypted, httpOnly session\n  cookie. Tokens never reach the browser.\n- Other channels: send `Authorization: Bearer <token>` obtained from the\n  CMS OAuth server with your own client. Access rules are identical.\n- Cookie-authenticated writes must carry the frontend's own `Origin`\n  header (CSRF defence); bearer requests need no `Origin`.\n\n**Access** is enforced by the CMS (node access grants). Anonymous callers\nsee public published content; readers also see restricted content; editors\nalso see drafts and can create and update content.\n\n**Versioning**: the major version is in the path. Additive changes\n(new optional fields, new endpoints) stay in v1. Breaking changes ship as\n`/api/v2`; v1 then returns `Deprecation` and `Sunset` headers.\n\n**Errors** always use the `Error` shape. Every response carries\n`X-Request-Id`.\n\nSpecs: docs/specs/S06-authentication.md, S07-api-read.md, S08-api-write.md.\n"
   },
-  "servers": [
-    { "url": "http://localhost:3000/api/v1", "description": "Local stack" }
-  ],
+  "servers": [{ "url": "http://localhost:3000/api/v1", "description": "Local stack" }],
   "tags": [
     { "name": "Content" },
     { "name": "Taxonomy" },
@@ -62,13 +60,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "-publishedAt",
-                "publishedAt",
-                "title",
-                "-title",
-                "-updatedAt"
-              ],
+              "enum": ["-publishedAt", "publishedAt", "title", "-title", "-updatedAt"],
               "default": "-publishedAt"
             }
           },
@@ -565,10 +557,7 @@
           "accessLevel": { "$ref": "#/components/schemas/AccessLevel" },
           "status": { "$ref": "#/components/schemas/Status" },
           "featuredImage": {
-            "oneOf": [
-              { "$ref": "#/components/schemas/Image" },
-              { "type": "null" }
-            ]
+            "oneOf": [{ "$ref": "#/components/schemas/Image" }, { "type": "null" }]
           }
         }
       },
@@ -601,10 +590,7 @@
           "accessLevel": { "$ref": "#/components/schemas/AccessLevel" },
           "status": { "$ref": "#/components/schemas/Status" },
           "featuredImage": {
-            "oneOf": [
-              { "$ref": "#/components/schemas/Image" },
-              { "type": "null" }
-            ]
+            "oneOf": [{ "$ref": "#/components/schemas/Image" }, { "type": "null" }]
           },
           "body": { "type": "string", "description": "Sanitised HTML." },
           "tags": {
@@ -612,10 +598,7 @@
             "items": { "$ref": "#/components/schemas/Term" }
           },
           "supportingDocument": {
-            "oneOf": [
-              { "$ref": "#/components/schemas/Document" },
-              { "type": "null" }
-            ]
+            "oneOf": [{ "$ref": "#/components/schemas/Document" }, { "type": "null" }]
           }
         }
       },
