@@ -49,7 +49,7 @@ ladder beside it.
   keeps empty months and empty lanes, and counts signed-in-only items (unit tests).
 
 ## Tasks
-- [ ] Overview model with unit tests (AC-S14-07).
-- [ ] Gel-lane component, caption, table and styles; wired into the home page.
-- [ ] E2E for AC-S14-01..06, and home-page rows in `tests/a11y/pages.ts`.
-- [ ] Design guide, D37 and refreshed accessibility report.
+- [x] Overview model with unit tests (AC-S14-07).
+- [x] Gel-lane component, caption, table and styles; wired into the home page.
+- [x] E2E for AC-S14-01..06, and home-page rows in `tests/a11y/pages.ts`.
+- [x] Design guide, D37 and refreshed accessibility report.

@@ -35,7 +35,7 @@ docs/brief.md ──► requirements.md ──► S01…S14 specs ──► acce
 | [S11](S11-observability.md) | Observability: Prometheus, Grafana, logs | Ops | 1 | S01 | Done |
 | [S12](S12-ci-cd.md) | CI/CD: GitHub Actions | Ops | 1→3 | S01 | Done |
 | [S13](S13-documentation.md) | README, diagrams, API docs | Integrator | 3 | all | Done |
-| [S14](S14-frontend-overview.md) | Frontend: overview of published content | Frontend | 3 | S07, S09 | In progress |
+| [S14](S14-frontend-overview.md) | Frontend: overview of published content | Frontend | 3 | S07, S09 | Done |
 | [Testing](testing-strategy.md) | Test harness and cross-cutting suites | QA | 0→3 | S01 | Done |
 
 Status values: **Ready** (can start), **Blocked** (waiting on a decision or dependency), **In progress**, **In review**, **Done** (all ACs proven by passing tests and merged).

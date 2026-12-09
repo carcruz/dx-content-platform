@@ -19,12 +19,12 @@ accessibility is built in and checked.
 
 | User | Goal | Journey |
 |---|---|---|
-| **Visitor** (anonymous) | Find and read public content | Home → search, or one click on a category under the search box → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
+| **Visitor** (anonymous) | Find and read public content | Home → the overview (a band opens an item, a lane name opens a category), or search, or one click on a category under the search box → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
 | **Reader** (signed in) | Also read restricted content | Restricted item → "Sign in to view this content" → sign in → back to the item |
 | **Editor** | Publish and maintain content | Sign in → *Manage content* (filter by status, search) → create or edit → *Save draft* or *Publish* → item with a confirmation saying who can read it, and links back to *Manage content*, *Edit again* or *Create another item* |
 | **Administrator** | Configure the CMS | Works in Drupal's admin UI. The frontend refuses admin sign-ins and points to the CMS |
 
-Each journey is a Playwright test (E2E-01 to E2E-07 in the
+Each journey is a Playwright test (E2E-01 to E2E-08 in the
 [testing strategy](../specs/testing-strategy.md#e2e-journeys-minimum-set)).
 
 ## Visual Framework
@@ -60,10 +60,35 @@ sample images and for cards without an image
 ([D35](../decisions.md#d35--branding-inside-the-visual-framework-a-wordmark-and-category-drawings-accepted)).
 Labels are in sentence case.
 
+## Overview of published content
+
+Above the cards, the unfiltered home page shows everything the person can read as a gel
+([D37](../decisions.md#d37--a-gel-lane-overview-of-published-content-on-the-home-page-accepted),
+spec [S14](../specs/S14-frontend-overview.md)). The Research drawing from D35 becomes the
+chart: each category is a lane, each item a band at the month it was published (newest at the
+top), with a month ladder on the left. It answers the questions a first-time visitor has
+before they know what to search for: what kinds of content are here, how much, and how recent.
+It is the site's one bold element and its one moment of motion: on load the bands run down
+from the wells into place, once.
+
+| Part | How |
+|---|---|
+| Data | The same `/api/v1` listing, with the person's own access, published only. A visitor's gel has no signed-in-only bands and no drafts, and no count includes them. A reader's signed-in-only items are hatched and named "signed-in only" |
+| Links | Each band opens its item. Each lane name, with its count, opens that category's listing |
+| Caption | A line beside the chart names the band under the pointer or with focus. It is part of the page, not a tooltip, so it covers nothing (WCAG 1.4.13) |
+| Text equivalent | *Show the overview as a table* lists the same items (month, title, category) as links |
+| Keyboard | Bands are ordinary links in reading order. *Skip the overview* moves past the chart to the results |
+| Motion | With *reduce motion* switched on, the bands are drawn in place |
+| Phone | The six lanes stay side by side; the lane names turn upright, like labels on a gel photo |
+| When | Only on the unfiltered first page. After a search or a filter, the results come first |
+
+<figure><img src="../screenshots/ux-overview.png" alt="The overview as a visitor sees it: six coloured lanes, Events to Research, with two bands each between June 2025 and July 2026, a month ladder on the left, and the summary and caption beside it" loading="lazy" /><figcaption>The overview as a visitor sees it</figcaption></figure>
+
 ## Every state, designed
 
 | State | What the user sees | Status |
 |---|---|---|
+| Overview | On the unfiltered first page: the gel of what this person can read, its summary, a caption and the table equivalent. Left out when there is nothing published | 200 |
 | Results | A live result count ("3 results for "genome"") and cards with title, summary, image, category, owner and date | 200 |
 | No results | "No content matches …", tips (spelling, what search looks at), *Clear search* and *Browse all content* | 200 |
 | Restricted item, signed out | "Sign in to view this content", with *Sign in* returning to the item | 401 from the API, prompt on the page |
