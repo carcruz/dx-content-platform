@@ -36,8 +36,17 @@ const submitEmpty = (button: string) => async (page: Page) => {
 
 export const PAGES: PageCase[] = [
   // Visitor
-  { role: 'anonymous', name: 'Home with welcome tips', path: '/', keyboard: true },
+  { role: 'anonymous', name: 'Home with welcome tips and overview', path: '/', keyboard: true },
   { role: 'anonymous', name: 'Home, tips hidden', path: '/', prepare: hideTips },
+  {
+    role: 'anonymous',
+    name: 'Home, overview as a table',
+    path: '/',
+    prepare: async (page) => {
+      await page.getByText('Show the overview as a table').click();
+      await page.getByRole('table').waitFor();
+    },
+  },
   { role: 'anonymous', name: 'Search results', path: `/?q=${keyword}` },
   {
     role: 'anonymous',
@@ -67,7 +76,7 @@ export const PAGES: PageCase[] = [
   },
   { role: 'anonymous', name: 'API reference', path: '/api-docs' },
   // Reader
-  { role: 'reader', name: 'Home with welcome tips', path: '/' },
+  { role: 'reader', name: 'Home with welcome tips and overview', path: '/', keyboard: true },
   { role: 'reader', name: 'Signed-in only item', path: `/knowledge/${restricted.uuid}` },
   { role: 'reader', name: 'Editor page, no access', path: '/editor' },
   // Editor
