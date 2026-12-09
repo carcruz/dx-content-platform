@@ -21,9 +21,9 @@ weight: 3
 is_admin: false
 permissions:
   - 'access content'
-  - 'debug simple_oauth tokens'
   - 'create knowledge_content content'
   - 'create terms in tags'
+  - 'debug simple_oauth tokens'
   - 'edit any knowledge_content content'
   - 'use editorial_knowledge transition create_new_draft'
   - 'use editorial_knowledge transition publish'
