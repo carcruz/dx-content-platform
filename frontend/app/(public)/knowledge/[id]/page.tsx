@@ -104,7 +104,8 @@ export default async function KnowledgePage({ params, searchParams }: Props) {
             <dd>{item.contentOwner}</dd>
           </div>
           <div>
-            <dt>Published</dt>
+            {/* A draft is not published yet: its date is when it is meant to go out. */}
+            <dt>{item.status === 'draft' ? 'Publish date' : 'Published'}</dt>
             <dd>
               <FormattedDate value={item.publishedAt} />
             </dd>

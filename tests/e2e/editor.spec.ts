@@ -201,6 +201,8 @@ test.describe('E2E-05 editor unpublishes', () => {
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page).toHaveURL(`/knowledge/${id}?saved=1`);
     await expect(page.getByText('Draft', { exact: true }).first()).toBeVisible();
+    // A draft is not published yet, so its date is labelled as the date it is meant to go out.
+    await expect(page.locator('dt', { hasText: 'Publish date' })).toBeVisible();
 
     expect((await anonymous.goto(`/knowledge/${id}`))?.status()).toBe(404);
     await anonymous.goto(`/?q=${encodeURIComponent('e2e edit')}`);
