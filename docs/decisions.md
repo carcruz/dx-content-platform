@@ -1,0 +1,89 @@
+# Decision log
+
+Short architecture decision records. Each entry: context, decision, consequences. Status is **Accepted**, **Proposed** (still to confirm) or **Superseded**.
+
+---
+
+## D1 — Drupal 11 as the headless CMS (Accepted)
+**Context:** The brief allows Drupal or WordPress.
+**Decision:** Drupal 11.
+**Consequences:** JSON:API, Content Moderation, taxonomy, fine-grained permissions and config management are all in core, so the content model and roles live as exported config and the install is reproducible. Drupal is also the standard CMS at EMBL-EBI. The cost is a heavier image and a steeper learning curve than WordPress.
+
+## D2 — Next.js as frontend and backend-for-frontend (Accepted)
+**Context:** Multiple websites and apps will consume the content. The brief asks for versioning, consistent errors, API docs and secure authentication.
+**Decision:** Next.js (React). Its server-side route handlers expose a versioned public API at `/api/v1`, and Drupal JSON:API stays internal.
+**Consequences:** One stable, documented contract (OpenAPI) for every consumer, independent of Drupal's internals. OAuth tokens stay on the server (httpOnly cookies), never in browser JavaScript. Search and pagination run on the server. The cost is an extra layer to maintain. Other channels can call `/api/v1` directly, or Drupal JSON:API with their own OAuth client.
+
+## D3 — Restricted content enforced with Drupal node access grants (Accepted)
+**Context:** Restricted and unpublished content must be protected on the server, across every endpoint.
+**Decision:** A small custom module, `knowledge_access`, that implements node grants keyed on the Access level field.
+**Consequences:** The rules apply everywhere Drupal checks access (JSON:API, views, entity queries), not only in our API layer. Grants require a permissions rebuild on install, which the init script handles.
+
+## D4 — Publication workflow with core Content Moderation (Accepted)
+**Decision:** An editorial workflow with Draft and Published states, using core Content Moderation.
+**Consequences:** Matches the required publication status and leaves room for review states later. Editors get "use editorial transition publish".
+
+## D5 — Authentication flow (Accepted)
+**Context:** The frontend must log users in and call protected operations securely.
+**Options:**
+- (a) OAuth2 authorization code + PKCE with Drupal as the authorization server and the Next.js server as a confidential client. This is current best practice.
+- (b) Resource owner password grant: simpler, but deprecated in OAuth 2.1.
+**Decision:** (b), the password grant, called only by the Next.js server (a confidential client). The browser never sees a token; it holds an encrypted httpOnly session cookie.
+**Consequences:** Delivered within the deadline with the token kept server-side. The password grant is deprecated in OAuth 2.1 because the client handles the user's password; here that client is our own BFF, which limits the risk. Moving to (a) authorization code + PKCE is the first follow-up and changes only the login routes, not the API contract.
+
+## D6 — MariaDB (Accepted)
+**Decision:** MariaDB, the most common database pairing for Drupal.
+**Consequences:** Well-supported official images and straightforward healthchecks.
+
+## D7 — Server-side search with JSON:API filters (Accepted)
+**Context:** The brief prefers server-side search and pagination.
+**Decision:** Keyword search (CONTAINS on title and summary), category filtering and pagination run in Drupal through JSON:API filters, wrapped by `/api/v1`.
+**Consequences:** No extra search service at this scale. As content grows, the next step is Search API with Solr or OpenSearch (relevance ranking, facets, full-text body search), behind the same `/api/v1` contract.
+
+## D8 — Monitoring with Prometheus + Grafana (Accepted)
+**Decision:** Prometheus scrapes cAdvisor (container metrics) and the frontend's `/metrics`. Grafana ships with a provisioned dashboard. Every service has a healthcheck and logs to stdout.
+**Consequences:** Runs locally with no paid tooling. Next step: Loki for log aggregation and alerting rules.
+
+## D9 — CI on both GitHub Actions and GitLab CI (Accepted)
+**Context:** The brief asks for GitHub Actions **and** GitLab CI/CD.
+**Decision:** Equivalent pipelines on both: lint, test, build, Trivy scan, push to GHCR or the GitLab Registry.
+**Consequences:** Some duplication. The GitHub pipeline is verified on real pushes; the GitLab one is verified only if a GitLab mirror is set up (state which in the README).
+
+## D10 — Drupal served by a single php:apache image (Accepted)
+**Context:** The CMS image needs a web server and PHP runtime.
+**Options:** (a) one `php:8.3-apache` image; (b) nginx + php-fpm as two containers.
+**Decision:** (a). One custom image, simpler healthcheck and Compose graph. Apache listens on 8080 as `www-data`. (b) is the production-grade split, noted as a next step.
+
+## D11 — One restricted access level (Accepted)
+**Context:** The brief says readers see "authorised restricted content".
+**Decision:** A single `restricted` level visible to every authenticated reader, via the `view restricted knowledge content` permission. Per-group restriction (e.g. the Group module or extra grant realms) is a documented extension; the node-grants design supports it without API changes.
+
+## D12 — Editors can edit all Knowledge Content (Accepted)
+**Decision:** `edit any knowledge_content content`. Switching to "own content only" is a one-permission change.
+
+## D13 — Content owner as a text field (Accepted)
+**Context:** The brief allows "text or user reference" for author/content owner.
+**Decision:** A mandatory text field `field_content_owner` (a team or person, as organisations usually publish by team). The node author (uid) is still recorded for audit.
+
+## D14 — Private supporting documents, public images (Accepted)
+**Context:** Files in `public://` are reachable by URL by anyone, which would leak restricted PDFs.
+**Decision:** Supporting PDFs on `private://`, served through Drupal's access-checked file route and proxied by `/api/v1/files/{id}`. Featured images stay on `public://` for simplicity and caching; the trade-off (a restricted item's image is reachable if its URL is known) is documented.
+
+## D15 — Status codes for hidden content (Accepted)
+**Decision:** In `/api/v1`, a restricted item requested anonymously returns 401 (the item's existence is not secret; signing in may grant access). Drafts requested by non-editors return 404 (their existence is hidden). Drupal JSON:API keeps its native 403.
+
+## D16 — Spec-driven, test-first delivery (Accepted)
+**Context:** Work will be split across several parallel agents, and later changes (especially UI) must not silently break behaviour.
+**Decision:** Every requirement in the brief has an ID, maps to a spec in `docs/specs/`, and is proven by tests that cite acceptance-criteria IDs. Tests are written from the ACs before or alongside the code. CI runs the full stack suite on every push.
+**Consequences:** Some up-front cost in specs and harness, repaid by safe parallel work and a traceable answer to "how do you know it works?" in the review.
+
+## D17 — Synthetic probes as the runtime safety net (Accepted)
+**Context:** Tests stop regressions before a merge; something also needs to show breakage at runtime.
+**Decision:** Blackbox exporter probes the key user paths, including an "access guard" probe that expects 401 for a restricted item requested anonymously. The results are shown on the Grafana home dashboard, with alert rules.
+**Consequences:** Grafana shows whether the platform works for users, not just whether containers run. Drupal has no native metrics; it is observed through probes, cAdvisor, MariaDB metrics and the BFF's upstream metrics.
+
+## D18 — Monorepo with per-component pipelines and images (Accepted)
+**Context:** The CMS and frontend each need their own CI pipeline and registry image. The options were one repository or several (cms, frontend, platform/compose).
+**Decision:** One repository. Each component has its own path-filtered pipeline (a reusable GitHub workflow called by an orchestrator; `rules: changes` in GitLab) and its own image: `ghcr.io/<owner>/dx-content-platform/{cms,frontend}`. Images are linked to the repo through the `org.opencontainers.image.source` label, and carry build provenance attestations. Releases are lockstep (`vX.Y.Z` tags both images). The only required status check is an aggregator job, `ci-ok`, because path-filtered jobs that are skipped would otherwise block merges.
+**Why not several repositories:** reviewers clone one repo and run one command. A contract change (`openapi.yaml`, seed data, env vars) lands atomically with the code on both sides of it. The full-stack test suite needs every component at a known version. Splitting would add a compose repo, cross-repo version pinning and multi-PR changes, with no benefit at this team size.
+**Consequences:** A split stays cheap later: each component already has its own Dockerfile, pipeline, image, CODEOWNERS entry and contract (`/api/v1` + OpenAPI). The trigger for splitting is separate teams with different release cadences; the first step would be per-component version tags.
