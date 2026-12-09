@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { RememberListing } from '@/components/BackToResults';
 import { EmptyState } from '@/components/EmptyState';
+import { GelOverview } from '@/components/GelOverview';
 import { KnowledgeCard } from '@/components/KnowledgeCard';
 import { listingHref, parseListingParams } from '@/components/listing-url';
 import { Pagination } from '@/components/Pagination';
@@ -12,6 +13,7 @@ import { WelcomeTips } from '@/components/WelcomeTips';
 import { ApiError } from '@/lib/api/errors';
 import type { KnowledgeList } from '@/lib/api/types';
 import { currentAuth, currentUser, listCategories, listKnowledge } from '@/lib/content';
+import { loadOverview, type Overview } from '@/lib/overview';
 
 export const metadata: Metadata = { title: { absolute: 'Knowledge Hub' } };
 
@@ -38,8 +40,11 @@ export default async function ListingPage({
   // Editors get their tips on the dashboard, where their work starts.
   const tipsRole = !user ? 'visitor' : user.roles.includes('editor') ? null : 'reader';
 
-  const [categories, result] = await Promise.all([
-    listCategories(),
+  // The overview (S14) is for arriving visitors: only on the unfiltered first page.
+  const showOverview = !state.q && !state.category && state.page === 1;
+  const categoriesPromise = listCategories();
+  const [categories, result, overview] = await Promise.all([
+    categoriesPromise,
     listKnowledge(
       { q: state.q, category: state.category, page: state.page, pageSize: PAGE_SIZE },
       auth,
@@ -52,6 +57,9 @@ export default async function ListingPage({
         throw error;
       },
     ),
+    showOverview
+      ? categoriesPromise.then((cats) => loadOverview(auth, cats))
+      : Promise.resolve<Overview | null>(null),
   ]);
 
   const categoryName = categories.find((c) => c.id === state.category)?.name;
@@ -90,7 +98,9 @@ export default async function ListingPage({
         </div>
       </section>
 
-      <section className="kh-container kh-results" aria-labelledby="results-title">
+      {overview && <GelOverview overview={overview} />}
+
+      <section id="results" className="kh-container kh-results" aria-labelledby="results-title">
         <h2 id="results-title" className="vf-u-sr-only">
           Results
         </h2>

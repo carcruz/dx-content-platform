@@ -1521,3 +1521,340 @@ html .vf-body.kh-body {
   min-height: 24px;
   line-height: 24px;
 }
+
+/* --- Overview: gel lanes (spec S14, D37) ----------------------------------------- */
+/* The Research drawing (D35) at full size: one lane per category, one band per item at
+   its publish month, newest at the top. The one moving moment on the site: on load the
+   bands run down from the wells into place, once. */
+
+.kh-gel-section {
+  padding-top: 2.5rem;
+}
+
+.kh-gel-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+
+.kh-gel-intro__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.kh-gel-intro__summary {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.kh-gel-intro__how,
+.kh-gel-intro__key {
+  margin: 0 0 0.75rem;
+  color: var(--kh-text-muted);
+  line-height: 1.5;
+}
+
+.kh-gel-intro__key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kh-gel-key {
+  flex: none;
+  width: 2rem;
+  height: 0.875rem;
+  border-radius: 3px;
+}
+
+.kh-gel-key--restricted {
+  border: 2px solid var(--kh-text-muted);
+  background: repeating-linear-gradient(135deg, var(--kh-text-muted) 0 3px, #fff 3px 6px);
+}
+
+/* The caption: a fixed line in the page that names the band in focus. */
+.kh-gel-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-height: 4.5rem;
+  margin: 1.25rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--kh-green-dark);
+  background: var(--kh-surface);
+}
+
+.kh-gel-caption__title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.kh-gel-caption__meta {
+  color: var(--kh-text-muted);
+  font-size: 0.875rem;
+}
+
+.kh-gel-intro__skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+/* The gel. --pitch is one band step; a row grows by a pitch per extra band in a lane. */
+.kh-gel {
+  --pitch: 1.75rem;
+  --band: 1.5rem;
+  --well: 1rem;
+  --head: 3rem;
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 1rem 1.25rem 1.25rem 0.75rem;
+  border: 1px solid var(--kh-border);
+  border-radius: 8px;
+  background: #f5f8f7;
+}
+
+.kh-gel__ladder {
+  position: relative;
+  height: calc(var(--head) + var(--well) + var(--height) * var(--pitch));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh-gel__ladder li {
+  position: absolute;
+  top: calc(var(--head) + var(--well) + var(--top) * var(--pitch));
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  height: var(--pitch);
+  color: var(--kh-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The ladder's own marker bands, like a size standard beside the samples. */
+.kh-gel__ladder li::after {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 2px;
+  background: #9a9c9b;
+}
+
+.kh-gel__lanes {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh-gel__lane {
+  margin: 0;
+}
+
+.kh-gel__lane-head {
+  display: flex;
+  align-items: flex-end;
+  height: var(--head);
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kh-gel__lane-link,
+.kh-gel__lane-link:visited {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.375rem;
+  width: 100%;
+  min-height: 1.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 3px solid var(--c);
+  color: var(--kh-text);
+  text-decoration: none;
+}
+
+.kh-gel__lane-link:hover .kh-gel__lane-name {
+  text-decoration: underline;
+}
+
+.kh-gel__count {
+  color: var(--kh-text-muted);
+  font-weight: 400;
+}
+
+.kh-gel__track {
+  position: relative;
+  height: calc(var(--well) + var(--height) * var(--pitch));
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--c) 9%, #fff),
+    color-mix(in srgb, var(--c) 3%, #fff)
+  );
+}
+
+.kh-gel__well {
+  position: absolute;
+  top: 0.25rem;
+  right: 18%;
+  left: 18%;
+  height: 0.5rem;
+  border: 2px solid color-mix(in srgb, var(--c) 55%, #fff);
+  border-radius: 2px;
+}
+
+.kh-gel__bands {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh-gel__bands > li {
+  position: absolute;
+  top: calc(var(--well) + var(--top) * var(--pitch) + (var(--pitch) - var(--band)) / 2);
+  right: 14%;
+  left: 14%;
+  margin: 0;
+  animation: kh-gel-run 1100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes kh-gel-run {
+  from {
+    opacity: 0.2;
+    transform: translateY(calc(var(--top) * var(--pitch) * -1 - 0.5rem));
+  }
+}
+
+.kh-gel__band {
+  display: block;
+  height: var(--band);
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.kh-gel__band--restricted {
+  border: 2px solid var(--c);
+  background: repeating-linear-gradient(135deg, var(--c) 0 3px, #fff 3px 6px);
+}
+
+.kh-gel__band:hover {
+  filter: brightness(1.2);
+}
+
+/* The table equivalent. */
+.kh-gel-table {
+  margin-top: 1.25rem;
+}
+
+.kh-gel-table > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: var(--kh-blue-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kh-gel-table__scroll {
+  overflow-x: auto;
+}
+
+.kh-gel-table__table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.kh-gel-table__table th,
+.kh-gel-table__table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--kh-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kh-gel-table__table thead th {
+  border-bottom-width: 2px;
+}
+
+.kh-gel-table__table td:first-child {
+  white-space: nowrap;
+}
+
+.kh-gel-table__access {
+  color: var(--kh-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kh-gel__bands > li {
+    animation: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  .kh-gel-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kh-gel-caption {
+    min-height: 0;
+  }
+}
+
+/* Phone: narrow lanes, so the lane names turn upright like labels on a gel photo. */
+@media (max-width: 40rem) {
+  .kh-gel {
+    --head: 6.5rem;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.375rem;
+    padding: 0.75rem 0.75rem 1rem 0.5rem;
+  }
+
+  .kh-gel__lanes {
+    gap: 0.25rem;
+  }
+
+  .kh-gel__ladder li {
+    font-size: 0.6875rem;
+  }
+
+  .kh-gel__ladder li::after {
+    display: none;
+  }
+
+  .kh-gel__lane-head {
+    justify-content: center;
+  }
+
+  .kh-gel__lane-link,
+  .kh-gel__lane-link:visited {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: auto;
+    min-width: 1.5rem;
+    padding: 0 0 0 0.25rem;
+    border-bottom: 0;
+    border-left: 3px solid var(--c);
+    transform: rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+}
