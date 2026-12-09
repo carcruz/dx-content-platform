@@ -1,4 +1,6 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+import { resolveSession } from '@/lib/auth/current';
+import { SESSION_COOKIE } from '@/lib/auth/session';
 import { checkReadiness } from '@/lib/health';
 
 // Runs before rendering (Next.js 16 Proxy, Node.js runtime).
@@ -49,19 +51,60 @@ async function unavailablePage(): Promise<string> {
   }
 }
 
-export async function proxy() {
-  if (process.env.API_MOCK === '1' || (await cmsReachable())) return NextResponse.next();
-  return new NextResponse(await unavailablePage(), {
-    status: 503,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'Retry-After': '30',
-    },
-  });
+/** The Cookie header with `kh_session` replaced (or removed when `value` is null). */
+function withSessionCookie(header: string | null, value: string | null): string {
+  const others = (header ?? '')
+    .split(';')
+    .map((c) => c.trim())
+    .filter((c) => c && !c.startsWith(`${SESSION_COOKIE}=`));
+  return [...others, ...(value ? [`${SESSION_COOKIE}=${value}`] : [])].join('; ');
+}
+
+// Spec S06/S10: pages cannot set cookies while rendering, so the session is refreshed
+// here, before rendering. The renewed cookie goes to the browser (Set-Cookie) and to the
+// page being rendered (the forwarded Cookie header). An unusable session is cleared.
+// Then /editor/* needs a session: anonymous visitors go to /login?next=… (the role
+// check, 403 for readers, is in the editor pages themselves).
+export async function proxy(request: NextRequest) {
+  const cookie = request.cookies.get(SESSION_COOKIE)?.value;
+  let resolved: Awaited<ReturnType<typeof resolveSession>> = { session: null, invalid: false };
+  try {
+    resolved = await resolveSession(cookie);
+  } catch {
+    // CMS unreachable during a refresh: render as anonymous; the CMS check below answers.
+    resolved = { session: null, invalid: false };
+  }
+
+  const { pathname, search } = request.nextUrl;
+  if (pathname.startsWith('/editor') && !resolved.session) {
+    const login = new URL('/login', request.url);
+    login.searchParams.set('next', `${pathname}${search}`);
+    const res = NextResponse.redirect(login, 303);
+    if (resolved.setCookie) res.headers.append('Set-Cookie', resolved.setCookie);
+    return res;
+  }
+
+  if (process.env.API_MOCK !== '1' && !(await cmsReachable())) {
+    return new NextResponse(await unavailablePage(), {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': '30',
+      },
+    });
+  }
+
+  if (!resolved.setCookie) return NextResponse.next();
+  const headers = new Headers(request.headers);
+  headers.set('cookie', withSessionCookie(request.headers.get('cookie'), resolved.sealed ?? null));
+  const res = NextResponse.next({ request: { headers } });
+  res.headers.append('Set-Cookie', resolved.setCookie);
+  return res;
 }
 
 export const config = {
-  // Content pages only: API routes report their own 503 (S07); health stays independent.
-  matcher: ['/', '/knowledge/:path*'],
+  // Pages only: API routes resolve the session and report their own 503 (S07);
+  // health stays independent.
+  matcher: ['/', '/knowledge/:path*', '/editor/:path*', '/login'],
 };

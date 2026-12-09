@@ -22,20 +22,22 @@ import '@/styles/fonts.css';
 import '@/styles/app.css';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { UserMenu } from '@/components/UserMenu';
+import { currentUser } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: { default: 'Knowledge Hub', template: '%s | Knowledge Hub' },
   description: 'Discover and read published knowledge content.',
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body className="vf-body kh-body">
         <a className="kh-skip-link" href="#main-content">
           Skip to main content
         </a>
-        <SiteHeader />
+        <SiteHeader account={<UserMenu user={await currentUser()} />} />
         <main id="main-content" tabIndex={-1} className="kh-main">
           {children}
         </main>
