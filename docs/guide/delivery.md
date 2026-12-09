@@ -6,7 +6,7 @@ Every requirement in the brief has an ID (`R-API-03`) and maps to a spec (`S07`)
 has acceptance criteria (`AC-S07-04`). **Every acceptance criterion is proven by a test that
 carries its ID in its name**, so `grep -r AC-S07-04` finds the requirement and its proof.
 `scripts/check-traceability.sh` reports any criterion without a test
-([D16](../decisions.md#d16--spec-driven-test-first-delivery-accepted)). 104 of 117 criteria
+([D16](../decisions.md#d16--spec-driven-test-first-delivery-accepted)). 111 of 124 criteria
 are cited by a test. The other 13 are CI and documentation criteria, checked by running the
 pipeline and reading the docs, plus one criterion superseded by a decision
 ([How it was built](../how-it-was-built.md#where-it-stands)).
