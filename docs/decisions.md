@@ -103,6 +103,20 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Decision:** Cache Components is off. Pages render on the server per request; `notFound()` runs before streaming, giving a real 404. A Proxy (`frontend/proxy.ts`) probes the CMS `/health` (result cached for 2s) before content pages render; when the CMS is down it answers 503 with the prerendered "temporarily unavailable" page. With `API_MOCK=1` the probe is skipped. The image optimiser is off (CMS images are served as-is with dimensions), which keeps sharp out of the image; the runtime stage is plain Alpine plus the Node binary (226 MB).
 **Consequences:** No partial prerendering or partial prefetching. If the CMS fails between the probe and the render, the error page is shown with 500 instead of 503. Next step if page caching is needed: cache at the API layer (S07 already sends `Cache-Control` for anonymous responses), not in the page shell.
 
+## D21 — Observability and CI implementation choices (Accepted)
+**Context:** S11 and S12 leave a few implementation choices open; each is a trade-off a reviewer may ask about.
+**Decision:**
+- **Metrics library:** `prom-client` 15.1.3, as named in S11. npm marks it deprecated in favour of `@prometheus-io/client`, which is still 0.x; switching is a later, mechanical change behind `frontend/lib/metrics.ts`. The registry lives on `globalThis` so Next.js module reloads cannot register a metric twice.
+- **Route labels:** handlers pass their route template (`/api/v1/knowledge/[id]`), never the URL, so label cardinality stays bounded.
+- **User-path probes behind a flag:** `api_list` and `api_restricted_guard` need the API and real Drupal content. `SMOKE_USER_PATHS=0` in `.env.example` keeps `make smoke` green until both land; the matching tests are `it.fails`, so they turn red as soon as the probes pass and the flag cannot be forgotten. Grafana always shows the real state (red until then).
+- **AccessGuardBroken fires on any non-401**, not only on 200: a 200 is a leak, any other status means the guard contract changed. Both need a human.
+- **ContainerRestarting** uses `changes(container_start_time_seconds[10m])`: cAdvisor has no restart counter.
+- **Trivy from its pinned image**, not `aquasecurity/trivy-action`: fewer third-party actions with write access to the runner, and the same invocation works in GitLab.
+- **Publish after the stack tests** (`_publish.yml`), not inside `_component.yml`: an image that failed the stack suites is never pushed. Publishing rebuilds from the GitHub Actions layer cache of the scanned build.
+- **Artifact attestations** (`actions/attest-build-provenance`) need a public repository or GitHub Enterprise Cloud. While the repository is private the step is skipped; BuildKit provenance and SBOM are still pushed with the image.
+- **GitLab pipeline** is checked offline only (`scripts/check-gitlab-ci.mjs`: includes, `extends`, stages, `needs`, pinned images). There is no GitLab project to run it on.
+**Consequences:** `/api/v1` handlers record RED metrics with one call (`recordHttpRequest`) from their shared wrapper, and upstream calls go through `trackUpstream`. Until the API lane adds those calls, the API RED dashboard shows only the health routes.
+
 ## D22 — Two-state workflow: Draft is a default-revision state (Accepted)
 **Context:** AC-S03-04, AC-S05-06 and E2E-05 require that moving a published item to Draft hides it immediately. AC-S03-07 requires a pending draft to sit behind a live published revision. Content Moderation decides "default revision" per state, so both cannot hold with only Draft and Published.
 **Decision:** Draft is a default-revision state; unpublishing takes effect at once. AC-S03-07 is superseded.
