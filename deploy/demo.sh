@@ -42,6 +42,7 @@ latest_tag() { git tag --list 'v*' --sort=-v:refname | head -1; }
 
 account() { aws sts get-caller-identity --query Account --output text; }
 
+# Lightsail names must be unique across resource types, hence the -key and -ip suffixes.
 create() {
   local acct
   acct="$(account)" || { echo "AWS profile '$PROFILE' has no working credentials."; exit 1; }
@@ -52,13 +53,13 @@ create() {
     log "Creating SSH key $KEY"
     ssh-keygen -t ed25519 -N '' -C "$NAME" -f "$KEY" >/dev/null
   fi
-  if ! ls_ get-key-pair --key-pair-name "$NAME" >/dev/null 2>&1; then
-    ls_ import-key-pair --key-pair-name "$NAME" --public-key-base64 "$(cat "$KEY.pub")" >/dev/null
+  if ! ls_ get-key-pair --key-pair-name "$NAME-key" >/dev/null 2>&1; then
+    ls_ import-key-pair --key-pair-name "$NAME-key" --public-key-base64 "$(cat "$KEY.pub")" >/dev/null
   fi
 
   log "Creating instance $NAME ($BUNDLE, Ubuntu 24.04, $REGION)"
   ls_ create-instances --instance-names "$NAME" --availability-zone "${REGION}a" \
-    --blueprint-id ubuntu_24_04 --bundle-id "$BUNDLE" --key-pair-name "$NAME" \
+    --blueprint-id ubuntu_24_04 --bundle-id "$BUNDLE" --key-pair-name "$NAME-key" \
     --user-data "$(cat deploy/cloud-init.sh)" >/dev/null
   until [[ "$(ls_ get-instance-state --instance-name "$NAME" --query state.name --output text)" == running ]]; do
     sleep 5
@@ -125,7 +126,7 @@ destroy() {
   [[ "$answer" == "$NAME" ]] || { echo "Cancelled."; exit 1; }
   ls_ release-static-ip --static-ip-name "$NAME-ip" >/dev/null || true
   ls_ delete-instance --instance-name "$NAME" >/dev/null
-  ls_ delete-key-pair --key-pair-name "$NAME" >/dev/null || true
+  ls_ delete-key-pair --key-pair-name "$NAME-key" >/dev/null || true
   echo "Deleted. The local key $KEY is kept."
 }
 
