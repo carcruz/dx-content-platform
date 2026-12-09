@@ -1,9 +1,7 @@
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { composeLogs } from '../support/docker.js';
-import { env, repoRoot } from '../support/env.js';
+import { env } from '../support/env.js';
 
 // Spec S11: docs/specs/S11-observability.md
 // AC-S11-04 and AC-S11-09 (alert logic) are proven by promtool unit tests in
@@ -94,20 +92,15 @@ describe('S11 observability', () => {
     it(`[AC-S11-03] probe ${probe} succeeds`, { timeout: 100_000 }, () => probeSucceeds(probe));
   }
 
-  // User-path probes need /api/v1 (S07) and seeded Drupal content (S02-S05). Like
-  // scripts/smoke.sh (SMOKE_USER_PATHS=auto), each is expected to fail until the route it
-  // targets exists; from then on it must pass.
-  const built = (route: string) => existsSync(path.join(repoRoot, 'frontend/app/api/v1', route));
+  // User-path probes need /api/v1 (S07) and seeded Drupal content (S02-S05). Same switch
+  // as scripts/smoke.sh: until SMOKE_USER_PATHS=1 they are expected to fail, and this
+  // test turns red as soon as they pass, so the flag gets flipped.
+  const live = process.env.SMOKE_USER_PATHS === '1';
   const userPathProbes = [
-    { probe: 'api_list', route: 'knowledge/route.ts', what: 'lists content' },
-    {
-      probe: 'api_restricted_guard',
-      route: 'knowledge/[id]/route.ts',
-      what: 'gets 401 for a restricted item as anonymous',
-    },
+    { probe: 'api_list', what: 'lists content' },
+    { probe: 'api_restricted_guard', what: 'gets 401 for a restricted item as anonymous' },
   ];
-  for (const { probe, route, what } of userPathProbes) {
-    const live = built(route);
+  for (const { probe, what } of userPathProbes) {
     (live ? it : it.fails)(`[AC-S11-03] probe ${probe} ${what}`, { timeout: 100_000 }, () =>
       probeSucceeds(probe, live ? POLL.timeout : 10_000),
     );

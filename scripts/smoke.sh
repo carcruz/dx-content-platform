@@ -42,28 +42,19 @@ while :; do
 done
 pass "all prometheus targets up"
 # Synthetic probes (S11). probe_platform must always pass. probe_user_paths covers
-# /api/v1 and needs the API lane (S07) and Drupal (S02-S05); which of its probes are
-# enforced is decided by SMOKE_USER_PATHS:
-#   1     enforce every user-path probe
-#   0     skip them all
-#   auto  (default) enforce a probe once the route it targets exists in the source tree:
-#           api_list             <- frontend/app/api/v1/knowledge/route.ts
-#           api_restricted_guard <- frontend/app/api/v1/knowledge/[id]/route.ts
+# /api/v1 against real Drupal content, so it only works once the API (S07) and the CMS
+# with seed data (S02-S05) are both on main. SMOKE_USER_PATHS (from .env) decides:
+#   0 (default)  skip api_list and api_restricted_guard
+#   1            enforce them. The integrator flips .env.example to 1 when CMS and API
+#                have landed; tests/integration/observability.test.ts reads the same flag
+#                and turns red (it.fails starts passing) as soon as the probes work while
+#                the flag is still 0, so the flip cannot be forgotten.
 required_probes="cms_health frontend_ready home_page"
-user_path_probe_route() {
-  case "$1" in
-    api_list) echo "frontend/app/api/v1/knowledge/route.ts" ;;
-    api_restricted_guard) echo "frontend/app/api/v1/knowledge/[id]/route.ts" ;;
-  esac
-}
-for probe in api_list api_restricted_guard; do
-  case "${SMOKE_USER_PATHS:-auto}" in
-    1) required_probes+=" $probe" ;;
-    0) echo "  skip $probe (SMOKE_USER_PATHS=0)" ;;
-    *) if [[ -f "$(user_path_probe_route "$probe")" ]]; then required_probes+=" $probe"
-       else echo "  skip $probe (route $(user_path_probe_route "$probe") not built yet)"; fi ;;
-  esac
-done
+if [[ "${SMOKE_USER_PATHS:-0}" == "1" ]]; then
+  required_probes+=" api_list api_restricted_guard"
+else
+  echo "  skip api_list, api_restricted_guard (SMOKE_USER_PATHS=${SMOKE_USER_PATHS:-0})"
+fi
 probe_regex="$(tr ' ' '|' <<<"$required_probes")"
 deadline=$((SECONDS + WAIT_SECONDS))
 while :; do
