@@ -64,4 +64,12 @@ export interface KnowledgeQuery {
  * (lib/api/auth.ts). `roles` is optional: the session (S06) knows them already; for a raw
  * bearer token they are looked up from the CMS only when a check needs them.
  */
-export type Auth = { kind: 'anonymous' } | { kind: 'bearer'; token: string; roles?: string[] };
+export type Auth =
+  | { kind: 'anonymous' }
+  | {
+      kind: 'bearer';
+      token: string;
+      roles?: string[];
+      /** Set when the token came from the `kh_session` cookie (S06), not a header. */
+      session?: { sid: string; name: string };
+    };

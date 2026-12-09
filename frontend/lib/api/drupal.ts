@@ -12,6 +12,10 @@ export interface DrupalFetchOptions {
   auth?: Auth;
   accept?: string;
   signal?: AbortSignal;
+  /** Defaults to GET. Writes always carry the caller's own token, never elevated ones. */
+  method?: 'GET' | 'POST' | 'PATCH';
+  body?: BodyInit;
+  headers?: Record<string, string>;
 }
 
 function headersFor(opts: DrupalFetchOptions): Headers {
@@ -19,6 +23,7 @@ function headersFor(opts: DrupalFetchOptions): Headers {
   const requestId = currentRequestId();
   if (requestId) headers.set('X-Request-Id', requestId);
   if (opts.auth?.kind === 'bearer') headers.set('Authorization', `Bearer ${opts.auth.token}`);
+  for (const [name, value] of Object.entries(opts.headers ?? {})) headers.set(name, value);
   return headers;
 }
 
@@ -26,6 +31,8 @@ function headersFor(opts: DrupalFetchOptions): Headers {
 export async function drupalFetch(path: string, opts: DrupalFetchOptions = {}): Promise<Response> {
   try {
     return await fetch(new URL(path, cmsInternalUrl()), {
+      method: opts.method ?? 'GET',
+      body: opts.body,
       headers: headersFor(opts),
       signal: opts.signal ?? AbortSignal.timeout(upstreamTimeoutMs()),
       cache: 'no-store',
@@ -38,9 +45,17 @@ export async function drupalFetch(path: string, opts: DrupalFetchOptions = {}): 
 }
 
 /** GET a JSON:API document. Non-2xx answers reject with UpstreamError (raw status + body). */
-export async function jsonApiGet<D>(path: string, auth?: Auth): Promise<JsonApiDocument<D>> {
+export function jsonApiGet<D>(path: string, auth?: Auth): Promise<JsonApiDocument<D>> {
+  return jsonApiRequest<D>(path, { auth });
+}
+
+/** Any JSON:API request. Non-2xx answers reject with UpstreamError (raw status + body). */
+export async function jsonApiRequest<D>(
+  path: string,
+  opts: Omit<DrupalFetchOptions, 'signal'>,
+): Promise<JsonApiDocument<D>> {
   const signal = AbortSignal.timeout(upstreamTimeoutMs());
-  const res = await drupalFetch(path, { auth, signal });
+  const res = await drupalFetch(path, { ...opts, signal });
   let body: unknown;
   try {
     body = await res.json();
