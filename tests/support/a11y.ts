@@ -23,8 +23,24 @@ export interface Audit {
   incomplete: number;
 }
 
-/** Runs axe on the page as it is now and returns every violation, blocking or not. */
+/**
+ * Waits for one-off animations (such as the overview's bands running into place) to end,
+ * so axe audits the page as it settles, not a frame where moving targets overlap.
+ */
+async function animationsSettled(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
+}
+
+/** Runs axe on the settled page and returns every violation, blocking or not. */
 export async function audit(page: Page): Promise<Audit> {
+  await animationsSettled(page);
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   return {
     engine: `${results.testEngine.name} ${results.testEngine.version}`,
