@@ -93,7 +93,7 @@ proves it, row by row ([Access control](guide/access-control.md)).
 | One repo, per-component pipelines and images (D18) | Reviewers clone one thing. Splitting later is cheap |
 | GitHub Actions only (D9) | No second pipeline that could never run here |
 
-All 31 decisions with context and consequences: [Decision log](decisions.md).
+All 37 decisions with context and consequences: [Decision log](decisions.md).
 
 ## How we know it works
 
@@ -114,7 +114,7 @@ All 31 decisions with context and consequences: [Decision log](decisions.md).
 ## By the numbers
 
 24 seed items across 6 categories · 3 test users · 8 containers · 3 Grafana dashboards ·
-6 alert rules · 31 recorded decisions · every image, package and action pinned
+6 alert rules · 37 recorded decisions · every image, package and action pinned
 ([versions](versions.md)).
 
 ## What is deliberately not done (yet)

@@ -95,13 +95,15 @@ export default defineConfig({
     },
     themeConfig: {
       nav: [
-        { text: 'At a glance', link: '/' },
+        { text: 'Overview', link: '/' },
+        { text: 'At a glance', link: '/at-a-glance' },
         { text: 'Guide', link: '/guide/how-it-works' },
         { text: 'Decisions', link: '/decisions' },
         { text: 'Appendix', link: '/how-it-was-built' },
       ],
       sidebar: [
-        { text: 'At a glance', link: '/' },
+        { text: 'Overview', link: '/' },
+        { text: 'At a glance', link: '/at-a-glance' },
         {
           text: 'Guide',
           items: [
