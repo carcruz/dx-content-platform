@@ -1,0 +1,11 @@
+uuid: 888a472d-9b12-48e9-b9b0-28d40a7e91cd
+langcode: en
+status: true
+dependencies: {  }
+name: 'Knowledge Content'
+type: knowledge_content
+description: 'An article, guide, report or announcement published through the Knowledge Hub.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

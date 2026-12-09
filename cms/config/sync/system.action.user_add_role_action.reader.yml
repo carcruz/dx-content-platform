@@ -1,0 +1,14 @@
+uuid: 514ad760-cd44-425d-9d92-8d2d80f749dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.reader
+  module:
+    - user
+id: user_add_role_action.reader
+label: 'Add the Reader role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: reader

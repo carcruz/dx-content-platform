@@ -1,0 +1,27 @@
+uuid: 8b8fe43c-dcf8-44ec-a783-1dfd67ec914b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_supporting_document
+    - node.type.knowledge_content
+  module:
+    - file
+id: node.knowledge_content.field_supporting_document
+field_name: field_supporting_document
+entity_type: node
+bundle: knowledge_content
+label: 'Supporting document'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: knowledge/docs
+  file_extensions: pdf
+  max_filesize: '10 MB'
+  description_field: false
+field_type: file

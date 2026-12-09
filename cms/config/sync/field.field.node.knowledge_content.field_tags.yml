@@ -1,0 +1,26 @@
+uuid: 34638f6c-e8e2-49b8-80d1-c48aa77a6dfb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tags
+    - node.type.knowledge_content
+    - taxonomy.vocabulary.tags
+id: node.knowledge_content.field_tags
+field_name: field_tags
+entity_type: node
+bundle: knowledge_content
+label: Tags
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      tags: tags
+    auto_create: true
+    auto_create_bundle: tags
+field_type: entity_reference

@@ -1,0 +1,9 @@
+uuid: 5495594b-e193-4408-adca-ddac5ed66bba
+langcode: en
+status: true
+dependencies: {  }
+name: Category
+vid: category
+description: 'Single editorial category for Knowledge Content.'
+weight: 0
+new_revision: false

@@ -1,0 +1,14 @@
+uuid: 87e44a20-618a-4ede-96a3-e34dedd3fe28
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.reader
+  module:
+    - user
+id: user_remove_role_action.reader
+label: 'Remove the Reader role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: reader

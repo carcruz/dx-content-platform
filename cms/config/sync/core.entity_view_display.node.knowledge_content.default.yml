@@ -1,0 +1,108 @@
+uuid: a80d494b-111d-4d06-9f41-e946a3c708e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.knowledge_content.body
+    - field.field.node.knowledge_content.field_access_level
+    - field.field.node.knowledge_content.field_category
+    - field.field.node.knowledge_content.field_content_owner
+    - field.field.node.knowledge_content.field_featured_image
+    - field.field.node.knowledge_content.field_published_date
+    - field.field.node.knowledge_content.field_summary
+    - field.field.node.knowledge_content.field_supporting_document
+    - field.field.node.knowledge_content.field_tags
+    - node.type.knowledge_content
+  module:
+    - datetime
+    - file
+    - image
+    - options
+    - text
+    - user
+id: node.knowledge_content.default
+targetEntityType: node
+bundle: knowledge_content
+mode: default
+content:
+  body:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  field_access_level:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_content_owner:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_featured_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_published_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_summary:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_supporting_document:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden:
+  links: true
