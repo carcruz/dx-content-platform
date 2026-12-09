@@ -52,10 +52,10 @@ Multi-stage: `deps` (`npm ci`), `build` (`next build`, standalone output), `runt
 - **AC-S09-11** With the CMS down, the listing renders the error page (no stack trace) with HTTP 503.
 
 ## Tasks
-- [ ] Next.js scaffold (App Router, TypeScript strict, ESLint, Prettier).
-- [ ] An API mock for Wave 1: MSW handlers or Prism generated from `docs/openapi.yaml`, switched on with `API_MOCK=1`.
-- [ ] VF integration, layout, header and footer.
-- [ ] Listing, detail, empty, error and 404 states.
-- [ ] Component tests for the card, the pagination and the result count (unit layer).
-- [ ] Dockerfile and `.dockerignore`.
-- [ ] Tests: E2E-01 and E2E-02 cover AC-S09-01..08. axe for 09. CI checks for 10. Integration test for 11.
+- [x] Next.js scaffold (App Router, TypeScript strict, ESLint, Prettier).
+- [x] An API mock for Wave 1, switched on with `API_MOCK=1`. Built as an in-process mock of `lib/api/knowledge` (`frontend/lib/mock/`) serving the seed fixture with the S05/S07 rules, instead of MSW/Prism: pages call the API layer in process, so there is no HTTP to intercept.
+- [x] VF integration, layout, header and footer.
+- [x] Listing, detail, empty, error and 404 states.
+- [x] Component tests for the card, the pagination and the result count (unit layer).
+- [x] Dockerfile and `.dockerignore`.
+- [x] Tests: E2E-01 and E2E-02 cover AC-S09-01..08. axe for 09. Integration tests for 10 (size, non-root; hadolint runs in CI) and 11.
