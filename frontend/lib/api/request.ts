@@ -27,6 +27,6 @@ export function zodDetails(error: z.ZodError): ErrorDetail[] {
   return error.issues.flatMap((issue) =>
     issue.code === 'unrecognized_keys'
       ? issue.keys.map((key) => ({ field: key, message: 'Unknown field' }))
-      : [{ field: issue.path.join('.') || 'body', message: issue.message }],
+      : [{ field: issue.path.join('.') || 'input', message: issue.message }],
   );
 }
