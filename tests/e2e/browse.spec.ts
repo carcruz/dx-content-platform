@@ -107,6 +107,21 @@ test.describe('E2E-01 browse as anonymous', () => {
     await expect(resultCount(page)).toContainText(`${publicItems.length} results`);
   });
 
+  test('[AC-S09-04] a category link under the search filters in one click and keeps q', async ({
+    page,
+  }) => {
+    await page.goto(`/?q=${keyword}`);
+    const cats = page.getByRole('navigation', { name: 'Categories' });
+    await cats.getByRole('link', { name: 'Research' }).click();
+    await expect(page).toHaveURL(new RegExp(`q=${keyword}&category=${categoryId('Research')}`));
+    await expect(cats.getByRole('link', { name: 'Research' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    const expected = newestFirst.filter((i) => i.category === 'Research' && matches(i, keyword));
+    await expect(cardTitles(page)).toHaveText(expected.map((i) => i.title));
+  });
+
   test('[AC-S09-04] the category filter narrows results, keeps q, and clears back', async ({
     page,
   }) => {
