@@ -18,6 +18,9 @@ committed lockfiles. Update this file whenever a pin changes.
 | mysqld-exporter | `prom/mysqld-exporter:v0.21.0` | |
 | E2E runner | `mcr.microsoft.com/playwright:v1.59.1-noble` | must match `@playwright/test` in `tests/package.json` |
 | CI lint | `rhysd/actionlint:1.7.7` | |
+| CI Dockerfile lint | `hadolint/hadolint:v2.15.1` (`-alpine` in GitLab) | config in `.hadolint.yaml` |
+| CI image and filesystem scan | `aquasec/trivy:0.76.2` | fails on fixable CRITICAL/HIGH |
+| GitLab CI | `docker:29.5.3`, `docker:29.5.3-dind`, `composer:2.9.8` | |
 
 ## Application dependencies
 
@@ -27,6 +30,7 @@ committed lockfiles. Update this file whenever a pin changes.
 | Drush | 13.8.1 | `cms/composer.lock` |
 | Simple OAuth | 6.1.5 | `cms/composer.lock` |
 | Simple OAuth password grant | 2.1.0 | `cms/composer.lock` (D24) |
+| Frontend metrics | prom-client 15.1.3 | `frontend/package-lock.json` |
 | Test tooling | Vitest 5.1.1, Playwright 1.59.1, axe-core/playwright 4.14.1, TypeScript 6.0.3 | `tests/package-lock.json` |
 
 npm installs for this repo used `--before=<date two weeks earlier>` so that
@@ -51,3 +55,9 @@ Recommended minimum for reviewers: Docker with 4 CPUs and 8 GB RAM available to 
 | `actions/setup-node` | v7.2.0 |
 | `actions/upload-artifact` | v7.0.2 |
 | `dorny/paths-filter` | v4.0.3 |
+| `actions/download-artifact` | v8.0.2 |
+| `actions/attest-build-provenance` | v4.2.2 |
+| `docker/setup-buildx-action` | v4.4.1 |
+| `docker/build-push-action` | v7.4.0 |
+| `docker/login-action` | v4.8.0 |
+| `docker/metadata-action` | v6.2.0 |
