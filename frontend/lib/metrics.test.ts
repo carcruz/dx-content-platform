@@ -105,6 +105,15 @@ describe('metrics (S11)', () => {
     });
   });
 
+  it('quiet routes still log a request that carries its own X-Request-Id', async () => {
+    const out = vi.mocked(process.stdout.write);
+    await withMetrics('/api/health', async () => new Response('ok'), { quiet: true })(
+      new Request('http://x/api/health', { headers: { 'X-Request-Id': 'trace-me' } }),
+      {},
+    );
+    expect(String(out.mock.calls.at(-1)?.[0])).toContain('"requestId":"trace-me"');
+  });
+
   it('quiet routes log only server errors', async () => {
     const out = vi.mocked(process.stdout.write);
     await withMetrics('/api/health', async () => new Response('ok'), { quiet: true })(
