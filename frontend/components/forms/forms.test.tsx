@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { safeNext } from '@/lib/safe-next';
 import { ErrorSummary } from './ErrorSummary';
 import { Field } from './Field';
-import { KnowledgeForm } from './KnowledgeForm';
+import { KnowledgeForm, submitLabel } from './KnowledgeForm';
 
 afterEach(() => {
   cleanup();
@@ -60,7 +60,7 @@ describe('KnowledgeForm', () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
     render(<KnowledgeForm categories={categories} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Create content' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save draft' }));
     const summary = await screen.findByTestId('error-summary');
     await waitFor(() => expect(summary).toHaveFocus());
     expect(screen.getByLabelText('Title (required)')).toHaveAttribute('aria-invalid', 'true');
@@ -72,6 +72,49 @@ describe('KnowledgeForm', () => {
     fireEvent.blur(screen.getByLabelText('Title (required)'));
     expect(await screen.findByText('Enter a title')).toBeInTheDocument();
     expect(screen.queryByTestId('error-summary')).toBeNull();
+  });
+});
+
+describe('KnowledgeForm feedback while editing', () => {
+  const categories = [{ id: '311662c5-36dc-5879-87cf-be9c248f97a4', name: 'Research' }];
+
+  it('names the submit after what will happen', () => {
+    expect(submitLabel('draft')).toBe('Save draft');
+    expect(submitLabel('published')).toBe('Publish');
+    expect(submitLabel('published', { status: 'draft' })).toBe('Publish');
+    expect(submitLabel('published', { status: 'published' })).toBe('Save changes');
+    expect(submitLabel('draft', { status: 'published' })).toBe('Save draft');
+  });
+
+  it('switches the submit label when the status changes', () => {
+    render(<KnowledgeForm categories={categories} />);
+    expect(screen.getByRole('button', { name: 'Save draft' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /^Published/ }));
+    expect(screen.getByRole('button', { name: 'Publish' })).toBeInTheDocument();
+  });
+
+  it('counts summary characters in the hint', () => {
+    render(<KnowledgeForm categories={categories} />);
+    const summary = screen.getByLabelText('Summary (required)');
+    expect(summary).toHaveAccessibleDescription(/0 of 1000 characters/);
+    fireEvent.input(summary, { target: { value: 'Twelve chars' } });
+    expect(summary).toHaveAccessibleDescription(/12 of 1000 characters/);
+  });
+
+  it('asks before leaving with unsaved changes, not before', () => {
+    render(<KnowledgeForm categories={categories} />);
+    const clean = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(clean);
+    expect(clean.defaultPrevented).toBe(false);
+    fireEvent.input(screen.getByLabelText('Title (required)'), { target: { value: 'x' } });
+    const dirty = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(dirty);
+    expect(dirty.defaultPrevented).toBe(true);
+  });
+
+  it('offers Cancel back to the dashboard (new) or the item (edit)', () => {
+    render(<KnowledgeForm categories={categories} />);
+    expect(screen.getByRole('link', { name: 'Cancel' })).toHaveAttribute('href', '/editor');
   });
 });
 

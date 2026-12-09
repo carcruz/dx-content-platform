@@ -1050,8 +1050,43 @@ html .vf-body.kh-body {
   border: 1px solid var(--kh-border);
 }
 
+.kh-form__section {
+  margin: 1rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kh-border);
+  font-size: 1.5rem;
+}
+
+/* Legends sit under a section heading, so they read as field labels, not headings. */
+.kh-form .vf-form__legend {
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.kh-form__section:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .kh-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
   margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kh-border);
+}
+
+.kh-form__actions .vf-button {
+  margin: 0;
+}
+
+.kh-form__cancel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 /* Public demo sign-in hint (D33) */

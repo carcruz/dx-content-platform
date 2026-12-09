@@ -91,7 +91,7 @@ test.describe('E2E-04 editor creates content', () => {
       if (r.method() !== 'GET' && r.url().includes('/api/v1/')) writes.push(r.url());
     });
     await page.getByLabel('Title').fill('');
-    await page.getByRole('button', { name: 'Create content' }).click();
+    await page.getByRole('button', { name: 'Save draft' }).click();
     const summary = page.getByTestId('error-summary');
     await expect(summary).toBeFocused();
     await expect(summary.getByRole('heading')).toContainText('problems with this form');
@@ -111,7 +111,7 @@ test.describe('E2E-04 editor creates content', () => {
     await fillValid(page, `[test] e2e no alt ${unique()}`);
     await page.getByLabel('Image file').setInputFiles(imageFile);
     await expect(page.getByRole('img', { name: 'Preview of the chosen image' })).toBeVisible();
-    await page.getByRole('button', { name: 'Create content' }).click();
+    await page.getByRole('button', { name: 'Publish' }).click();
     await expect(page.getByTestId('error-summary')).toBeFocused();
     await expect(page.getByLabel('Image alt text')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByLabel('Image alt text')).toHaveAccessibleDescription(
@@ -130,7 +130,7 @@ test.describe('E2E-04 editor creates content', () => {
       select.options[1]!.value = '00000000-0000-4000-8000-000000000000';
       select.selectedIndex = 1;
     });
-    await page.getByRole('button', { name: 'Create content' }).click();
+    await page.getByRole('button', { name: 'Publish' }).click();
     await expect(page.getByTestId('error-summary')).toBeFocused();
     await expect(page.getByLabel('Category')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByLabel('Category')).toHaveAccessibleDescription(/No category/);
@@ -145,7 +145,7 @@ test.describe('E2E-04 editor creates content', () => {
     await fillValid(page, title);
     await page.getByLabel('Image file').setInputFiles(imageFile);
     await page.getByLabel('Image alt text').fill('A small grey rectangle');
-    const submit = page.getByRole('button', { name: 'Create content' });
+    const submit = page.getByRole('button', { name: 'Publish' });
     await submit.click();
     await expect(page).toHaveURL(/\/knowledge\/[0-9a-f-]{36}\?saved=created$/);
     // The confirmation names the action, says who can read it, takes focus, offers next steps.
@@ -227,7 +227,7 @@ test.describe('E2E-05 editor unpublishes', () => {
     await expect(page.getByLabel('Content owner')).toHaveValue('QA Team');
     await expect(page.getByRole('radio', { name: /^Published/ })).toBeChecked();
     await page.getByRole('radio', { name: /^Draft/ }).check();
-    await page.getByRole('button', { name: 'Save changes' }).click();
+    await page.getByRole('button', { name: 'Save draft' }).click();
     await expect(page).toHaveURL(`/knowledge/${id}?saved=updated`);
     await expect(page.getByRole('heading', { level: 2, name: 'Draft saved' })).toBeFocused();
     await expect(page.getByText('Draft', { exact: true }).first()).toBeVisible();
@@ -310,7 +310,7 @@ test.describe('E2E-07 keyboard only', () => {
     await tabTo(page, page.getByRole('radio', { name: /Draft/ }));
     await page.keyboard.press('ArrowDown');
     await expect(page.getByRole('radio', { name: /^Published/ })).toBeChecked();
-    await tabTo(page, page.getByRole('button', { name: 'Create content' }));
+    await tabTo(page, page.getByRole('button', { name: 'Publish' }));
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/knowledge\/[0-9a-f-]{36}\?saved=created$/);
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();

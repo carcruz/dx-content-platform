@@ -21,7 +21,7 @@ interface ApiErrorBody {
   };
 }
 
-// API field (zod path or 422 detail) -> the control that receives focus.
+// API field (zod path or 422 detail) -> the control that receives focus, in page order.
 const TARGET: Record<string, string> = {
   title: 'title',
   summary: 'summary',
@@ -29,13 +29,13 @@ const TARGET: Record<string, string> = {
   categoryId: 'categoryId',
   tagNames: 'tagNames',
   contentOwner: 'contentOwner',
-  publishedAt: 'publishedAt',
-  accessLevel: 'accessLevel-public',
-  status: 'status-draft',
   featuredImage: 'featuredImage',
   'featuredImage.id': 'featuredImage',
   'featuredImage.alt': 'featuredImageAlt',
   supportingDocumentId: 'supportingDocument',
+  accessLevel: 'accessLevel-public',
+  status: 'status-draft',
+  publishedAt: 'publishedAt',
 };
 const ORDER = Object.keys(TARGET);
 const fieldOf = (path: string) => (path.startsWith('tagNames') ? 'tagNames' : path);
@@ -44,6 +44,14 @@ const fieldOf = (path: string) => (path.startsWith('tagNames') ? 'tagNames' : pa
 const PENDING_UPLOAD = '00000000-0000-4000-8000-000000000000';
 
 const today = () => new Date().toISOString().slice(0, 10);
+
+const SUMMARY_MAX = 1000;
+
+/** The submit button says what will happen, with the same verb the confirmation uses. */
+export function submitLabel(status: string, item?: Pick<KnowledgeDetail, 'status'>): string {
+  if (status === 'draft') return 'Save draft';
+  return item?.status === 'published' ? 'Save changes' : 'Publish';
+}
 
 /**
  * Create and edit form for Knowledge Content (S10). Same zod schema as the API (S08).
@@ -67,11 +75,34 @@ export function KnowledgeForm({
   const [image, setImage] = useState<{ file: File; preview: string } | null>(null);
   const [removeImage, setRemoveImage] = useState(false);
   const [focusSummary, setFocusSummary] = useState(0);
+  const [status, setStatus] = useState<string>(item?.status ?? 'draft');
+  const [summaryLength, setSummaryLength] = useState(item?.summary.length ?? 0);
+  const dirty = useRef(false);
+  const leaving = useRef(false);
 
   useEffect(() => {
     if (focusSummary) summary.current?.focus();
   }, [focusSummary]);
   useEffect(() => () => (image ? URL.revokeObjectURL(image.preview) : undefined), [image]);
+
+  // Unsaved changes: the browser asks before the page is left (reload, back, Cancel).
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!dirty.current || leaving.current) return;
+      event.preventDefault();
+      event.returnValue = ''; // older browsers need it to show the prompt
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, []);
+
+  /** Any edit marks the form unsaved; the summary also updates its character count. */
+  function onFormInput(event: React.FormEvent<HTMLFormElement>) {
+    dirty.current = true;
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (target.name === 'summary') setSummaryLength(target.value.length);
+    if (target.name === 'status') setStatus(target.value);
+  }
 
   const existingImage = item?.featuredImage && !removeImage && !image ? item.featuredImage : null;
 
@@ -201,6 +232,7 @@ export function KnowledgeForm({
         ({ data?: { id: string } } & ApiErrorBody) | null;
       if (res.ok && body?.data?.id) {
         navigating = true; // stays busy until the page changes: no double submit
+        leaving.current = true; // saved: no unsaved-changes prompt
         // A full load, so every server-rendered part shows the saved state.
         // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.assign(`/knowledge/${body.data.id}?saved=${item ? 'updated' : 'created'}`);
@@ -260,12 +292,21 @@ export function KnowledgeForm({
   const imageError = errors.featuredImage ?? errors['featuredImage.id'];
 
   return (
-    <form ref={form} className="vf-form kh-form" noValidate onSubmit={onSubmit} aria-busy={busy}>
+    <form
+      ref={form}
+      className="vf-form kh-form"
+      noValidate
+      onSubmit={onSubmit}
+      onInput={onFormInput}
+      onChange={onFormInput}
+      aria-busy={busy}
+    >
       <ErrorSummary ref={summary} errors={summaryErrors} />
       <div role="alert" className={alert ? 'kh-alert kh-alert--error' : undefined}>
         {alert && <p>{alert}</p>}
       </div>
 
+      <h2 className="kh-form__section">Content</h2>
       <Field
         id="title"
         name="title"
@@ -282,7 +323,7 @@ export function KnowledgeForm({
         label="Summary"
         required
         rows={3}
-        hint="One or two sentences shown in listings. At most 1000 characters."
+        hint={`One or two sentences shown in listings. ${summaryLength} of ${SUMMARY_MAX} characters.`}
         defaultValue={item?.summary}
         error={errors.summary}
         onBlur={() => blur('summary')}
@@ -304,6 +345,7 @@ export function KnowledgeForm({
         error={errors.body}
         onBlur={() => blur('body')}
       />
+      <h2 className="kh-form__section">Details</h2>
       <Field
         as="select"
         id="categoryId"
@@ -340,25 +382,7 @@ export function KnowledgeForm({
         error={errors.contentOwner}
         onBlur={() => blur('contentOwner')}
       />
-      <Field
-        id="publishedAt"
-        name="publishedAt"
-        type="date"
-        label="Published date"
-        required
-        defaultValue={item?.publishedAt ?? today()}
-        error={errors.publishedAt}
-        onBlur={() => blur('publishedAt')}
-      />
-      {radio('accessLevel', [
-        ['public', 'Public', '(anyone can read it)'],
-        ['restricted', 'Signed-in only', '(readers must sign in)'],
-      ])}
-      {radio('status', [
-        ['draft', 'Draft', '(only editors can see it)'],
-        ['published', 'Published'],
-      ])}
-
+      <h2 className="kh-form__section">Files</h2>
       <fieldset className="vf-form__fieldset kh-field">
         <legend className="vf-form__legend">Featured image</legend>
         {existingImage && (
@@ -457,6 +481,27 @@ export function KnowledgeForm({
         <FieldError id="supportingDocument" error={errors.supportingDocumentId} />
       </div>
 
+      <h2 className="kh-form__section">Publishing</h2>
+      {radio('accessLevel', [
+        ['public', 'Public', '(anyone can read it)'],
+        ['restricted', 'Signed-in only', '(readers must sign in)'],
+      ])}
+      {radio('status', [
+        ['draft', 'Draft', '(only editors can see it)'],
+        ['published', 'Published'],
+      ])}
+      <Field
+        id="publishedAt"
+        name="publishedAt"
+        type="date"
+        label="Published date"
+        required
+        hint="The date readers see. For a draft, the date it is meant to go out."
+        defaultValue={item?.publishedAt ?? today()}
+        error={errors.publishedAt}
+        onBlur={() => blur('publishedAt')}
+      />
+
       <p className="kh-form__actions">
         <button
           type="submit"
@@ -464,8 +509,12 @@ export function KnowledgeForm({
           disabled={busy}
           aria-disabled={busy}
         >
-          {busy ? 'Saving…' : item ? 'Save changes' : 'Create content'}
+          {busy ? 'Saving…' : submitLabel(status, item)}
         </button>
+        {/* A full page load (not client navigation), so unsaved changes still prompt. */}
+        <a className="vf-link kh-form__cancel" href={item ? `/knowledge/${item.id}` : '/editor'}>
+          Cancel
+        </a>
       </p>
     </form>
   );
