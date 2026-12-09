@@ -122,7 +122,9 @@ export function mapDetail(
   const body = node.attributes.body;
   return {
     ...mapSummary(node, index, opts),
-    body: sanitizeBody(body?.processed ?? body?.value ?? '', opts.cmsPublicUrl),
+    // The stored source, through our own allowlist: Drupal's filter_html keeps the text of
+    // a removed <script> in `processed`; the allowlist drops the element and its content.
+    body: sanitizeBody(body?.value ?? body?.processed ?? '', opts.cmsPublicUrl),
     tags: many(node.relationships?.field_tags)
       .map((ref) => lookup<TermResource>(index, ref))
       .filter((t): t is TermResource => !!t)
