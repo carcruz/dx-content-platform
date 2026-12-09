@@ -20,6 +20,8 @@ RUN npm run build \
 # it links against, copied from the same pinned node image. Leaves out npm, yarn and
 # corepack (about 25 MB) that the server never uses (AC-S09-10: image under 250 MB).
 FROM alpine:3.23.8 AS runtime
+# Pick up OS security fixes released after the base image was built (Trivy gate, S12).
+RUN apk upgrade --no-cache
 LABEL org.opencontainers.image.source="https://github.com/carcruz/dx-content-platform" \
       org.opencontainers.image.description="Knowledge Hub frontend and API v1"
 COPY --from=build /usr/local/bin/node /usr/local/bin/node
