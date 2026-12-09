@@ -1,0 +1,38 @@
+# Public demo edge (decision D32). Hostnames come from DEMO_HOST, for example
+# 3-91-10-20.sslip.io; Caddy gets the HTTPS certificates itself.
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
+
+# The site and /api/v1. The Prometheus scrape endpoint stays internal.
+{$DEMO_HOST} {
+	import security_headers
+	encode zstd gzip
+	@metrics path /api/metrics /api/metrics/*
+	respond @metrics 404
+	reverse_proxy frontend:3000
+}
+
+# Drupal: only the public files (featured images) the pages link to. No admin, no JSON:API.
+cms.{$DEMO_HOST} {
+	import security_headers
+	@files path /sites/default/files/*
+	handle @files {
+		reverse_proxy cms:8080
+	}
+	handle {
+		respond 404
+	}
+}
+
+# Grafana, anonymous and read-only (see the override file).
+grafana.{$DEMO_HOST} {
+	import security_headers
+	reverse_proxy grafana:3000
+}

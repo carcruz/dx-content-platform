@@ -15,6 +15,7 @@ committed lockfiles. Update this file whenever a pin changes.
 | grafana | `grafana/grafana:13.0.14` | |
 | cadvisor | `gcr.io/cadvisor/cadvisor:v0.55.1` | |
 | blackbox | `prom/blackbox-exporter:v0.29.1` | |
+| caddy (public demo only) | `caddy:2.11.9-alpine` | `deploy/docker-compose.demo.yml`, D32 |
 | mysqld-exporter | `prom/mysqld-exporter:v0.21.0` | |
 | E2E runner | `mcr.microsoft.com/playwright:v1.59.1-noble` | must match `@playwright/test` in `tests/package.json` |
 | CI lint | `rhysd/actionlint:1.7.7` | |

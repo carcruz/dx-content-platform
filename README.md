@@ -107,6 +107,10 @@ nothing: `make reset` (deletes all volumes).
 in `.env`, then `docker compose pull && docker compose up -d --wait`. The images are public
 packages on GHCR (`ghcr.io/carcruz/dx-content-platform/{cms,frontend}`).
 
+**Live demo (optional):** the same images also run on a small public server, see
+[deploy/demo.sh](deploy/demo.sh) and decision D32. Logins there: `reader` / `reader-demo`,
+`editor` / `editor-demo`; content resets every night.
+
 ### Evaluate it in 10 minutes
 
 1. **Anonymous:** open http://localhost:3000, search for **genome** (3 results), filter by a
@@ -379,7 +383,7 @@ trigger and a path in [Running it for real](docs/guide/operations.md) and the
 | [docs/specs/README.md](docs/specs/README.md) | How the work was planned: work packages, acceptance criteria, definitions of ready and done |
 | [docs/specs/requirements.md](docs/specs/requirements.md) | Every brief requirement with an ID, mapped to the spec that delivers it |
 | [docs/specs/testing-strategy.md](docs/specs/testing-strategy.md) | Test layers and regression rules |
-| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D31) |
+| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D32) |
 | [docs/architecture.md](docs/architecture.md) | Diagrams |
 | [docs/openapi.yaml](docs/openapi.yaml) | API contract |
 | [docs/versions.md](docs/versions.md) | Pinned versions |

@@ -37,6 +37,16 @@ port publishes all of Drupal, including JSON:API and the user routes: locally th
 access tests prove the rules hold without the BFF. In production only the admin UI and
 `/oauth/token` would be reachable from outside, and JSON:API only from the BFF's network.
 
+## The public demo
+
+A live copy runs on one AWS Lightsail instance, deployed by hand with
+[`deploy/demo.sh`](../../deploy/demo.sh) (`create`, `update [tag]`, `reset`, `status`, `destroy`).
+It uses the published release images and the same Compose file, plus
+[`deploy/docker-compose.demo.yml`](../../deploy/docker-compose.demo.yml): Caddy in front with HTTPS,
+no other ports open, `/api/metrics` blocked, security headers on, only the CMS's public files
+reachable, and Grafana read-only. Content resets to the seed every night
+([D32](../decisions.md#d32--optional-public-demo-on-one-lightsail-instance-behind-caddy-accepted)).
+
 ## From local to production
 
 The images and Compose file are the unit of release: `IMAGE_TAG=v1.0.0 docker compose pull

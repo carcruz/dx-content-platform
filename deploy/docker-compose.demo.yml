@@ -1,0 +1,52 @@
+# Public demo override (decision D32). Used only on the demo server, together with the
+# main file: COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.demo.yml (set by
+# deploy/server-env.sh). Caddy is the only service reachable from outside: it terminates
+# HTTPS and forwards to the frontend, the CMS's public files and a read-only Grafana.
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      DEMO_HOST: ${DEMO_HOST}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:2019/config/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      frontend:
+        condition: service_healthy
+      grafana:
+        condition: service_healthy
+    networks: [platform]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # No host ports: everything goes through Caddy.
+  cms:
+    ports: !reset []
+  frontend:
+    ports: !reset []
+  prometheus:
+    ports: !reset []
+  grafana:
+    ports: !reset []
+    environment:
+      GF_SERVER_ROOT_URL: https://grafana.${DEMO_HOST}/
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+
+volumes:
+  caddy-data:
+  caddy-config:
