@@ -33,11 +33,13 @@ lint: lint-repo lint-compose lint-monitoring ## Run every static check
 	@if [ -f frontend/package.json ] && grep -q '"lint"' frontend/package.json; then npm --prefix frontend run lint; fi
 	npm --prefix $(TESTS) run lint
 
-lint-repo: ## Pinned images, no committed secrets, AC traceability, workflow lint
+lint-repo: ## Pinned images, no committed secrets, AC traceability, workflow, Dockerfile and GitLab CI lint
 	scripts/check-pinned-images.sh
 	scripts/check-no-secrets.sh
 	scripts/check-traceability.sh
 	docker run --rm -v "$(CURDIR):/repo" -w /repo rhysd/actionlint:1.7.7 -color=false
+	docker run --rm -v "$(CURDIR):/repo" -w /repo hadolint/hadolint:v2.15.1 hadolint cms/Dockerfile frontend/Dockerfile
+	node scripts/check-gitlab-ci.mjs
 
 lint-compose: env ## Validate docker-compose.yml
 	$(COMPOSE) config -q
