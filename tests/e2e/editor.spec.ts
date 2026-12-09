@@ -167,6 +167,31 @@ test.describe('editor dashboard (S10 stretch)', () => {
     await expect(page.getByRole('link', { name: /^Edit / }).first()).toBeVisible();
     await expectNoA11yViolations(page);
   });
+
+  test('filters by status with counts, and searches', async ({ page }) => {
+    await signIn(page, 'editor', '/editor');
+    const filters = page.getByRole('navigation', { name: 'Filter by status' });
+    const draftsLink = filters.getByRole('link', { name: /^Drafts \d+$/ });
+    // Other tests add [test] drafts while the suite runs, so read the count from the page.
+    const count = Number((await draftsLink.textContent())!.replace(/\D/g, ''));
+    expect(count).toBeGreaterThan(0);
+    await draftsLink.click();
+    await expect(page).toHaveURL(/\/editor\?show=draft$/);
+    await expect(filters.getByRole('link', { name: /^Drafts/ })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    const table = page.getByRole('table');
+    await expect(table.getByRole('row')).toHaveCount(Math.min(count, 25) + 1); // + header row
+    await expect(table).not.toContainText('Published');
+
+    const draft = sample('public', 'draft');
+    await page.getByLabel('Search titles and summaries').fill(draft.title.slice(0, 12));
+    await page.getByRole('button', { name: 'Search' }).click();
+    await expect(page).toHaveURL(/show=draft&q=/);
+    await expect(table).toContainText(draft.title);
+    await expectNoA11yViolations(page);
+  });
 });
 
 test.describe('E2E-05 editor unpublishes', () => {

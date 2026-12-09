@@ -1129,6 +1129,131 @@ html .vf-body.kh-body {
   font-weight: 400;
 }
 
+/* Counts that work as filters (links, so no JavaScript is needed). */
+.kh-filters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kh-filters__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--kh-border);
+  border-radius: var(--kh-radius);
+  color: var(--kh-text);
+  text-decoration: none;
+}
+
+.kh-filters__link:hover {
+  border-color: var(--kh-text);
+}
+
+.kh-filters__link[aria-current='page'] {
+  border-color: var(--kh-text);
+  background: var(--kh-text);
+  color: #fff;
+  font-weight: 600;
+}
+
+.kh-filters__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.kh-dashboard__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+  max-width: 40rem;
+  margin-bottom: 1rem;
+}
+
+.kh-dashboard__search .vf-form__item {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.kh-dashboard__search .vf-form__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.kh-dashboard__search .vf-button {
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+.kh-dashboard__search .kh-field-error {
+  flex-basis: 100%;
+}
+
+.kh-dashboard__count {
+  color: var(--kh-text-muted);
+}
+
+/* Status as text on a colour, so it scans; the word carries the meaning (WCAG 1.4.1). */
+.kh-status-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--kh-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--kh-green-dark);
+}
+
+.kh-status-badge--draft {
+  background: var(--kh-text-muted);
+}
+
+.kh-table__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+/* Phones: each row becomes a short stacked block with its labels. */
+@media (max-width: 40rem) {
+  .kh-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .kh-table--stack tr {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--kh-border);
+  }
+
+  .kh-table--stack th,
+  .kh-table--stack td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .kh-table--stack tbody th {
+    font-weight: 500;
+  }
+
+  .kh-table--stack td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--kh-text-muted);
+  }
+}
+
 .kh-dashboard__pages {
   display: flex;
   gap: 1.5rem;
