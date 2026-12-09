@@ -35,3 +35,18 @@
     break-inside: avoid;
   }
 }
+
+/* Diagrams (theme/Mermaid.vue) */
+.mermaid-diagram {
+  margin: 16px 0;
+  text-align: center;
+}
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+.mermaid-placeholder {
+  min-height: 200px;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}

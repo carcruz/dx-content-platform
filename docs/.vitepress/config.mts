@@ -1,7 +1,6 @@
 import path from 'node:path';
 import type MarkdownIt from 'markdown-it';
 import { defineConfig } from 'vitepress';
-import { withMermaid } from 'vitepress-plugin-mermaid';
 
 const REPO = 'carcruz/dx-content-platform';
 const REPO_URL = `https://github.com/${REPO}`;
@@ -26,6 +25,20 @@ const isRelative = (href: string) => href !== '' && !/^([a-z][a-z0-9+.-]*:|#|\/)
  * site links (pages, images); links to the rest of the repository (code, config, the
  * OpenAPI file) point to the file on GitHub.
  */
+/**
+ * ```mermaid fences become <Mermaid> components (theme/Mermaid.vue), which load the
+ * mermaid library only on pages that have a diagram. Bundling it into every page made
+ * the whole site slow to become interactive.
+ */
+function mermaidFences(md: MarkdownIt): void {
+  const fence = md.renderer.rules.fence!;
+  md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+    const token = tokens[idx];
+    if (token.info.trim() !== 'mermaid') return fence(tokens, idx, options, env, self);
+    return `<Mermaid code="${encodeURIComponent(token.content)}" />`;
+  };
+}
+
 function repoLinks(md: MarkdownIt): void {
   md.core.ruler.push('repo_links', (state) => {
     const page: string = state.env.relativePath ?? '';
@@ -64,8 +77,7 @@ function repoLinks(md: MarkdownIt): void {
   });
 }
 
-export default withMermaid(
-  defineConfig({
+export default defineConfig({
     title: 'Knowledge Hub',
     description: 'Headless CMS and digital content platform: architecture, decisions and guides.',
     lang: 'en-GB',
@@ -78,7 +90,7 @@ export default withMermaid(
     ignoreDeadLinks: 'localhostLinks',
     markdown: {
       anchor: { slugify: githubSlug },
-      config: (md) => md.use(repoLinks),
+      config: (md) => md.use(repoLinks).use(mermaidFences),
     },
     themeConfig: {
       nav: [
@@ -146,10 +158,4 @@ export default withMermaid(
         message: 'Technical assessment: headless CMS and digital content platform.',
       },
     },
-    mermaid: {
-      theme: 'neutral',
-      // A system font is measured correctly before web fonts load, so labels are not clipped.
-      fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-    },
-  }),
-);
+});
