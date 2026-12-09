@@ -1,0 +1,3 @@
+# Trivy ignore list (spec S12). Every entry needs a comment with the reason, the owner
+# and a review date. Currently empty: CI fails on any CRITICAL or HIGH finding that has
+# a fix available.
