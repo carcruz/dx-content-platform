@@ -71,6 +71,13 @@ describe('S05 access matrix', () => {
               ? await jsonapi(`/node/knowledge_content/${uuid}`, { as: subject })
               : await api(`/knowledge/${uuid}`, { as: subject });
           expect(res.status).toBe(expected);
+          // api-v1 answers in its contract shape, so a 404 from a missing route does not pass.
+          if (channel === 'api-v1') {
+            expect(res.body).toHaveProperty(
+              expected === 200 ? 'data.id' : 'error.status',
+              expected === 200 ? uuid : expected,
+            );
+          }
         },
       );
     }
