@@ -66,21 +66,41 @@ $consumers = [
   ],
 ];
 $storage = \Drupal::entityTypeManager()->getStorage('consumer');
+$password = \Drupal::service('password');
 foreach ($consumers as [$client_id, $secret, $label, $scopes]) {
   $existing = $storage->loadByProperties(['client_id' => $client_id]);
   /** @var \Drupal\consumers\Entity\ConsumerInterface $consumer */
   $consumer = $existing ? reset($existing) : Consumer::create(['client_id' => $client_id]);
-  $consumer->set('label', $label);
-  $consumer->set('secret', $secret);
-  $consumer->set('confidential', TRUE);
-  $consumer->set('third_party', FALSE);
-  $consumer->set('grant_types', ['password', 'refresh_token']);
-  $consumer->set('scopes', $scopes);
   // 15 minutes for access tokens, 14 days for refresh tokens.
-  $consumer->set('access_token_expiration', 900);
-  $consumer->set('refresh_token_expiration', 1209600);
-  $consumer->save();
-  echo sprintf("oauth: consumer %s %s\n", $client_id, $existing ? 'updated' : 'created');
+  $wanted = [
+    'label' => $label,
+    'confidential' => TRUE,
+    'third_party' => FALSE,
+    'grant_types' => ['password', 'refresh_token'],
+    'scopes' => $scopes,
+    'access_token_expiration' => 900,
+    'refresh_token_expiration' => 1209600,
+  ];
+  $before = [];
+  foreach (array_keys($wanted) as $field) {
+    $before[$field] = $consumer->get($field)->getValue();
+    $consumer->set($field, $wanted[$field]);
+  }
+  $changed = !$existing;
+  foreach (array_keys($wanted) as $field) {
+    $changed = $changed || $before[$field] != $consumer->get($field)->getValue();
+  }
+  $stored_secret = (string) $consumer->get('secret')->value;
+  if (!$existing || !$password->check($secret, $stored_secret)) {
+    $consumer->set('secret', $secret);
+    $changed = TRUE;
+  }
+  // Saving a consumer makes Simple OAuth revoke all of its tokens, which would sign
+  // every user out on each restart. Save only when something actually changed.
+  if ($changed) {
+    $consumer->save();
+  }
+  echo sprintf("oauth: consumer %s %s\n", $client_id, !$existing ? 'created' : ($changed ? 'updated' : 'unchanged'));
 }
 
 // The consumers module installs a "Default Consumer"; it has no secret and

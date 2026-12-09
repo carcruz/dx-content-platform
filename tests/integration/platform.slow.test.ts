@@ -80,6 +80,13 @@ describe.skipIf(!process.env.SLOW)('@slow S01 platform, live', () => {
       expect((await fetch(featuredImage!.url)).status).toBe(200);
       const fileUrl = supportingDocument!.url.replace(/^\/api\/v1/, '');
       expect((await api(fileUrl)).status).toBe(200);
+
+      // The editor's session from before the restart still works: restarting the CMS must
+      // not revoke OAuth tokens (it did when init re-saved the OAuth consumers every start).
+      const signedIn = await api<{ meta: { total: number } }>('/knowledge?status=any&pageSize=1', {
+        as: 'editor',
+      });
+      expect(signedIn.status, JSON.stringify(signedIn.body)).toBe(200);
     },
   );
 });
