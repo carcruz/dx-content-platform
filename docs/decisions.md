@@ -150,3 +150,12 @@ Short architecture decision records. Each entry: context, decision, consequences
 - The body is sanitised with the read-side allowlist before it is stored, and on every read the allowlist runs on the stored source (`value`), because Drupal's `filter_html` keeps the text of a removed `<script>` in `processed`.
 - Uploads are buffered (at most 5 MB images, 10 MB PDFs, refused early from `Content-Length`), typed by magic bytes, sent to the JSON:API file-field upload endpoints, and image dimensions are read from the file headers (no image library).
 **Consequences:** One extra lookup per referenced entity and per tag on write; fine at editorial volumes. An upload that is never attached stays a temporary file and Drupal's cron removes it.
+
+## D29 — Editor UI: real 403 via forbidden(), session handled before rendering (Accepted)
+**Context:** S10 wants a VF 403 page with HTTP 403 for readers on `/editor/*`, a login redirect for anonymous visitors, and pages that know the user, while pages cannot set cookies once rendering starts (D20).
+**Decision:**
+- Readers get `forbidden()`, which renders `app/forbidden.tsx` with a real 403. It needs Next.js's experimental `authInterrupts` flag; the alternative was a 200 page that only says "forbidden".
+- The Proxy (`proxy.ts`, Node runtime) refreshes an expired session for page requests and forwards the renewed cookie to the render, clears an unusable one, and redirects anonymous `/editor/*` requests to `/login?next=…` (303). The editor pages check the role again on the server; the API and Drupal check it a third time on every write (AC-S10-10).
+- After sign-in, sign-out and a successful save the browser does a full navigation instead of a client-side route change, so the server-rendered header and pages never show a stale session. `?next=` accepts local paths only (no open redirect).
+- The form is plain controlled-by-the-DOM HTML (textarea body, select, comma-separated tags, native radios at 24 px for WCAG 2.2 target size) validated with the S08 zod schema on blur and submit. A rich-text editor stays out of scope (S10 stretch), because making one accessible would take longer than the deadline allows.
+**Consequences:** One experimental Next.js flag to watch on upgrades. In edit mode the current image can be kept, replaced or removed, but its alt text can only be changed together with a new upload, because the read contract does not expose the image's file id (an additive `featuredImage.id` in v1 would lift this).
