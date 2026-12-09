@@ -22,20 +22,20 @@ docs/brief.md ──► requirements.md ──► S01…S13 specs ──► acce
 
 | Spec | Title | Lane | Wave | Depends on | Status |
 |---|---|---|---|---|---|
-| [S01](S01-platform-compose.md) | Repo, Compose, env and shared contracts | Integrator | 0 | – | Done (Wave 0) |
-| [S02](S02-cms-image-install.md) | Drupal image and automated install | CMS | 1 | S01 | Ready |
-| [S03](S03-content-model.md) | Knowledge Content model and workflow | CMS | 1 | S02 | Ready |
-| [S04](S04-roles-users-seed.md) | Roles, users and seed data | CMS | 1 | S03 | Ready |
-| [S05](S05-access-control.md) | Server-side access control (`knowledge_access`) | CMS | 1 | S04 | Ready |
-| [S06](S06-authentication.md) | Authentication (OAuth + BFF session) | API | 2 | S02, S07 | Ready |
-| [S07](S07-api-read.md) | API v1: read, search, filter, pagination | API | 1 | S01 (contract) | Ready |
-| [S08](S08-api-write.md) | API v1: create, update, upload | API | 2 | S06, S07 | Ready |
-| [S09](S09-frontend-browse.md) | Frontend: listing, search, detail | Frontend | 1 | S01 (contract) | Ready |
-| [S10](S10-frontend-auth-editor.md) | Frontend: login and editor form | Frontend | 2 | S06, S08, S09 | Ready |
-| [S11](S11-observability.md) | Observability: Prometheus, Grafana, logs | Ops | 1 | S01 | Ready |
-| [S12](S12-ci-cd.md) | CI/CD: GitHub Actions and GitLab CI | Ops | 1→3 | S01 | Ready |
-| [S13](S13-documentation.md) | README, diagrams, API docs | Integrator | 3 | all | Ready |
-| [Testing](testing-strategy.md) | Test harness and cross-cutting suites | QA | 0→3 | S01 | Harness done; suites in progress |
+| [S01](S01-platform-compose.md) | Repo, Compose, env and shared contracts | Integrator | 0 | – | Done |
+| [S02](S02-cms-image-install.md) | Drupal image and automated install | CMS | 1 | S01 | Done |
+| [S03](S03-content-model.md) | Knowledge Content model and workflow | CMS | 1 | S02 | Done |
+| [S04](S04-roles-users-seed.md) | Roles, users and seed data | CMS | 1 | S03 | Done |
+| [S05](S05-access-control.md) | Server-side access control (`knowledge_access`) | CMS | 1 | S04 | Done |
+| [S06](S06-authentication.md) | Authentication (OAuth + BFF session) | API | 2 | S02, S07 | Done |
+| [S07](S07-api-read.md) | API v1: read, search, filter, pagination | API | 1 | S01 (contract) | Done |
+| [S08](S08-api-write.md) | API v1: create, update, upload | API | 2 | S06, S07 | Done |
+| [S09](S09-frontend-browse.md) | Frontend: listing, search, detail | Frontend | 1 | S01 (contract) | Done |
+| [S10](S10-frontend-auth-editor.md) | Frontend: login and editor form | Frontend | 2 | S06, S08, S09 | Done |
+| [S11](S11-observability.md) | Observability: Prometheus, Grafana, logs | Ops | 1 | S01 | Done |
+| [S12](S12-ci-cd.md) | CI/CD: GitHub Actions and GitLab CI | Ops | 1→3 | S01 | Done |
+| [S13](S13-documentation.md) | README, diagrams, API docs | Integrator | 3 | all | Done |
+| [Testing](testing-strategy.md) | Test harness and cross-cutting suites | QA | 0→3 | S01 | Done |
 
 Status values: **Ready** (can start), **Blocked** (waiting on a decision or dependency), **In progress**, **In review**, **Done** (all ACs proven by passing tests and merged).
 
