@@ -2,3 +2,5 @@ node_modules/
 .next/
 next-env.d.ts
 package-lock.json
+# Byte-for-byte copy of cms/scripts/seed/content.json (API mock).
+lib/mock/seed.json
