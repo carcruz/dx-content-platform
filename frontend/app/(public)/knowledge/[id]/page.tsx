@@ -5,6 +5,8 @@ import { connection } from 'next/server';
 import { cache } from 'react';
 import { FormattedDate } from '@/components/FormattedDate';
 import { listingHref } from '@/components/listing-url';
+import { parseSaveOutcome } from '@/components/save-outcome';
+import { SaveNotice } from '@/components/SaveNotice';
 import { SignInPrompt } from '@/components/SignInPrompt';
 import { StatusBadges } from '@/components/StatusBadges';
 import { ApiError } from '@/lib/api/errors';
@@ -49,15 +51,13 @@ export default async function KnowledgePage({ params, searchParams }: Props) {
   const { id } = await params;
   const item = await load(id);
   if (item === 'sign-in') return <SignInPrompt next={`/knowledge/${id}`} />;
-  const saved = (await searchParams).saved === '1';
+  const saved = parseSaveOutcome((await searchParams).saved);
   const canEdit = (await currentUser())?.roles.includes('editor') ?? false;
 
   return (
     <article className="kh-container kh-detail" aria-labelledby="item-title">
-      {/* Announced after a save from the editor form (S10). */}
-      <div role="status" className={saved ? 'kh-notice' : undefined}>
-        {saved && <p>Saved. This is how the content looks now.</p>}
-      </div>
+      {/* After a save from the editor form (S10): what happened and where to go next. */}
+      {saved && canEdit && <SaveNotice outcome={saved} item={item} />}
       <nav className="vf-breadcrumbs kh-breadcrumbs" aria-label="Breadcrumb">
         <ul className="vf-breadcrumbs__list kh-breadcrumbs__list">
           <li className="vf-breadcrumbs__item">

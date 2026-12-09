@@ -203,7 +203,7 @@ export function KnowledgeForm({
         navigating = true; // stays busy until the page changes: no double submit
         // A full load, so every server-rendered part shows the saved state.
         // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-        window.location.assign(`/knowledge/${body.data.id}?saved=1`);
+        window.location.assign(`/knowledge/${body.data.id}?saved=${item ? 'updated' : 'created'}`);
         return;
       }
       if (res.status === 422 && body?.error?.details?.length) {

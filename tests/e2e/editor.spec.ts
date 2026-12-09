@@ -147,8 +147,12 @@ test.describe('E2E-04 editor creates content', () => {
     await page.getByLabel('Image alt text').fill('A small grey rectangle');
     const submit = page.getByRole('button', { name: 'Create content' });
     await submit.click();
-    await expect(page).toHaveURL(/\/knowledge\/[0-9a-f-]{36}\?saved=1$/);
-    await expect(page.getByRole('status')).toHaveText(/Saved/);
+    await expect(page).toHaveURL(/\/knowledge\/[0-9a-f-]{36}\?saved=created$/);
+    // The confirmation names the action, says who can read it, takes focus, offers next steps.
+    const notice = page.getByRole('heading', { level: 2, name: 'Published' });
+    await expect(notice).toBeFocused();
+    await expect(page.getByText('is live. Everyone can read it.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back to Manage content' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole('img', { name: 'A small grey rectangle' })).toBeVisible();
     await expectNoA11yViolations(page);
@@ -199,7 +203,8 @@ test.describe('E2E-05 editor unpublishes', () => {
     await expect(page.getByRole('radio', { name: /^Published/ })).toBeChecked();
     await page.getByRole('radio', { name: /^Draft/ }).check();
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page).toHaveURL(`/knowledge/${id}?saved=1`);
+    await expect(page).toHaveURL(`/knowledge/${id}?saved=updated`);
+    await expect(page.getByRole('heading', { level: 2, name: 'Draft saved' })).toBeFocused();
     await expect(page.getByText('Draft', { exact: true }).first()).toBeVisible();
     // A draft is not published yet, so its date is labelled as the date it is meant to go out.
     await expect(page.locator('dt', { hasText: 'Publish date' })).toBeVisible();
@@ -277,7 +282,7 @@ test.describe('E2E-07 keyboard only', () => {
     await expect(page.getByRole('radio', { name: /^Published/ })).toBeChecked();
     await tabTo(page, page.getByRole('button', { name: 'Create content' }));
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/knowledge\/[0-9a-f-]{36}\?saved=1$/);
+    await expect(page).toHaveURL(/\/knowledge\/[0-9a-f-]{36}\?saved=created$/);
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   });
 });

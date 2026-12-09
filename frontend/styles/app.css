@@ -944,15 +944,57 @@ html .vf-body.kh-body {
   font-weight: 600;
 }
 
-.kh-notice {
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--kh-green-dark);
-  background: #e8f4ec;
+/* After a save: what happened, who can see it, what next (GOV.UK success banner). */
+.kh-save-notice {
+  margin-bottom: 2rem;
+  border: 3px solid var(--kh-green-dark);
 }
 
-.kh-notice p {
+.kh-save-notice--draft {
+  border-color: var(--kh-text-muted);
+}
+
+.kh-save-notice__title {
   margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--kh-green-dark);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.kh-save-notice--draft .kh-save-notice__title {
+  background: var(--kh-text-muted);
+}
+
+/* Focused by script on load (not in the tab order), so no focus ring, like GOV.UK's banner. */
+.kh-save-notice__title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.kh-save-notice__body {
+  padding: 1rem;
+}
+
+.kh-save-notice__body p {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.kh-save-notice__next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh-save-notice__next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
 }
 
 .kh-image-preview {
