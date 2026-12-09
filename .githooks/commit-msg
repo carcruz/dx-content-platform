@@ -1,0 +1,8 @@
+#!/bin/sh
+# Rejects commit messages that attribute the commit to anyone other than the
+# repository owner (see AGENTS.md, "Git workflow"). Enable once per clone:
+#   git config core.hooksPath .githooks
+if grep -qiE '^(co-authored-by|signed-off-by: *claude)|generated with|noreply@anthropic\.com' "$1"; then
+  echo "commit-msg: remove co-author / AI attribution lines (AGENTS.md, Git workflow)." >&2
+  exit 1
+fi

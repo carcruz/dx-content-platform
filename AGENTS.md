@@ -59,7 +59,16 @@ Unpublished content is never visible to anonymous users or readers, through any 
 - **API errors:** one JSON shape for all errors (`{ "error": { "status", "code", "message", "details?" } }`) with correct HTTP codes (400/401/403/404/422/500).
 - **Accessibility:** WCAG 2.2 AA. Semantic HTML, labelled form fields, errors announced, full keyboard use, visible focus.
 - **Code:** TypeScript strict mode, ESLint + Prettier, Drupal coding standards (phpcs) for the custom module.
-- **Commits:** small and conventional (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`). Commit after each verified step.
+- **Commits:** small and conventional (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`, `test:`). See "Git workflow" below.
+
+## Git workflow (mandatory)
+The Git history is part of the deliverable. Reviewers will read it.
+1. **Commit step by step.** One logical, verified change per commit (e.g. "add content type config", then "add seed script"). Never let a large batch of uncommitted work pile up; if a working tree holds more than one logical change, split it before committing.
+2. **Verify before committing.** Run the checks relevant to the change (lint, the affected tests, `make smoke` for stack changes). Don't commit broken states to `main`.
+3. **Push after every commit on `main`** (`git push origin main`), so `origin/main` always matches local `main`. Spec branches (`spec/SXX-*`) are pushed too and merged to `main` with a fast-forward or rebase, so history stays linear.
+4. **Sole author.** Every commit is authored by the repository owner only. **No `Co-Authored-By` trailers, no "Generated with" lines, no AI attribution** in commit messages or PR descriptions. The `commit-msg` hook in `.githooks/` rejects them; enable it once per clone with `git config core.hooksPath .githooks`.
+5. **Never rewrite pushed history** (no force-push to `main`).
+6. The remote is the private GitHub repository `carcruz/dx-content-platform`. Do not change its visibility.
 
 ## Definition of done (every step)
 1. `docker compose down -v && docker compose up --build -d` works from a clean state.
