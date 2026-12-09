@@ -17,11 +17,18 @@ export function UserMenu({ user }: { user: SessionUser | null }) {
   return (
     <ul className="kh-header__list kh-user-menu" aria-label="Account">
       {user.roles.includes('editor') && (
-        <li>
-          <Link href="/editor/new" className="kh-header__link">
-            New content
-          </Link>
-        </li>
+        <>
+          <li>
+            <Link href="/editor" className="kh-header__link">
+              Manage content
+            </Link>
+          </li>
+          <li>
+            <Link href="/editor/new" className="kh-header__link">
+              New content
+            </Link>
+          </li>
+        </>
       )}
       <li className="kh-user-menu__name">
         <span className="vf-u-sr-only">Signed in as </span>

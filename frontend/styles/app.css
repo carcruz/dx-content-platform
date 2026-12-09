@@ -962,3 +962,44 @@ html .vf-body.kh-body {
 .kh-detail__edit {
   margin: 0;
 }
+
+/* --- Editor dashboard (S10 stretch) --------------------------------------------- */
+
+.kh-dashboard {
+  padding-block: 2rem 3rem;
+}
+
+.kh-dashboard__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.kh-table-wrap {
+  overflow-x: auto;
+}
+
+.kh-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kh-table th,
+.kh-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--kh-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kh-table tbody th {
+  font-weight: 400;
+}
+
+.kh-dashboard__pages {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}

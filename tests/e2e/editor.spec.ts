@@ -2,10 +2,14 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from '../support/a11y.js';
 import { env, type SignedInRole } from '../support/env.js';
 import { png } from '../support/files.js';
+import { unpublishTestItems } from '../support/cleanup.js';
 import { api } from '../support/http.js';
 import { categoryId, sample } from '../support/seed.js';
 
 // E2E-03..07 (docs/specs/testing-strategy.md), spec S10. Items created here are `[test] …`.
+
+// Leaves no published [test] items behind for other suites and reruns.
+test.afterAll(() => unpublishTestItems('e2e'));
 
 const restricted = sample('restricted', 'published');
 const unique = () => `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -147,6 +151,16 @@ test.describe('E2E-04 editor creates content', () => {
     await expect(page.getByRole('status')).toHaveText(/Saved/);
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole('img', { name: 'A small grey rectangle' })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+});
+
+test.describe('editor dashboard (S10 stretch)', () => {
+  test('[AC-S10-02] lists every item, drafts included, with edit links', async ({ page }) => {
+    await signIn(page, 'editor', '/editor');
+    await expect(page.getByRole('heading', { level: 1, name: 'Manage content' })).toBeVisible();
+    await expect(page.getByRole('table')).toContainText('Draft');
+    await expect(page.getByRole('link', { name: /^Edit / }).first()).toBeVisible();
     await expectNoA11yViolations(page);
   });
 });
