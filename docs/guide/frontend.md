@@ -8,10 +8,11 @@ Framework 2** (pinned `@visual-framework/*` packages). The same app serves the p
 
 | Route | What | Who |
 |---|---|---|
-| `/` | Listing with keyword search, category filter, pagination, result count | everyone (what they may see) |
-| `/knowledge/{id}` | Detail: body, image, tags, PDF download, status badges | per access rules; anonymous users get a "sign in to read" prompt for restricted items |
+| `/` | Overview of published content (unfiltered first page only), then the listing with keyword search, category filter, pagination and result count | everyone (what they may see) |
+| `/knowledge/{id}` | Detail: body, image, tags, PDF download, status badges | per access rules; anonymous users get a "sign in to view" prompt for signed-in-only items |
 | `/login` | Sign-in form | anonymous |
-| `/editor` | Editor dashboard: all items including drafts | editor |
+| `/editor` | Editor dashboard: all items including drafts, with search and a status filter | editor |
+| `/api-docs` | API reference, built from the OpenAPI document | everyone |
 | `/editor/new`, `/editor/{id}/edit` | Create and edit form with image and PDF upload | editor |
 
 ## Rendering: real status codes first
@@ -59,4 +60,4 @@ as they are, with their dimensions), which keeps `sharp` out of the image.
 `API_MOCK=1` serves content from a seed-backed in-memory copy instead of Drupal, so UI work
 can happen without the full stack. The CMS health check is skipped in this mode.
 
-Specs: [S09](../specs/S09-frontend-browse.md), [S10](../specs/S10-frontend-auth-editor.md).
+Specs: [S09](../specs/S09-frontend-browse.md), [S10](../specs/S10-frontend-auth-editor.md), [S14](../specs/S14-frontend-overview.md).
