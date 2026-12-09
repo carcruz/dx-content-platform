@@ -1,5 +1,7 @@
 #!/bin/bash
-# First-boot script for the demo instance (decision D32), passed as Lightsail user data.
+# One-off host setup for the demo instance (decision D32), run as root over SSH by
+# deploy/demo.sh create. Not passed as Lightsail user data: Lightsail prepends its own
+# launch script, so the shebang is ignored and the script would run under sh.
 # Installs Docker Engine and the Compose plugin from Docker's apt repository (Ubuntu's own
 # compose package is too old for `!reset` in deploy/docker-compose.demo.yml), adds swap
 # as a safety margin, and lets the ubuntu user run docker.

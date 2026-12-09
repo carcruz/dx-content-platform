@@ -59,8 +59,7 @@ create() {
 
   log "Creating instance $NAME ($BUNDLE, Ubuntu 24.04, $REGION)"
   ls_ create-instances --instance-names "$NAME" --availability-zone "${REGION}a" \
-    --blueprint-id ubuntu_24_04 --bundle-id "$BUNDLE" --key-pair-name "$NAME-key" \
-    --user-data "$(cat deploy/cloud-init.sh)" >/dev/null
+    --blueprint-id ubuntu_24_04 --bundle-id "$BUNDLE" --key-pair-name "$NAME-key" >/dev/null
   until [[ "$(ls_ get-instance-state --instance-name "$NAME" --query state.name --output text)" == running ]]; do
     sleep 5
   done
@@ -76,10 +75,12 @@ create() {
     "fromPort=443,toPort=443,protocol=tcp" \
     "fromPort=22,toPort=22,protocol=tcp,cidrs=$me" >/dev/null
 
-  log "Waiting for SSH and Docker on $(ip)"
-  until remote 'command -v docker >/dev/null && test -f /var/lib/cloud/instance/boot-finished' 2>/dev/null; do
+  log "Waiting for SSH on $(ip)"
+  until remote 'test -f /var/lib/cloud/instance/boot-finished' 2>/dev/null; do
     sleep 10
   done
+  log "Installing Docker"
+  remote 'command -v docker >/dev/null' || remote 'sudo bash -s' < deploy/setup-host.sh
   update "${1:-$(latest_tag)}"
 }
 
