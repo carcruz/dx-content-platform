@@ -1,9 +1,22 @@
-.git
+# Build context for the CMS image: only what the Dockerfile copies.
+# Composer rebuilds vendor/, core, contrib and the scaffold files inside the image.
+**/.git
 **/.DS_Store
+.gitignore
+.dockerignore
+Dockerfile
 vendor/
-web/core/
-web/modules/contrib/
-web/themes/contrib/
-web/sites/*/files/
-private/
-*.md
+recipes/
+.editorconfig
+.gitattributes
+drush/Commands/contrib/
+web/*
+!web/modules/
+web/modules/*
+!web/modules/custom/
+!web/sites/
+web/sites/*
+!web/sites/default/
+web/sites/default/*
+!web/sites/default/settings.php
+scripts/checks/

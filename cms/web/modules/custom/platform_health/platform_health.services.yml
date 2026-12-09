@@ -1,0 +1,4 @@
+services:
+  logger.channel.platform_health:
+    parent: logger.channel_base
+    arguments: ['platform_health']

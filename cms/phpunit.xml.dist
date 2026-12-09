@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kernel tests for the custom modules (AC-S05-07). SQLite, no running stack needed. -->
+<phpunit bootstrap="web/core/tests/bootstrap.php" colors="true" failOnWarning="true"
+         cacheDirectory="/tmp/phpunit-cache">
+  <php>
+    <ini name="error_reporting" value="32767"/>
+    <ini name="memory_limit" value="-1"/>
+    <env name="SIMPLETEST_DB" value="sqlite://localhost//tmp/kernel-tests.sqlite"/>
+    <env name="SIMPLETEST_BASE_URL" value="http://localhost"/>
+    <env name="BROWSERTEST_OUTPUT_DIRECTORY" value="/tmp"/>
+  </php>
+  <testsuites>
+    <testsuite name="custom">
+      <directory>web/modules/custom/*/tests/src/Kernel</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

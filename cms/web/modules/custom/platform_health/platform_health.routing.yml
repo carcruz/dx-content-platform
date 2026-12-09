@@ -1,0 +1,10 @@
+platform_health.health:
+  path: '/health'
+  defaults:
+    _controller: '\Drupal\platform_health\Controller\HealthController::check'
+  methods: [GET, HEAD]
+  requirements:
+    # Open to everyone, including anonymous probes (Docker, Prometheus blackbox).
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
