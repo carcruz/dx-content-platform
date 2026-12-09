@@ -6,7 +6,7 @@ import { categoryId, seed, visibleTo, type SeedItem } from '../support/seed.js';
 // open detail. Spec S09, AC-S09-01..06, 08, 09. Expectations come from the seed fixture,
 // so the suite runs unchanged against the API mock (API_MOCK=1) and the real CMS.
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 9;
 const publicItems = visibleTo('anonymous');
 const newestFirst = [...publicItems].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
 const { keyword, noResultsKeyword } = seed.searchFixtures;

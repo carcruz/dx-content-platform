@@ -13,7 +13,8 @@ import { currentAuth, listCategories, listKnowledge } from '@/lib/content';
 
 export const metadata: Metadata = { title: { absolute: 'Knowledge Hub' } };
 
-const PAGE_SIZE = 10;
+// 9 fills a three-column grid with no orphan card on a full page.
+const PAGE_SIZE = 9;
 
 /** Plain-language text for a rejected query (400/422 from the API). */
 function queryProblem(error: ApiError): string {
