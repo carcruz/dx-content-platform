@@ -41,7 +41,7 @@ Workflow `editorial_knowledge`: states `draft` and `published`; transitions `cre
 - **AC-S03-08** JSON:API exposes `node--knowledge_content`, `taxonomy_term--category` and `taxonomy_term--tags`. Other resource types not needed by consumers (users' emails, config) are disabled or restricted.
 
 ## Tasks
-- [ ] Build the model in a throwaway install, then `drush cex` into `cms/config/sync`.
-- [ ] Set the private file path in config and settings.
-- [ ] Trim the JSON:API resources (core settings; `jsonapi_extras` only if justified in decisions.md).
-- [ ] Tests: integration tests for AC-S03-01, 03, 04, 05, 06, 07 and 08. AC-S03-02 lives in the S08 suite.
+- [x] Build the model in a throwaway install, then `drush cex` into `cms/config/sync`.
+- [x] Set the private file path in config and settings.
+- [x] Trim the JSON:API resources (core settings; `jsonapi_extras` only if justified in decisions.md).
+- [ ] Tests: integration tests for AC-S03-01, 03, 04, 05, 06, 07 and 08. AC-S03-02 lives in the S08 suite. (Done except AC-S03-07: not reachable with the two-state workflow, see the CMS lane report.)

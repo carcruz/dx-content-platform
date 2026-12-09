@@ -35,9 +35,9 @@ Wave 0 left a **placeholder** `cms/Dockerfile` (plain Apache on 8080 as `www-dat
 - **AC-S02-09** `GET /user/login` on the CMS works for `admin` (the admin path is managed separately from the frontend).
 
 ## Tasks
-- [ ] `composer.json`: `drupal/core-recommended`, `drupal/core-composer-scaffold`, `drush/drush`, `drupal/simple_oauth`, all pinned through the lockfile.
-- [ ] Multi-stage Dockerfile and `.dockerignore` (exclude `vendor`, `web/core`, `web/modules/contrib`, files, `.git`).
-- [ ] `settings.php` driven by env vars. No secrets in the file.
-- [ ] `init.sh` with clear log lines at each step, as JSON or prefixed text on stdout.
-- [ ] `platform_health` module.
-- [ ] Tests: integration tests for AC-S02-01, 02, 06 and 09. CI shell checks for 04, 05 and 08.
+- [x] `composer.json`: `drupal/core-recommended`, `drupal/core-composer-scaffold`, `drush/drush`, `drupal/simple_oauth`, all pinned through the lockfile.
+- [x] Multi-stage Dockerfile and `.dockerignore` (exclude `vendor`, `web/core`, `web/modules/contrib`, files, `.git`).
+- [x] `settings.php` driven by env vars. No secrets in the file.
+- [x] `init.sh` with clear log lines at each step, as JSON or prefixed text on stdout.
+- [x] `platform_health` module.
+- [x] Tests: integration tests for AC-S02-01, 02, 06 and 09. CI shell checks for 04, 05 and 08.

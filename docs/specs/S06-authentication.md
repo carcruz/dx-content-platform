@@ -33,8 +33,8 @@ Users log in through the frontend. The Next.js server holds the Drupal access to
 - **AC-S06-09** The OAuth keys and client secret are not in the image and not in git.
 
 ## Tasks
-- [ ] Simple OAuth config, key generation, and consumer creation in `init.sh`.
+- [x] Simple OAuth config, key generation, and consumer creation in `init.sh`.
 - [ ] Session helper (a small, audited library, e.g. `iron-session`, pinned; justify the choice in decisions.md).
 - [ ] Auth route handlers and middleware.
-- [ ] A second consumer `other-channel` for AC-S06-06 (test-only secret in `.env.example`).
+- [x] A second consumer `other-channel` for AC-S06-06 (test-only secret in `.env.example`).
 - [ ] Tests: AC-S06-01..09 in `tests/integration/auth.test.ts`. AC-S06-09 is a CI grep plus an image inspection.
