@@ -6,7 +6,9 @@ import type { Auth } from '@/lib/api/types';
 import * as mock from '@/lib/mock/knowledge';
 
 export const isMock = (): boolean => process.env.API_MOCK === '1';
-const impl = (): typeof api => (isMock() ? mock : api);
+// Only the fixed contract functions (spec S07); the API module may export more helpers.
+type ContentApi = Pick<typeof api, 'listKnowledge' | 'getKnowledge' | 'listCategories'>;
+const impl = (): ContentApi => (isMock() ? mock : api);
 
 export const listKnowledge: typeof api.listKnowledge = (query, auth) =>
   impl().listKnowledge(query, auth);
