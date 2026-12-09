@@ -1,0 +1,504 @@
+{
+  "$comment": "Deterministic seed for Knowledge Hub (spec S04). Fixed UUIDs: tests import this file. Do not change UUIDs or the access/status/keyword distribution without a contract change (docs/specs/README.md). Files under files/ are created by the S04 lane.",
+  "searchFixtures": {
+    "keyword": "genome",
+    "expected": {
+      "anonymous": 3,
+      "reader": 4,
+      "editor": 4,
+      "editorAny": 5
+    },
+    "noResultsKeyword": "zebrafish"
+  },
+  "categories": [
+    {
+      "uuid": "8f9b0b1b-b5ea-5ce1-a197-367cdb8378d7",
+      "name": "Research"
+    },
+    {
+      "uuid": "7dff68a0-5ec2-5983-8117-48e56dc8ed98",
+      "name": "News"
+    },
+    {
+      "uuid": "311662c5-36dc-5879-87cf-be9c248f97a4",
+      "name": "Events"
+    },
+    {
+      "uuid": "4f92580d-9b78-5807-aa06-8ab7615d2e52",
+      "name": "Policy"
+    },
+    {
+      "uuid": "debf5204-0e37-5a9d-9816-63812e14b73b",
+      "name": "Guidance"
+    },
+    {
+      "uuid": "043e51d4-9c66-5ef4-85dc-b8b380086692",
+      "name": "Reports"
+    }
+  ],
+  "items": [
+    {
+      "uuid": "9f4e84d5-abc3-5627-abdb-93035867dbcb",
+      "key": "research-1",
+      "title": "Reference genome assemblies: what changed this year",
+      "summary": "An overview of the improvements to reference assemblies released this year, including better coverage of repetitive regions and new haplotype-resolved builds.",
+      "body": "<p>An overview of the improvements to reference assemblies released this year, including better coverage of repetitive regions and new haplotype-resolved builds.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes reference genome assemblies: what changed this year in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "assemblies",
+        "data quality"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-03-12",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/research-1.png",
+        "alt": "Illustration for: Reference genome assemblies: what changed this year"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "cf0b0c8f-1a0c-50f0-86b8-7518766a7043",
+      "key": "research-2",
+      "title": "Protein structure predictions now cover most known families",
+      "summary": "Predicted structures are now available for the majority of catalogued protein families, with confidence scores to guide their use in experimental design.",
+      "body": "<p>Predicted structures are now available for the majority of catalogued protein families, with confidence scores to guide their use in experimental design.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes protein structure predictions now cover most known families in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "proteins",
+        "structure"
+      ],
+      "contentOwner": "Structural Biology Unit",
+      "publishedDate": "2026-05-04",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/research-2.png",
+        "alt": "Illustration for: Protein structure predictions now cover most known families"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "4079f8b3-2c8d-58f2-8c57-1ae6ffdae0e2",
+      "key": "research-3",
+      "title": "Internal review: genome annotation pipeline costs",
+      "summary": "A cost and capacity review of the annotation pipeline, with options for reducing compute spend while keeping release cadence.",
+      "body": "<p>A cost and capacity review of the annotation pipeline, with options for reducing compute spend while keeping release cadence.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes internal review: genome annotation pipeline costs in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "pipelines",
+        "costs"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-06-18",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/research-3.pdf"
+      }
+    },
+    {
+      "uuid": "77b6d4b0-c9cb-515e-b91d-c92bb623b294",
+      "key": "research-4",
+      "title": "Draft: genome browser accessibility audit",
+      "summary": "Findings from an accessibility audit of the browser interface, with a prioritised list of fixes for keyboard and screen reader users.",
+      "body": "<p>Findings from an accessibility audit of the browser interface, with a prioritised list of fixes for keyboard and screen reader users.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: genome browser accessibility audit in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "accessibility"
+      ],
+      "contentOwner": "Web Development Team",
+      "publishedDate": "2026-11-02",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "32b87b1d-a73c-532d-a5fb-8fa38738bd14",
+      "key": "news-1",
+      "title": "New plant genome portal opens to researchers",
+      "summary": "A dedicated portal for plant sequence data is now live, bringing crop and model-plant datasets together with consistent search and download tools.",
+      "body": "<p>A dedicated portal for plant sequence data is now live, bringing crop and model-plant datasets together with consistent search and download tools.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes new plant genome portal opens to researchers in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "plants",
+        "portal"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2026-02-09",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/news-1.png",
+        "alt": "Illustration for: New plant genome portal opens to researchers"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "181b283a-9908-5c65-a6db-4abacacb5863",
+      "key": "news-2",
+      "title": "Training programme expands to three new regions",
+      "summary": "The bioinformatics training programme will run in-person courses in three additional regions next year, alongside its free online modules.",
+      "body": "<p>The bioinformatics training programme will run in-person courses in three additional regions next year, alongside its free online modules.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes training programme expands to three new regions in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "training"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2025-11-20",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/news-2.png",
+        "alt": "Illustration for: Training programme expands to three new regions"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "089bce7f-664a-53c2-8983-fb9837703bad",
+      "key": "news-3",
+      "title": "Partner briefing: funding renewal timeline",
+      "summary": "Briefing for partner institutions on the timeline and process for the upcoming funding renewal, including key dates and contacts.",
+      "body": "<p>Briefing for partner institutions on the timeline and process for the upcoming funding renewal, including key dates and contacts.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes partner briefing: funding renewal timeline in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "funding",
+        "partners"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-04-27",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "2665dde7-b6c6-5cac-8cff-9bcab59134b1",
+      "key": "news-4",
+      "title": "Upcoming: service status page redesign",
+      "summary": "A preview of the redesigned service status page, which will show planned maintenance and incidents for every public resource.",
+      "body": "<p>A preview of the redesigned service status page, which will show planned maintenance and incidents for every public resource.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes upcoming: service status page redesign in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "services"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2026-11-28",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "ff244508-f6b5-53d7-9193-51443fd543b8",
+      "key": "events-1",
+      "title": "Open data week: programme announced",
+      "summary": "The full programme for open data week is now available, with sessions on data sharing, licensing and reuse across the life sciences.",
+      "body": "<p>The full programme for open data week is now available, with sessions on data sharing, licensing and reuse across the life sciences.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes open data week: programme announced in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "open data",
+        "conference"
+      ],
+      "contentOwner": "Events Team",
+      "publishedDate": "2026-01-15",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/events-1.png",
+        "alt": "Illustration for: Open data week: programme announced"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "7f2ad0dc-945b-563e-84b4-2e53a4075a2a",
+      "key": "events-2",
+      "title": "Webinar series: introduction to sequence search",
+      "summary": "A four-part webinar series introducing sequence similarity search, from choosing a tool to interpreting results.",
+      "body": "<p>A four-part webinar series introducing sequence similarity search, from choosing a tool to interpreting results.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes webinar series: introduction to sequence search in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "webinar",
+        "search"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2025-09-30",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "031a76a2-13b0-588d-891b-05ffe0993cd7",
+      "key": "events-3",
+      "title": "Staff hackathon: logistics and teams",
+      "summary": "Logistics, team assignments and judging criteria for the internal hackathon on improving data submission tools.",
+      "body": "<p>Logistics, team assignments and judging criteria for the internal hackathon on improving data submission tools.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes staff hackathon: logistics and teams in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "hackathon"
+      ],
+      "contentOwner": "Events Team",
+      "publishedDate": "2026-07-08",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "17f66661-4015-5e91-823b-48022f8960c2",
+      "key": "events-4",
+      "title": "Save the date: community workshop on metadata standards",
+      "summary": "An early notice for a community workshop on metadata standards, open to data curators and tool developers.",
+      "body": "<p>An early notice for a community workshop on metadata standards, open to data curators and tool developers.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes save the date: community workshop on metadata standards in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "metadata",
+        "workshop"
+      ],
+      "contentOwner": "Events Team",
+      "publishedDate": "2026-12-01",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "a4b38c1c-af7c-5970-ab2d-70ec59a951b4",
+      "key": "policy-1",
+      "title": "Data sharing policy for public resources",
+      "summary": "The policy that governs how data in public resources may be shared, cited and reused, including attribution requirements.",
+      "body": "<p>The policy that governs how data in public resources may be shared, cited and reused, including attribution requirements.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes data sharing policy for public resources in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "data sharing",
+        "licensing"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2025-06-10",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/policy-1.pdf"
+      }
+    },
+    {
+      "uuid": "2ffd5d7a-16b9-5ff1-aac8-94a9ef6a4085",
+      "key": "policy-2",
+      "title": "Acceptable use of public web services",
+      "summary": "Rules for programmatic access to public web services, including rate limits and how to request higher quotas.",
+      "body": "<p>Rules for programmatic access to public web services, including rate limits and how to request higher quotas.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes acceptable use of public web services in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "api",
+        "fair use"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2025-10-14",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/policy-2.png",
+        "alt": "Illustration for: Acceptable use of public web services"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "5becbb9f-c241-5b76-b95f-332c364309e6",
+      "key": "policy-3",
+      "title": "Information security policy for staff",
+      "summary": "Staff obligations for handling sensitive information, reporting incidents and using approved storage and devices.",
+      "body": "<p>Staff obligations for handling sensitive information, reporting incidents and using approved storage and devices.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes information security policy for staff in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "security"
+      ],
+      "contentOwner": "Information Security Office",
+      "publishedDate": "2026-01-29",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/policy-3.pdf"
+      }
+    },
+    {
+      "uuid": "964e23a2-39be-5369-b9fa-158c00af6d39",
+      "key": "policy-4",
+      "title": "Draft: research software publication policy",
+      "summary": "A proposed policy on how research software is published, licensed and archived alongside the data it produces.",
+      "body": "<p>A proposed policy on how research software is published, licensed and archived alongside the data it produces.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: research software publication policy in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "software",
+        "licensing"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2026-11-18",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "b8e96294-653f-56c4-a76a-69323831abe4",
+      "key": "guidance-1",
+      "title": "How to submit sequence data",
+      "summary": "Step-by-step guidance on preparing, validating and submitting sequence data, with links to the submission tools.",
+      "body": "<p>Step-by-step guidance on preparing, validating and submitting sequence data, with links to the submission tools.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes how to submit sequence data in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "submission",
+        "how-to"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2025-08-22",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/guidance-1.png",
+        "alt": "Illustration for: How to submit sequence data"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "56b99dac-2c1f-5eb7-8313-ba3717d87ab4",
+      "key": "guidance-2",
+      "title": "Writing accessible scientific web content",
+      "summary": "Practical guidance for writing web content that works for everyone: plain language, headings, link text and image descriptions.",
+      "body": "<p>Practical guidance for writing web content that works for everyone: plain language, headings, link text and image descriptions.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes writing accessible scientific web content in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "accessibility",
+        "writing"
+      ],
+      "contentOwner": "Web Development Team",
+      "publishedDate": "2026-02-25",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "117301c6-71f0-5313-9837-99db2a0d65e3",
+      "key": "guidance-3",
+      "title": "Handling controlled-access human data",
+      "summary": "Procedures for staff who process controlled-access human data, including approvals, storage locations and audit requirements.",
+      "body": "<p>Procedures for staff who process controlled-access human data, including approvals, storage locations and audit requirements.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes handling controlled-access human data in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "human data",
+        "compliance"
+      ],
+      "contentOwner": "Information Security Office",
+      "publishedDate": "2026-05-19",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/guidance-3.pdf"
+      }
+    },
+    {
+      "uuid": "d61fbb18-526f-54e6-a160-455740ac4571",
+      "key": "guidance-4",
+      "title": "Draft: choosing an ontology for annotations",
+      "summary": "Draft guidance on selecting and applying ontologies when annotating datasets, with worked examples.",
+      "body": "<p>Draft guidance on selecting and applying ontologies when annotating datasets, with worked examples.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: choosing an ontology for annotations in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "ontologies",
+        "metadata"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-10-30",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "8e5b3011-42a1-53e5-9859-af64d1335ba7",
+      "key": "reports-1",
+      "title": "Service usage report: first half of the year",
+      "summary": "Usage figures for public services in the first half of the year, including requests served, unique users and download volumes.",
+      "body": "<p>Usage figures for public services in the first half of the year, including requests served, unique users and download volumes.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes service usage report: first half of the year in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "usage",
+        "metrics"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-07-31",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/reports-1.png",
+        "alt": "Illustration for: Service usage report: first half of the year"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "2368a30d-ce56-5bbb-ac7b-6d2c84daf6dc",
+      "key": "reports-2",
+      "title": "Annual report on genome data submissions",
+      "summary": "A summary of submission volumes, turnaround times and data quality trends across sequence archives over the past year.",
+      "body": "<p>A summary of submission volumes, turnaround times and data quality trends across sequence archives over the past year.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes annual report on genome data submissions in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "submissions",
+        "annual report"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-01-08",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/reports-2.pdf"
+      }
+    },
+    {
+      "uuid": "ffb6ec8d-7e11-5df7-aed9-408d314eaacc",
+      "key": "reports-3",
+      "title": "Infrastructure capacity forecast",
+      "summary": "Internal forecast of storage and compute capacity needs for the next three years, with procurement recommendations.",
+      "body": "<p>Internal forecast of storage and compute capacity needs for the next three years, with procurement recommendations.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes infrastructure capacity forecast in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "capacity",
+        "planning"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-09-12",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/reports-3.pdf"
+      }
+    },
+    {
+      "uuid": "dc0e178b-b843-5c28-8770-b972e3ae280e",
+      "key": "reports-4",
+      "title": "Draft: user survey results",
+      "summary": "Preliminary results from the annual user survey, covering satisfaction, discoverability and requested features.",
+      "body": "<p>Preliminary results from the annual user survey, covering satisfaction, discoverability and requested features.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: user survey results in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "survey",
+        "users"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2026-11-25",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    }
+  ]
+}

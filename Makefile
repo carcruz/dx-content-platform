@@ -1,0 +1,69 @@
+# Knowledge Hub: developer entry points. See docs/specs/testing-strategy.md.
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+COMPOSE := docker compose
+TESTS   := tests
+
+.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e smoke test
+
+help: ## Show available targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+
+env: ## Create .env from .env.example if missing
+	@test -f .env || cp .env.example .env
+
+up: env ## Build and start the stack, wait until healthy
+	$(COMPOSE) up --build -d --wait
+
+down: ## Stop the stack (keeps volumes)
+	$(COMPOSE) down
+
+reset: env ## Destroy volumes and start from a clean state
+	$(COMPOSE) down -v --remove-orphans
+	$(MAKE) up
+
+logs: ## Follow logs of all services
+	$(COMPOSE) logs -f --tail=100
+
+ps: ## Show service status
+	$(COMPOSE) ps
+
+lint: lint-repo lint-compose lint-monitoring ## Run every static check
+	@if [ -f frontend/package.json ] && grep -q '"lint"' frontend/package.json; then npm --prefix frontend run lint; fi
+	npm --prefix $(TESTS) run lint
+
+lint-repo: ## Pinned images, no committed secrets, AC traceability, workflow lint
+	scripts/check-pinned-images.sh
+	scripts/check-no-secrets.sh
+	scripts/check-traceability.sh
+	docker run --rm -v "$(CURDIR):/repo" -w /repo rhysd/actionlint:1.7.7 -color=false
+
+lint-compose: env ## Validate docker-compose.yml
+	$(COMPOSE) config -q
+
+lint-monitoring: ## promtool checks for Prometheus config and rules
+	docker run --rm -v "$(CURDIR)/monitoring/prometheus:/etc/prometheus:ro" --entrypoint promtool prom/prometheus:v3.16.0 check config /etc/prometheus/prometheus.yml
+
+test-unit: ## Unit and component tests
+	@if [ -f frontend/package.json ] && grep -q '"test"' frontend/package.json; then npm --prefix frontend test; else echo "frontend: no unit tests yet"; fi
+
+test-integration: ## Contract + integration tests against the running stack
+	npm --prefix $(TESTS) run test:integration
+
+PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.59.1-noble
+
+# Runs in the pinned Playwright image so browsers and rendering match CI.
+# Host networking: the browser reaches the stack at localhost, exactly like a user
+# (same origin and cookies as FRONTEND_PUBLIC_URL). node_modules stays in the container.
+test-e2e: ## Playwright E2E + accessibility against the running stack
+	docker run --rm --network host --ipc host -e CI -e npm_config_update_notifier=false \
+	  -v "$(CURDIR):/repo" -v /repo/$(TESTS)/node_modules -w /repo/$(TESTS) \
+	  $(PLAYWRIGHT_IMAGE) sh -c "npm ci --no-fund --no-audit --loglevel=error && npx playwright test" 
+
+test-stack: test-integration test-e2e ## All stack suites
+
+smoke: ## Quick health check of a running stack
+	scripts/smoke.sh
+
+test: reset lint test-unit test-stack smoke ## Full run from a clean state

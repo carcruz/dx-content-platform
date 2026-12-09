@@ -1,0 +1,9 @@
+.git
+**/.DS_Store
+vendor/
+web/core/
+web/modules/contrib/
+web/themes/contrib/
+web/sites/*/files/
+private/
+*.md

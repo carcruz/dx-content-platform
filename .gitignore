@@ -1,0 +1,37 @@
+# Local environment (copy from .env.example)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+cms/vendor/
+cms/web/core/
+cms/web/modules/contrib/
+cms/web/themes/contrib/
+cms/web/profiles/contrib/
+cms/web/libraries/
+cms/web/sites/*/files/
+cms/private/
+
+# Secrets and keys
+*.key
+*.pem
+keys/
+
+# Test output
+tests/test-results/
+tests/playwright-report/
+tests/blob-report/
+tests/.cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
