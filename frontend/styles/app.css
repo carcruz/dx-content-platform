@@ -26,6 +26,7 @@ html {
 
 /* VF's vf-body centres a fixed-width body; this layout uses full-width bands instead. */
 html .vf-body.kh-body {
+  display: flex;
   max-width: none;
   padding: 0;
 }
@@ -96,7 +97,8 @@ html .vf-body.kh-body {
 
 /* --- Global header ------------------------------------------------------------- */
 
-.kh-header {
+.kh-header.vf-global-header {
+  margin: 0;
   display: block;
   background: var(--kh-text);
   color: #fff;
@@ -731,6 +733,11 @@ html .vf-body.kh-body {
 
 .kh-status__title {
   margin: 0 0 1rem;
+}
+
+.kh-status__body {
+  display: grid;
+  gap: 1.5rem;
 }
 
 .kh-status__body > * {
