@@ -126,21 +126,20 @@ html .vf-body.kh-body {
 }
 
 .kh-header__mark {
-  display: inline-grid;
-  place-items: center;
+  flex: none;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: var(--kh-radius);
-  background: var(--kh-green-dark);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
+/* Wordmark: "Knowledge" bold, "Hub" regular, in the VF typeface. */
 .kh-header__name {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.3125rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
+}
+
+.kh-header__name strong {
+  font-weight: 700;
 }
 
 .kh-header__nav {
