@@ -39,6 +39,12 @@ make smoke     # optional: verifies health, Prometheus targets and Grafana
 | `editor` | Content editor | `editor-local-only` |
 | `admin` | CMS administrator (CMS only) | `admin-local-only` |
 
+Sign in on the frontend at `/login`. Readers then see restricted content; editors also get
+"New content" (`/editor/new`) and an "Edit" button on every item, drafts included. The
+administrator is refused by the frontend (403 `admin_use_cms`) and works in the CMS.
+Other channels call `/api/v1` with a bearer token from their own OAuth client
+(`OAUTH_OTHER_CLIENT_ID`); browsers get an encrypted httpOnly session cookie instead.
+
 ## Common tasks
 
 ```bash
