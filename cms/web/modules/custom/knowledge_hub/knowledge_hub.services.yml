@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+
+  Drupal\knowledge_hub\EventSubscriber\JsonApiResourceTypes:
+    tags:
+      - { name: event_subscriber }
+
+  # The password grant has no "default scopes" field on the consumer, so a token
+  # requested without a scope would carry no role at all. This decorator applies
+  # the consumer's scopes instead (the token's roles are still intersected with
+  # the user's own roles by simple_oauth).
+  Drupal\knowledge_hub\OAuth\PasswordGrantDefaultScopes:
+    decorates: simple_oauth.repositories.scope
+    arguments: ['@.inner']

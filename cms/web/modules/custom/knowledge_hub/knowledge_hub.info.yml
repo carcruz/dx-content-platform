@@ -1,0 +1,11 @@
+name: Knowledge Hub
+type: module
+description: 'Site glue for the headless Knowledge Hub: content constraints, the trimmed JSON:API surface and OAuth default scopes.'
+package: Knowledge Hub
+core_version_requirement: ^11.1
+dependencies:
+  - drupal:jsonapi
+  - drupal:node
+  - drupal:text
+  - simple_oauth:simple_oauth
+  - simple_oauth_password_grant:simple_oauth_password_grant
