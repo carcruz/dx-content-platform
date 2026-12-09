@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Public demo on one AWS Lightsail instance (decision D32). Runs on your machine, with
-# the AWS CLI already configured. The server runs the published images with the same
-# docker-compose.yml as local, plus deploy/docker-compose.demo.yml (Caddy, HTTPS).
+# Public demo on one AWS Lightsail instance (decision D32). Runs on your machine. The AWS
+# account is always named explicitly (DEMO_AWS_PROFILE); the default profile is never
+# used, and `create` asks you to type the account id. The server runs the published
+# images with the same docker-compose.yml as local, plus deploy/docker-compose.demo.yml.
 #
 #   deploy/demo.sh create          create the instance, static IP and firewall, then deploy
 #   deploy/demo.sh update [ref]    deploy a git tag or branch (default: the latest v* tag)
@@ -10,11 +11,16 @@
 #   deploy/demo.sh ssh             open a shell on the server
 #   deploy/demo.sh destroy         delete the instance and release the static IP
 #
-# Settings (environment): DEMO_NAME (dx-demo), DEMO_REGION (from aws configure, else
-# us-east-1), DEMO_BUNDLE (medium_3_0: 4 GB, 2 vCPU), DEMO_KEY (~/.ssh/dx-demo).
+# Settings (environment): DEMO_AWS_PROFILE (required), DEMO_NAME (dx-demo), DEMO_REGION
+# (the profile's region, else us-east-1), DEMO_BUNDLE (medium_3_0: 4 GB, 2 vCPU),
+# DEMO_KEY (~/.ssh/dx-demo).
+#   DEMO_AWS_PROFILE=personal deploy/demo.sh create
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+PROFILE="${DEMO_AWS_PROFILE:?Set DEMO_AWS_PROFILE to the AWS CLI profile of the account to use}"
+export AWS_PROFILE="$PROFILE"
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 NAME="${DEMO_NAME:-dx-demo}"
 REGION="${DEMO_REGION:-$(aws configure get region 2>/dev/null || true)}"
 REGION="${REGION:-us-east-1}"
@@ -34,7 +40,14 @@ remote() {
 
 latest_tag() { git tag --list 'v*' --sort=-v:refname | head -1; }
 
+account() { aws sts get-caller-identity --query Account --output text; }
+
 create() {
+  local acct
+  acct="$(account)" || { echo "AWS profile '$PROFILE' has no working credentials."; exit 1; }
+  log "About to create a Lightsail instance ($BUNDLE) in account $acct, profile $PROFILE, $REGION"
+  read -r -p "Type the account id to confirm: " answer
+  [[ "$answer" == "$acct" ]] || { echo "Cancelled."; exit 1; }
   if [[ ! -f "$KEY" ]]; then
     log "Creating SSH key $KEY"
     ssh-keygen -t ed25519 -N '' -C "$NAME" -f "$KEY" >/dev/null
@@ -107,7 +120,7 @@ EOF
 }
 
 destroy() {
-  log "Deleting instance $NAME and static IP $NAME-ip in $REGION"
+  log "Deleting instance $NAME and static IP $NAME-ip in $REGION, account $(account) ($PROFILE)"
   read -r -p "Type the instance name to confirm: " answer
   [[ "$answer" == "$NAME" ]] || { echo "Cancelled."; exit 1; }
   ls_ release-static-ip --static-ip-name "$NAME-ip" >/dev/null || true
@@ -123,5 +136,5 @@ case "${1:-}" in
   status) status ;;
   ssh) remote ;;
   destroy) destroy ;;
-  *) sed -n '2,15p' "$0"; exit 1 ;;
+  *) sed -n '2,19p' "$0"; exit 1 ;;
 esac
