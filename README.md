@@ -91,7 +91,8 @@ docker compose up --build -d --wait
 
 The first build takes a few minutes (images are built from source). `--wait` returns once
 every service is healthy. On first start Drupal installs itself from config and loads the
-sample content in about 15 seconds.
+sample content; that takes a few seconds, and with the images built the whole `up` finishes
+in under a minute.
 
 To check that everything is up, including monitoring:
 

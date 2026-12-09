@@ -34,8 +34,8 @@ A reviewer can clone, run, log in, explore and understand every decision without
 - **AC-S13-05** Every decision in `decisions.md` is Accepted or Superseded. None is left Proposed at submission.
 
 ## Tasks
-- [ ] Architecture diagrams: context, containers, and the request flow for an authenticated write.
-- [ ] `scripts/check-traceability.sh`.
-- [ ] README written section by section as lanes finish.
+- [x] Architecture diagrams: context, containers, and the request flow for an authenticated write.
+- [x] `scripts/check-traceability.sh`.
+- [x] README written section by section as lanes finish.
 - [x] `/api-docs` page (AC-S13-04).
-- [ ] Fresh-clone verification: clone into a temp directory, follow the README word for word, then `make smoke`.
+- [x] Fresh-clone verification: clone into a temp directory, follow the README word for word, then `make smoke`.
