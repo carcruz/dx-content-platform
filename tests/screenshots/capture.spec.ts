@@ -17,6 +17,8 @@ interface Shot {
   element?: string;
   fullPage?: boolean;
   phone?: boolean;
+  /** Viewport height for a desktop capture, when 900 px is not the right crop. */
+  height?: number;
   prepare?: (page: Page) => Promise<void>;
 }
 
@@ -33,6 +35,7 @@ const hideTips = (role: string) => async (page: Page) => {
 };
 
 const SHOTS: Shot[] = [
+  { file: 'ux-home.png', role: 'anonymous', path: '/', height: 1180, prepare: hideTips('visitor') },
   { file: 's09-listing.png', role: 'anonymous', path: '/', fullPage: true },
   {
     file: 's09-detail.png',
@@ -91,6 +94,7 @@ for (const shot of SHOTS) {
   test.describe(shot.file, () => {
     test.use({
       storageState: shot.role === 'anonymous' ? { cookies: [], origins: [] } : authFile(shot.role),
+      ...(shot.height ? { viewport: { width: 1280, height: shot.height } } : {}),
       ...(shot.phone
         ? {
             viewport: { width: 390, height: 844 },
