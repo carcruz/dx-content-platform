@@ -4,6 +4,7 @@ import { safeNext } from '@/lib/safe-next';
 import { ErrorSummary } from './ErrorSummary';
 import { Field } from './Field';
 import { KnowledgeForm, submitLabel } from './KnowledgeForm';
+import { LoginForm } from './LoginForm';
 
 afterEach(() => {
   cleanup();
@@ -125,5 +126,17 @@ describe('safeNext', () => {
     expect(safeNext('https://evil.example')).toBe('/');
     expect(safeNext('/\\evil.example')).toBe('/');
     expect(safeNext(undefined)).toBe('/');
+  });
+});
+
+describe('LoginForm', () => {
+  it('shows and hides the password with a labelled checkbox', () => {
+    render(<LoginForm next="/" />);
+    const password = screen.getByLabelText('Password');
+    expect(password).toHaveAttribute('type', 'password');
+    fireEvent.click(screen.getByLabelText('Show password'));
+    expect(password).toHaveAttribute('type', 'text');
+    fireEvent.click(screen.getByLabelText('Show password'));
+    expect(password).toHaveAttribute('type', 'password');
   });
 });

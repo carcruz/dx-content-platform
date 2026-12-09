@@ -19,7 +19,7 @@ async function signIn(page: Page, role: SignedInRole, next?: string) {
   await page.goto(next ? `/login?next=${encodeURIComponent(next)}` : '/login');
   const { username, password } = env.credentials(role);
   await page.getByLabel('Username').fill(username);
-  await page.getByLabel('Password').fill(password);
+  await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
@@ -71,7 +71,7 @@ test.describe('E2E-03 reader', () => {
   test('[AC-S10-01] an invalid login is announced and keeps the username', async ({ page }) => {
     await page.goto('/login');
     await page.getByLabel('Username').fill('reader');
-    await page.getByLabel('Password').fill('wrong-password');
+    await page.getByLabel('Password', { exact: true }).fill('wrong-password');
     await page.getByRole('button', { name: 'Sign in' }).click();
     await expect(page.locator('#login-alert')).toHaveText('The username or password is incorrect.');
     await expect(page.getByLabel('Username')).toHaveValue('reader');
@@ -304,7 +304,7 @@ test.describe('E2E-07 keyboard only', () => {
     await page.goto(`/login?next=${encodeURIComponent('/editor/new')}`);
     await tabTo(page, page.getByLabel('Username'));
     await page.keyboard.type(username);
-    await tabTo(page, page.getByLabel('Password'));
+    await tabTo(page, page.getByLabel('Password', { exact: true }));
     await page.keyboard.type(password);
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/editor/new');

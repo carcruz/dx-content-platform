@@ -19,6 +19,7 @@ export function LoginForm({ next }: { next: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [alert, setAlert] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +40,8 @@ export function LoginForm({ next }: { next: string }) {
     }
     setBusy(true);
     setAlert(null);
+    // Mask the password again before it leaves the page (browsers only offer to save masked fields).
+    setShowPassword(false);
     try {
       const res = await fetch('/api/v1/auth/login', {
         method: 'POST',
@@ -83,11 +86,24 @@ export function LoginForm({ next }: { next: string }) {
       <Field
         id="password"
         name="password"
-        type="password"
+        type={showPassword ? 'text' : 'password'}
         label="Password"
         autoComplete="current-password"
         error={errors.password}
       />
+      <div className="vf-form__item vf-form__item--checkbox kh-show-password">
+        <input
+          type="checkbox"
+          id="show-password"
+          className="vf-form__checkbox"
+          checked={showPassword}
+          onChange={(e) => setShowPassword(e.target.checked)}
+          aria-controls="password"
+        />
+        <label htmlFor="show-password" className="vf-form__label">
+          Show password
+        </label>
+      </div>
       <button
         type="submit"
         className="vf-button vf-button--primary"
