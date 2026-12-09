@@ -1,20 +1,42 @@
-// Who is calling /api/v1. The single place where request credentials become an `Auth`.
-// S07 supports bearer passthrough; S06 adds the kh_session cookie here, and nowhere else.
-import { drupalFetch } from './drupal';
+// Who is calling /api/v1. The single place where request credentials become an `Auth`:
+// a bearer token (other channels, S07) or the kh_session cookie (browsers, S06).
+import { resolveSession } from '@/lib/auth/current';
+import { tokenRoles } from '@/lib/auth/oauth';
+import { sessionFromCookieHeader, type Session } from '@/lib/auth/session';
 import { ApiError } from './errors';
 import type { Auth } from './types';
 
 const BEARER = /^Bearer\s+([A-Za-z0-9\-._~+/]+=*)\s*$/i;
 
+export interface ResolvedAuth {
+  auth: Auth;
+  /** `Set-Cookie` to send with the response (renewed or cleared session). */
+  setCookie?: string;
+  /** A session cookie was sent but cannot be used (expired refresh, tampered, revoked). */
+  sessionInvalid: boolean;
+}
+
+export const authFromSession = (s: Session): Auth => ({
+  kind: 'bearer',
+  token: s.accessToken,
+  roles: s.user.roles,
+  session: { sid: s.sid, name: s.user.name },
+});
+
 /**
- * Resolves the caller from the request. No (or a non-bearer) Authorization header means
- * anonymous. The token is never validated here: Drupal does that on every forwarded call,
- * so an invalid token surfaces as 401 from the CMS.
+ * Resolves the caller from the request. A bearer header wins and is passed through as is:
+ * Drupal validates it on every forwarded call. Otherwise the session cookie is decrypted
+ * and, if its access token expired, refreshed once. Nothing at all means anonymous.
  */
-export async function resolveAuth(request: Request): Promise<Auth> {
+export async function resolveAuth(request: Request): Promise<ResolvedAuth> {
   const match = request.headers.get('authorization')?.match(BEARER);
-  if (match?.[1]) return { kind: 'bearer', token: match[1] };
-  return { kind: 'anonymous' };
+  if (match?.[1]) return { auth: { kind: 'bearer', token: match[1] }, sessionInvalid: false };
+  const resolved = await resolveSession(sessionFromCookieHeader(request.headers.get('cookie')));
+  return {
+    auth: resolved.session ? authFromSession(resolved.session) : { kind: 'anonymous' },
+    setCookie: resolved.setCookie,
+    sessionInvalid: resolved.invalid,
+  };
 }
 
 /**
@@ -25,15 +47,15 @@ export async function resolveAuth(request: Request): Promise<Auth> {
 export async function rolesFor(auth: Auth): Promise<string[]> {
   if (auth.kind === 'anonymous') return [];
   if (auth.roles) return auth.roles;
-  const res = await drupalFetch('/oauth/debug?_format=json', { auth, accept: 'application/json' });
-  if (res.status === 401) {
+  let roles: string[] | null;
+  try {
+    roles = await tokenRoles(auth.token);
+  } catch {
+    return [];
+  }
+  if (roles === null) {
     throw new ApiError(401, 'authentication_required', 'Your session is invalid or has expired.');
   }
-  if (!res.ok) return [];
-  const body = (await res.json().catch(() => null)) as { roles?: unknown } | null;
-  const roles = Array.isArray(body?.roles)
-    ? body.roles.filter((r): r is string => typeof r === 'string')
-    : [];
   auth.roles = roles;
   return roles;
 }
