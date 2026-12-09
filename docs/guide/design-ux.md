@@ -82,7 +82,10 @@ from the top of their lane into place, once.
 | Phone | The six lanes stay side by side; the lane names turn upright, like labels on a gel photo |
 | When | Only on the unfiltered first page. After a search or a filter, the results come first |
 
-<figure><img src="../screenshots/ux-overview.png" alt="The overview as a visitor sees it: six coloured lanes, Events to Research, with two bands each between June 2025 and July 2026, a month ladder on the left, and the summary and caption beside it" loading="lazy" /><figcaption>The overview as a visitor sees it</figcaption></figure>
+<div class="ux-gallery">
+  <figure><img src="../screenshots/ux-overview.png" alt="The overview as a visitor sees it: six coloured lanes, Events to Research, with two bands each between June 2025 and July 2026, a month ladder on the left, and the summary and caption beside it" loading="lazy" /><figcaption>The overview as a visitor sees it</figcaption></figure>
+  <figure><img src="../screenshots/ux-overview-reader.png" alt="The overview as a reader sees it: three bands per lane up to September 2026, six of them hatched, with a key that says hatched bands are for signed-in users only" loading="lazy" /><figcaption>The same overview for a reader: signed-in-only items hatched</figcaption></figure>
+</div>
 
 ## Every state, designed
 
@@ -105,10 +108,12 @@ from the top of their lane into place, once.
 | Dashboard filter with no match | "Nothing matches …", with *Clear search* and *Create content* | 200 |
 
 <div class="ux-gallery">
+  <figure><img src="../screenshots/s09-detail.png" alt="Item detail: title, metadata, image, body, tags and the PDF download" loading="lazy" /><figcaption>Item detail</figcaption></figure>
   <figure><img src="../screenshots/ux-empty-search.png" alt="No results: what to try next" loading="lazy" /><figcaption>No results: what to try next</figcaption></figure>
   <figure><img src="../screenshots/ux-restricted-prompt.png" alt="Restricted item: sign in to view" loading="lazy" /><figcaption>Restricted item: sign in to view</figcaption></figure>
   <figure><img src="../screenshots/ux-form-errors.png" alt="Form errors: summary with links to each field" loading="lazy" /><figcaption>Form errors: summary with links to each field</figcaption></figure>
   <figure><img src="../screenshots/ux-forbidden.png" alt="Reader on an editor page: 403" loading="lazy" /><figcaption>Reader on an editor page: 403</figcaption></figure>
+  <figure><img src="../screenshots/ux-save-confirmation.png" alt="Saved: a confirmation that says what happened, who can read the item and where to go next" loading="lazy" /><figcaption>Saved: what happened and who can read it</figcaption></figure>
   <figure><img src="../screenshots/ux-editor-dashboard.png" alt="Editor dashboard: every item, drafts included" loading="lazy" /><figcaption>Editor dashboard: every item, drafts included</figcaption></figure>
   <figure><img src="../screenshots/ux-mobile-results.png" alt="Search results on a phone" loading="lazy" /><figcaption>Search results on a phone</figcaption></figure>
   <figure><img src="../screenshots/ux-api-docs.png" alt="API reference at /api-docs" loading="lazy" /><figcaption>API reference at /api-docs, built from the OpenAPI document</figcaption></figure>
