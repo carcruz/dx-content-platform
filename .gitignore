@@ -39,3 +39,7 @@ tests/.cache/
 # Local agent worktrees and tool caches
 .claude/
 .playwright-mcp/
+
+# Documentation site build output
+docs/.vitepress/dist/
+docs/.vitepress/cache/

@@ -32,7 +32,7 @@ cms/                      Drupal: Dockerfile, composer.json/lock, config/sync/, 
   web/modules/custom/knowledge_access/
 frontend/                 Next.js app: Dockerfile, app/, lib/api/, components/, tests/
 monitoring/               prometheus.yml, grafana/provisioning/
-docs/                     brief.md, decisions.md, openapi.yaml, architecture diagram
+docs/                     VitePress site: index.md (at a glance), guide/, decisions.md, specs/, openapi.yaml
 .github/workflows/        GitHub Actions
 docker-compose.yml
 .env.example

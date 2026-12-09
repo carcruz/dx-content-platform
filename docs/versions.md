@@ -31,6 +31,7 @@ committed lockfiles. Update this file whenever a pin changes.
 | Simple OAuth password grant | 2.1.0 | `cms/composer.lock` (D24) |
 | Frontend metrics | prom-client 15.1.3 | `frontend/package-lock.json` |
 | Test tooling | Vitest 5.1.1, Playwright 1.59.1, axe-core/playwright 4.14.1, TypeScript 6.0.3 | `tests/package-lock.json` |
+| Documentation site | VitePress 1.6.4, vitepress-plugin-mermaid 2.0.17, mermaid 11.17.2 | `docs/package-lock.json` (D30) |
 
 npm installs for this repo used `--before=<date two weeks earlier>` so that
 fresh releases are not picked up before they have had time to settle.
@@ -60,3 +61,6 @@ Recommended minimum for reviewers: Docker with 4 CPUs and 8 GB RAM available to 
 | `docker/build-push-action` | v7.4.0 |
 | `docker/login-action` | v4.8.0 |
 | `docker/metadata-action` | v6.2.0 |
+| `actions/configure-pages` | v6.0.0 |
+| `actions/upload-pages-artifact` | v5.0.0 |
+| `actions/deploy-pages` | v5.0.1 |

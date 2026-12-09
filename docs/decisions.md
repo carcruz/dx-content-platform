@@ -44,7 +44,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Decision:** Prometheus scrapes cAdvisor (container metrics) and the frontend's `/metrics`. Grafana ships with a provisioned dashboard. Every service has a healthcheck and logs to stdout.
 **Consequences:** Runs locally with no paid tooling. Alert rules live in `monitoring/prometheus/rules/` with promtool unit tests. Next step: Loki for log aggregation and an Alertmanager route.
 
-## D9 — CI on GitHub Actions only (Accepted, supersedes "both platforms")
+## D9 — CI on GitHub Actions only (Accepted)
 **Context:** The brief's stack table allows "GitHub Actions or GitLab CI/CD", while §8 mentions both. The repository is hosted on GitHub; there is no GitLab project or runner.
 **Decision:** One pipeline, on GitHub Actions: lint, unit, build, Trivy scan, full-stack tests, push to GHCR. An earlier parallel GitLab pipeline was removed because it could never run here, so it was unverified code.
 **Consequences:** No duplicated pipeline to keep in step. Porting is mechanical: reusable workflows become `include` + `extends`, path filters become `rules: changes:`, GHCR becomes the GitLab Container Registry, and the Trivy step already runs from a plain image (D21).
@@ -158,3 +158,10 @@ Short architecture decision records. Each entry: context, decision, consequences
 - After sign-in, sign-out and a successful save the browser does a full navigation instead of a client-side route change, so the server-rendered header and pages never show a stale session. `?next=` accepts local paths only (no open redirect).
 - The form is plain controlled-by-the-DOM HTML (textarea body, select, comma-separated tags, native radios at 24 px for WCAG 2.2 target size) validated with the S08 zod schema on blur and submit. A rich-text editor stays out of scope (S10 stretch), because making one accessible would take longer than the deadline allows.
 **Consequences:** One experimental Next.js flag to watch on upgrades. In edit mode the current image can be kept, replaced or removed, but its alt text can only be changed together with a new upload, because the read contract does not expose the image's file id (an additive `featuredImage.id` in v1 would lift this).
+
+## D30 — Documentation site with VitePress on GitHub Pages (Accepted)
+**Context:** The documentation is spread over the README, the decision log, diagrams, versions and thirteen specs. Reviewers and future maintainers need one place to read it, with diagrams rendered and a short summary up front.
+**Options:** (a) VitePress, (b) MkDocs Material, (c) Astro Starlight.
+**Decision:** (a). It renders the existing markdown in `docs/` in place: no copies, the files still read correctly on GitHub. It is Node-based like the rest of the repository (pinned, lockfile committed), and has built-in search. Mermaid is rendered by `vitepress-plugin-mermaid`. A small markdown-it rule turns links that leave `docs/` (to code and config) into GitHub links, so the README is included as a page unchanged. The new pages are `docs/index.md` (a one-page summary of the architecture and decisions) and `docs/guide/` (one explainer per area). `.github/workflows/docs.yml` builds the site on every docs change, so a dead link fails the build, and deploys it from `main`.
+**Consequences:** One more small Node package (`docs/package.json`). (b) is in maintenance mode, and (c) needs more setup for Mermaid. GitHub Pages needs a public repository (or a paid plan for a private one). Until then the deploy job is skipped and the site is built and checked only.
+

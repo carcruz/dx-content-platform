@@ -1,0 +1,37 @@
+/* EMBL-EBI Visual Framework green as the brand colour. */
+:root {
+  --vp-c-brand-1: #007c82;
+  --vp-c-brand-2: #00686d;
+  --vp-c-brand-3: #00565a;
+  --vp-c-brand-soft: rgba(0, 124, 130, 0.14);
+}
+.dark {
+  --vp-c-brand-1: #3fb6bc;
+  --vp-c-brand-2: #2ea3a9;
+  --vp-c-brand-3: #1f8d93;
+}
+
+/* "At a glance" is meant to be printable as a handout: drop the site chrome. */
+@media print {
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPDocFooter,
+  .VPFooter,
+  .aside {
+    display: none !important;
+  }
+  .VPContent,
+  .VPDoc,
+  .VPDoc .container,
+  .VPDoc .content {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  table,
+  pre,
+  .mermaid {
+    break-inside: avoid;
+  }
+}

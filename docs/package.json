@@ -1,0 +1,19 @@
+{
+  "name": "dx-content-platform-docs",
+  "private": true,
+  "type": "module",
+  "description": "Documentation site (VitePress). Renders the markdown in docs/ and the root README.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "mermaid": "11.17.2",
+    "vitepress": "1.6.4",
+    "vitepress-plugin-mermaid": "2.0.17"
+  }
+}
