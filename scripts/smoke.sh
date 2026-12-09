@@ -41,20 +41,9 @@ while :; do
   sleep 3
 done
 pass "all prometheus targets up"
-# Synthetic probes (S11). probe_platform must always pass. probe_user_paths covers
-# /api/v1 against real Drupal content, so it only works once the API (S07) and the CMS
-# with seed data (S02-S05) are both on main. SMOKE_USER_PATHS (from .env) decides:
-#   0 (default)  skip api_list and api_restricted_guard
-#   1            enforce them. The integrator flips .env.example to 1 when CMS and API
-#                have landed; tests/integration/observability.test.ts reads the same flag
-#                and turns red (it.fails starts passing) as soon as the probes work while
-#                the flag is still 0, so the flip cannot be forgotten.
-required_probes="cms_health frontend_ready home_page"
-if [[ "${SMOKE_USER_PATHS:-0}" == "1" ]]; then
-  required_probes+=" api_list api_restricted_guard"
-else
-  echo "  skip api_list, api_restricted_guard (SMOKE_USER_PATHS=${SMOKE_USER_PATHS:-0})"
-fi
+# Synthetic probes (S11): platform health plus the /api/v1 user paths (listing and the
+# restricted-item guard, which must answer 401 to an anonymous caller).
+required_probes="cms_health frontend_ready home_page api_list api_restricted_guard"
 probe_regex="$(tr ' ' '|' <<<"$required_probes")"
 deadline=$((SECONDS + WAIT_SECONDS))
 while :; do

@@ -5,7 +5,7 @@
 // sane one, otherwise a fresh UUID. Code deeper in the call stack (logger, upstream
 // Drupal calls) reads it without threading it through every function signature.
 //
-// Upstream usage (API lane):
+// Upstream usage:
 //   await fetch(url, { headers: { ...requestIdHeader(), Accept: 'application/vnd.api+json' } });
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';

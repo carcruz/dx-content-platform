@@ -4,10 +4,8 @@
 #   prometheus, cadvisor, mysqld, blackbox   infrastructure and exporters
 #   frontend                                 app metrics from the BFF (frontend/lib/metrics.ts)
 #   probe_platform                           synthetic probes that must pass on every build
-#   probe_user_paths                         synthetic probes of /api/v1 user paths; they turn
-#                                            green once the API lane (S07) and Drupal (S02-S05)
-#                                            are merged. scripts/smoke.sh decides when to
-#                                            enforce them (see SMOKE_USER_PATHS there).
+#   probe_user_paths                         synthetic probes of /api/v1 user paths (listing,
+#                                            restricted-item guard) against seeded content.
 #
 # Every probe target carries a `probe` label (the probe name used by dashboards and
 # alerts) and a `module` label that selects the blackbox module (blackbox/blackbox.yml).

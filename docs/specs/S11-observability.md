@@ -88,4 +88,3 @@ Alerts are visible in Prometheus and Grafana. No notification channel is set up 
 - [x] Tests: AC-S11-01..03 and 05 in `tests/integration/observability.test.ts`. 04 and 09 as a slower tagged suite (`@slow`). 06 in lint. 07 as an integration test that reads `docker compose logs`.
   - Done as: 04 live in `observability.slow.test.ts` (`SLOW=1`) plus promtool unit tests; 09 as a promtool unit test with a stubbed probe series (`monitoring/prometheus/tests/platform.test.yml`); 08 live in the slow suite. 07 frontend half passes; the cms half is `it.fails` until the Drupal image (S02) logs `%{X-Request-Id}i`.
 - [ ] `/api/v1` handlers call `recordHttpRequest` and `trackUpstream` (API lane, one line each in `frontend/lib/api/http.ts` and the Drupal client).
-- [ ] Flip `SMOKE_USER_PATHS=1` in `.env.example` once CMS seed data and the API are on main (integrator).

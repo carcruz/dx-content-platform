@@ -77,7 +77,7 @@ services:
       OAUTH_CLIENT_ID: ${OAUTH_CLIENT_ID}
       OAUTH_CLIENT_SECRET: ${OAUTH_CLIENT_SECRET}
       SESSION_SECRET: ${SESSION_SECRET}
-      # 1 = serve content from the seed fixture instead of the CMS (frontend lane, S09).
+      # 1 = serve content from the seed fixture instead of the CMS (frontend-only development).
       API_MOCK: ${API_MOCK:-0}
     ports:
       - "${FRONTEND_PORT:-3000}:3000"

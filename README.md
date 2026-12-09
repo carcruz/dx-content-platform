@@ -126,7 +126,6 @@ is a local-only value, safe to commit, and must be replaced anywhere else.
 | `SESSION_SECRET` | Key for the encrypted session cookie (32+ characters) | local value |
 | `API_MOCK` | `1` serves content from the seed file instead of Drupal (frontend development only) | `0` |
 | `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD` | Grafana admin | `admin`, local value |
-| `SMOKE_USER_PATHS` | `1` makes smoke and tests require the `/api/v1` user-path probes | `1` |
 
 ## Database initialisation and CMS configuration
 

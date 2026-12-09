@@ -108,7 +108,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Decision:**
 - **Metrics library:** `prom-client` 15.1.3, as named in S11. npm marks it deprecated in favour of `@prometheus-io/client`, which is still 0.x; switching is a later, mechanical change behind `frontend/lib/metrics.ts`. The registry lives on `globalThis` so Next.js module reloads cannot register a metric twice.
 - **Route labels:** handlers pass their route template (`/api/v1/knowledge/[id]`), never the URL, so label cardinality stays bounded.
-- **User-path probes behind a flag:** `api_list` and `api_restricted_guard` need the API and real Drupal content. `SMOKE_USER_PATHS=0` in `.env.example` keeps `make smoke` green until both land; the matching tests are `it.fails`, so they turn red as soon as the probes pass and the flag cannot be forgotten. Grafana always shows the real state (red until then).
+- **User-path probes are required:** `make smoke` and the observability suite fail unless `api_list` and `api_restricted_guard` pass, so a broken access guard stops the build, not just a dashboard panel.
 - **AccessGuardBroken fires on any non-401**, not only on 200: a 200 is a leak, any other status means the guard contract changed. Both need a human.
 - **ContainerRestarting** uses `changes(container_start_time_seconds[10m])`: cAdvisor has no restart counter.
 - **Trivy from its pinned image**, not `aquasecurity/trivy-action`: fewer third-party actions with write access to the runner, and the same invocation works on any CI platform.

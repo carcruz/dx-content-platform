@@ -92,18 +92,13 @@ describe('S11 observability', () => {
     it(`[AC-S11-03] probe ${probe} succeeds`, { timeout: 100_000 }, () => probeSucceeds(probe));
   }
 
-  // User-path probes need /api/v1 (S07) and seeded Drupal content (S02-S05). Same switch
-  // as scripts/smoke.sh: until SMOKE_USER_PATHS=1 they are expected to fail, and this
-  // test turns red as soon as they pass, so the flag gets flipped.
-  const live = process.env.SMOKE_USER_PATHS === '1';
+  // User-path probes: /api/v1 against seeded Drupal content.
   const userPathProbes = [
     { probe: 'api_list', what: 'lists content' },
     { probe: 'api_restricted_guard', what: 'gets 401 for a restricted item as anonymous' },
   ];
   for (const { probe, what } of userPathProbes) {
-    (live ? it : it.fails)(`[AC-S11-03] probe ${probe} ${what}`, { timeout: 100_000 }, () =>
-      probeSucceeds(probe, live ? POLL.timeout : 10_000),
-    );
+    it(`[AC-S11-03] probe ${probe} ${what}`, { timeout: 100_000 }, () => probeSucceeds(probe));
   }
 
   it('[AC-S11-05] requests increase http_requests_total for the route template and status', async () => {

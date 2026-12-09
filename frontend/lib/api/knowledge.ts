@@ -1,5 +1,5 @@
 // In-process content API used by pages (S09) and /api/v1 route handlers (S07).
-// The signatures are a contract with the Frontend lane: do not change them.
+// Pages and handlers share these signatures: change them together.
 // Every function throws ApiError for error outcomes (see docs/specs/S05 matrix).
 import { isEditor, rolesFor } from './auth';
 import { cmsPublicUrl } from './config';

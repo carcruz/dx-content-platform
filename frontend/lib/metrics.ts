@@ -1,7 +1,7 @@
 // Application metrics for Prometheus (spec S11, "Application metrics").
 // Scraped at GET /api/metrics by the `frontend` job in monitoring/prometheus/prometheus.yml.
 //
-// HOW TO INSTRUMENT A ROUTE HANDLER (API lane, /api/v1):
+// HOW TO INSTRUMENT A ROUTE HANDLER (/api/v1):
 //
 //   // app/api/v1/knowledge/[id]/route.ts
 //   import { withMetrics } from '@/lib/metrics';

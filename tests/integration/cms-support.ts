@@ -4,7 +4,7 @@ import { repoRoot, env } from '../support/env.js';
 import { drupalToken, jsonapi } from '../support/http.js';
 import { categoryId } from '../support/seed.js';
 
-// Helpers for the CMS lane suites (S02–S05). Kept next to the suites that use them.
+// Helpers for the CMS suites (S02–S05). Kept next to the suites that use them.
 
 export const compose = (...args: string[]): string =>
   execFileSync('docker', ['compose', ...args], {
@@ -69,9 +69,9 @@ export async function createTestItem(
       data: {
         type: 'node--knowledge_content',
         attributes: {
-          title: `[test] cms lane ${suffix}`,
+          title: `[test] cms ${suffix}`,
           field_summary: {
-            value: 'Created by the CMS lane integration tests.',
+            value: 'Created by the CMS integration tests.',
             format: 'plain_text',
           },
           body: { value: '<p>Test body.</p>', format: 'basic_html' },

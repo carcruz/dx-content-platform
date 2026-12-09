@@ -6,7 +6,7 @@ import { sample, seed, type SeedItem } from '../support/seed.js';
 //
 // Channels:
 //   jsonapi -> Drupal JSON:API directly, bearer token (proves enforcement without the BFF)
-//   api-v1  -> the BFF (/api/v1), cookie session. Rows stay `it.fails` until S07 lands here.
+//   api-v1  -> the BFF (/api/v1), cookie session (what the browser uses).
 
 export type Subject = Extract<Role, 'anonymous' | 'reader' | 'editor'>;
 export type Channel = 'jsonapi' | 'api-v1';

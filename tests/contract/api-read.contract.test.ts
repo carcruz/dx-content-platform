@@ -4,7 +4,6 @@ import { api } from '../support/http.js';
 import { sample } from '../support/seed.js';
 
 // AC-S07-08: every /api/v1 read response, success and error, matches docs/openapi.yaml.
-// `it.fails` = needs the real Drupal from the CMS lane; flip to `it` once it is merged.
 // The 503 case is checked in tests/integration/api-read.test.ts (it stops the cms).
 
 const check = async (operationId: string, path: string, expected: number) => {

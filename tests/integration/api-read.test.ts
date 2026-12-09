@@ -7,10 +7,7 @@ import { categoryId, sample, seed, visibleTo } from '../support/seed.js';
 
 // Spec S07: docs/specs/S07-api-read.md, against the live stack through /api/v1.
 // Signed-in callers use bearer passthrough (a Drupal token from the `other` OAuth client),
-// the channel S07 supports; the cookie session arrives with S06.
-//
-// `it.fails` = needs the real Drupal from the CMS lane (S02-S05: content model, seed,
-// access grants, OAuth). Flip each to `it` once the CMS lane is merged.
+// the channel other consumers use; the cookie session is covered in auth.test.ts.
 
 interface Summary {
   id: string;
