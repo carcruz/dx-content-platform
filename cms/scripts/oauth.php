@@ -44,16 +44,29 @@ else {
 }
 
 // 2. Consumers.
-$scopes = array_map(
+$scope_refs = static fn (array $ids): array => array_map(
   static fn (string $id): array => ['scope_id' => $id],
-  array_keys(Oauth2Scope::loadMultiple(['knowledge_reader', 'knowledge_editor'])),
+  array_keys(Oauth2Scope::loadMultiple($ids)),
 );
+// Only the BFF also gets the administrator scope: it needs to see that a
+// login is an administrator in order to refuse it (403 admin_use_cms,
+// R-AUTH-02). Other channels can never obtain an administrator token.
 $consumers = [
-  [$env('OAUTH_CLIENT_ID'), $env('OAUTH_CLIENT_SECRET'), 'Knowledge Hub frontend (BFF)'],
-  [$env('OAUTH_OTHER_CLIENT_ID'), $env('OAUTH_OTHER_CLIENT_SECRET'), 'Other channel (example consumer)'],
+  [
+    $env('OAUTH_CLIENT_ID'),
+    $env('OAUTH_CLIENT_SECRET'),
+    'Knowledge Hub frontend (BFF)',
+    $scope_refs(['knowledge_reader', 'knowledge_editor', 'knowledge_administrator']),
+  ],
+  [
+    $env('OAUTH_OTHER_CLIENT_ID'),
+    $env('OAUTH_OTHER_CLIENT_SECRET'),
+    'Other channel (example consumer)',
+    $scope_refs(['knowledge_reader', 'knowledge_editor']),
+  ],
 ];
 $storage = \Drupal::entityTypeManager()->getStorage('consumer');
-foreach ($consumers as [$client_id, $secret, $label]) {
+foreach ($consumers as [$client_id, $secret, $label, $scopes]) {
   $existing = $storage->loadByProperties(['client_id' => $client_id]);
   /** @var \Drupal\consumers\Entity\ConsumerInterface $consumer */
   $consumer = $existing ? reset($existing) : Consumer::create(['client_id' => $client_id]);
