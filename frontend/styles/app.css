@@ -304,13 +304,10 @@ html .vf-body.kh-body {
   color: #fff;
 }
 
-.kh-intro__eyebrow,
 .kh-status__eyebrow {
   margin: 0 0 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .kh-intro__title {
@@ -495,10 +492,8 @@ html .vf-body.kh-body {
 }
 
 .kh-card__category {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--kh-green-dark);
 }
 
@@ -693,10 +688,8 @@ html .vf-body.kh-body {
 }
 
 .kh-detail__meta dt {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--kh-text-muted);
 }
 

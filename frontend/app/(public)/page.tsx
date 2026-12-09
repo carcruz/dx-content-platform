@@ -61,7 +61,6 @@ export default async function ListingPage({
       {tipsRole && <WelcomeTips role={tipsRole} next={listingHref(state)} />}
       <section className="kh-intro" aria-labelledby="page-title">
         <div className="kh-container">
-          <p className="kh-intro__eyebrow">Knowledge Hub</p>
           <h1 id="page-title" className="vf-text vf-text-heading--1 kh-intro__title">
             Find research news, guidance and reports
           </h1>
