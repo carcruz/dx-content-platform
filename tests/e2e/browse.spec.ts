@@ -215,6 +215,26 @@ test.describe('E2E-01 browse as anonymous', () => {
     await expectNoA11yViolations(page);
   });
 
+  test('the detail page lists more in the same category and links back to the results', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await search(page, keyword);
+    const item = newestFirst.find((i) => matches(i, keyword))!;
+    await page.getByRole('link', { name: item.title }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(item.title);
+
+    const others = newestFirst.filter((i) => i.category === item.category && i.uuid !== item.uuid);
+    const related = page.getByRole('region', { name: `More in ${item.category}` });
+    await expect(related.getByRole('listitem')).toHaveCount(Math.min(others.length, 3));
+
+    await page.getByRole('link', { name: '← Back to results' }).click();
+    await expect(page).toHaveURL(new RegExp(`/\\?q=${keyword}$`));
+    await expect(resultCount(page)).toContainText(
+      `${seed.searchFixtures.expected.anonymous} results`,
+    );
+  });
+
   test('[AC-S09-06] the detail page links the supporting PDF', async ({ page }) => {
     const item = publicItems.find((i) => i.supportingDocument)!;
     await page.goto(`/knowledge/${item.uuid}`);
