@@ -136,8 +136,8 @@ describe('S11 observability', () => {
     await expect.poll(() => composeLogs('frontend', '2m'), POLL).toContain(requestId);
   });
 
-  // Needs the Drupal image (S02) to log %{X-Request-Id}i in its Apache access log.
-  it.fails('[AC-S11-07] the same X-Request-Id appears in the cms log', async () => {
+  // The CMS Apache access log records %{X-Request-Id}i (cms/docker/apache/drupal.conf).
+  it('[AC-S11-07] the same X-Request-Id appears in the cms log', async () => {
     const requestId = `it-${randomUUID()}`;
     await fetch(`${env.frontendUrl}/api/health/ready`, { headers: { 'X-Request-Id': requestId } });
     await expect
