@@ -39,13 +39,21 @@ access tests prove the rules hold without the BFF. In production only the admin 
 
 ## The public demo
 
-A live copy runs on one AWS Lightsail instance, deployed by hand with
-[`deploy/demo.sh`](../../deploy/demo.sh) (`create`, `update [tag]`, `reset`, `status`, `destroy`).
+A live copy runs at [3-222-86-86.sslip.io](https://3-222-86-86.sslip.io), with the API
+reference at [/api-docs](https://3-222-86-86.sslip.io/api-docs) and a read-only Grafana at
+[grafana.3-222-86-86.sslip.io](https://grafana.3-222-86-86.sslip.io). Sign in as `reader` /
+`reader-demo` or `editor` / `editor-demo`. It runs on one AWS Lightsail instance, deployed by
+hand with [`deploy/demo.sh`](../../deploy/demo.sh) (`create`, `update [tag]`, `reset`, `status`, `destroy`).
 It uses the published release images and the same Compose file, plus
 [`deploy/docker-compose.demo.yml`](../../deploy/docker-compose.demo.yml): Caddy in front with HTTPS,
 no other ports open, `/api/metrics` blocked, security headers on, only the CMS's public files
-reachable, and Grafana read-only. Content resets to the seed every night
+reachable, and Grafana read-only. Content resets to the seed every night at 03:00 UTC
 ([D32](../decisions.md#d32--optional-public-demo-on-one-lightsail-instance-behind-caddy-accepted)).
+
+Checked from outside the server: the certificate is from Let's Encrypt; `/api/metrics`,
+Drupal's admin login and `/jsonapi` all return 404; the CMS hostname serves only the public
+images; the session cookie is `Secure`; and signed in as the editor, the drafts request
+returns 200.
 
 ## From local to production
 

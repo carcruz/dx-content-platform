@@ -15,11 +15,32 @@ editors create and edit it. Prometheus and Grafana watch the whole stack.
 - **Spec-driven and test-first.** Every requirement has an ID, and every acceptance criterion
   is proven by a test that names it.
 
-**Documentation site:** https://carcruz.github.io/dx-content-platform/ (the contents of `docs/`,
-built with VitePress). Start with *At a glance* for a one-page summary of the architecture and
-decisions, then read the guides. Preview it locally: `npm ci --prefix docs && npm --prefix docs run dev`.
+**Try it live:** [3-222-86-86.sslip.io](https://3-222-86-86.sslip.io) (sign in as `reader` /
+`reader-demo` or `editor` / `editor-demo`; content resets nightly) ·
+[API reference](https://3-222-86-86.sslip.io/api-docs) ·
+[Grafana, read-only](https://grafana.3-222-86-86.sslip.io) ·
+[documentation site](https://carcruz.github.io/dx-content-platform/).
 
-![Content listing](docs/screenshots/s09-listing.png)
+## The short version
+
+I built this with **spec-driven development**. Before any code, I gave every requirement in
+the brief an ID, recorded the architecture choices in a [decision log](docs/decisions.md)
+(37 entries, each with context, options and consequences), and split the work into specs whose
+acceptance criteria are proven by tests that carry their IDs. Then I built one verified piece
+at a time; the Git history shows the order: plan, API contract, Drupal, operations, sign-in and
+editing, documentation, public demo, user experience.
+
+The main decisions: **Drupal 11**, the CMS EMBL-EBI uses, with everything (content model,
+workflow, roles) as exported config so the install is reproducible; **MariaDB**, Drupal's best
+supported database; **access control inside Drupal** with node grants, so it holds for every
+channel; a **backend-for-frontend** in Next.js, so browsers and apps never reach Drupal
+directly and OAuth tokens never reach the browser; and **one repository** for a project this
+size, with a separate image and pipeline per component so it can be split later. The
+[documentation site](https://carcruz.github.io/dx-content-platform/) tells the full story;
+*At a glance* summarises the architecture on one page. Preview it locally:
+`npm ci --prefix docs && npm --prefix docs run dev`.
+
+![The home page: search, category links and the overview of published content](docs/screenshots/ux-home.png)
 
 ## Contents
 1. [Architecture](#architecture)
@@ -107,9 +128,9 @@ nothing: `make reset` (deletes all volumes).
 in `.env`, then `docker compose pull && docker compose up -d --wait`. The images are public
 packages on GHCR (`ghcr.io/carcruz/dx-content-platform/{cms,frontend}`).
 
-**Live demo (optional):** the same images also run on a small public server, see
-[deploy/demo.sh](deploy/demo.sh) and decision D32. Logins there: `reader` / `reader-demo`,
-`editor` / `editor-demo`; content resets every night.
+**Live demo:** the same images run at [3-222-86-86.sslip.io](https://3-222-86-86.sslip.io),
+deployed with [deploy/demo.sh](deploy/demo.sh) (decision D32). Logins there: `reader` /
+`reader-demo`, `editor` / `editor-demo`; content resets every night at 03:00 UTC.
 
 ### Evaluate it in 10 minutes
 
@@ -283,7 +304,7 @@ its ID (for example `[AC-S05-01]`), so `grep -r AC-S05-01` finds the requirement
 | Contract | Every `/api/v1` response validated against `docs/openapi.yaml` | part of `make test-integration` |
 | Integration | The access matrix (anonymous, reader, editor × public, restricted, draft), through `/api/v1` and directly against Drupal; auth; writes; CMS install; observability | `make test-integration` |
 | End-to-end | Browse, search, sign in, create and edit with an image, unpublish, sign out, keyboard only; axe accessibility checks on every page | `make test-e2e` (runs in the pinned Playwright image) |
-| Accessibility | axe on all 23 pages and states, per role, at desktop and phone width; skip link, visible focus, no keyboard trap, reduced motion. Writes a report | `make test-a11y` (`make a11y-report` copies it into the docs) |
+| Accessibility | axe on all 24 pages and states, per role, at desktop and phone width; skip link, visible focus, no keyboard trap, reduced motion. Writes a report | `make test-a11y` (`make a11y-report` copies it into the docs) |
 | Drupal | Kernel tests for the grant logic, phpcs (Drupal standards) | part of `make test-integration` (`cms-static`) |
 | Smoke | Health, Prometheus targets, probes, Grafana dashboards | `make smoke` |
 
@@ -294,7 +315,8 @@ make test                       # clean reset + lint + unit + integration + E2E 
 ```
 
 Stack suites need a running stack (`docker compose up -d --wait`). Playwright reports
-and traces land in `tests/playwright-report/` and `tests/test-results/`.
+and traces land in `tests/playwright-report/` and `tests/test-results/`. After a UI change,
+`make screenshots` retakes the screenshots in `docs/screenshots` from the running stack.
 
 ## CI/CD
 
