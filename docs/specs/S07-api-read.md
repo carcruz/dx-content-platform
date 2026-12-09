@@ -91,10 +91,10 @@ Unknown params are rejected with 400. Values of the wrong type or out of range g
 - **AC-S07-13** Sorting by each allowed value orders the results correctly.
 
 ## Tasks
-- [ ] `lib/api/drupal.ts`: a typed JSON:API client with a timeout, request ID forwarding and token passthrough.
-- [ ] `lib/api/mappers.ts`: JSON:API → API v1 shapes (unit-tested against recorded fixtures in `frontend/lib/api/__fixtures__/`).
-- [ ] `lib/api/schemas.ts`: zod schemas for query params, shared with the frontend.
-- [ ] `lib/api/errors.ts`: one error builder plus the Drupal → API error mapping.
-- [ ] Route handlers.
-- [ ] OpenAPI read paths, coordinated with the integrator.
-- [ ] Tests: unit tests for the mappers, schemas and errors. Integration and contract tests for AC-S07-01..13.
+- [x] `lib/api/drupal.ts`: a typed JSON:API client with a timeout, request ID forwarding and token passthrough.
+- [x] `lib/api/mappers.ts`: JSON:API → API v1 shapes (unit-tested against recorded fixtures in `frontend/lib/api/__fixtures__/`).
+- [x] `lib/api/schemas.ts`: zod schemas for query params, shared with the frontend.
+- [x] `lib/api/errors.ts`: one error builder plus the Drupal → API error mapping.
+- [x] Route handlers.
+- [x] OpenAPI read paths, coordinated with the integrator.
+- [x] Tests: unit tests for the mappers, schemas and errors. Integration and contract tests for AC-S07-01..13 (`tests/integration/api-read.test.ts`, `tests/contract/api-read.contract.test.ts`; the cases that need the real CMS are `it.fails` until the CMS lane merges).
