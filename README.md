@@ -332,6 +332,7 @@ docker compose logs frontend | grep <request-id>
 | A service is unhealthy | `docker compose ps`, then `docker compose logs <service>`. The CMS logs each init step |
 | Content looks wrong after experiments | `make reset` reinstalls Drupal and the seed content |
 | Pages show "service unavailable" | The CMS is down or still installing: check `docker compose ps cms` |
+| Prometheus or Grafana unhealthy, logs say `prometheus.yml: no such file` | The repo is outside the folders Docker shares with its VM (Colima and Docker Desktop share your home folder by default). Clone it under your home folder |
 | Containers killed or very slow (often on Apple Silicon with Colima or Docker Desktop) | Give Docker at least 4 CPUs and 8 GB RAM |
 
 ## Security notes
