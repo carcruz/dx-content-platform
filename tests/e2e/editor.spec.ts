@@ -50,6 +50,15 @@ test.describe('E2E-03 reader', () => {
     await expect(header(page).getByTestId('user-name')).toHaveText('reader');
     await expect(header(page).getByRole('link', { name: 'New content' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /^Edit/ })).toHaveCount(0);
+    // Editor-only parts never show for a reader (the UI reflects the role).
+    await expect(page.getByRole('complementary', { name: 'Editor view' })).toHaveCount(0);
+
+    // First-run tips (D34): the reader learns what signing in added.
+    await page.goto('/');
+    await expect(
+      page.getByRole('region', { name: 'You are signed in, so you can read more' }),
+    ).toBeVisible();
+    await expectNoA11yViolations(page);
 
     const response = await page.goto('/editor/new');
     expect(response?.status()).toBe(403);
@@ -163,6 +172,11 @@ test.describe('editor dashboard (S10 stretch)', () => {
   test('[AC-S10-02] lists every item, drafts included, with edit links', async ({ page }) => {
     await signIn(page, 'editor', '/editor');
     await expect(page.getByRole('heading', { level: 1, name: 'Manage content' })).toBeVisible();
+    const tips = page.getByRole('region', { name: 'How publishing works' });
+    await expect(tips.getByRole('link', { name: 'Create a draft' })).toHaveAttribute(
+      'href',
+      '/editor/new',
+    );
     await expect(page.getByRole('table')).toContainText('Draft');
     await expect(page.getByRole('link', { name: /^Edit / }).first()).toBeVisible();
     await expectNoA11yViolations(page);

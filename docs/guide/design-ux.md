@@ -36,6 +36,22 @@ prefixed `kh-`) handle layout and the few patterns VF doesn't have: the search p
 error summary, the notice banners. The design stays recognisably EMBL-EBI without forking the
 framework.
 
+## First-run tips
+
+Each role gets a short welcome strip where its work starts
+([D34](../decisions.md#d34--first-run-tips-an-inline-welcome-strip-per-role-hidden-with-a-cookie-accepted)):
+
+| Role | Where | Says |
+|---|---|---|
+| Visitor | Listing | Search or browse by category; staff and partners can sign in to read more |
+| Reader | Listing, after sign-in | Items marked *Signed-in only* now appear in the listing and search |
+| Editor | *Manage content* | How publishing works in three steps, with *Create a draft* |
+
+The strip is part of the page, never a modal: it blocks nothing and holds no focus.
+*Hide these tips* works without JavaScript and is remembered; with JavaScript, focus moves
+to the page heading and a live region says the tips are hidden. *Show welcome tips again*
+in the footer brings them back. The tips never name or count content the person can't see.
+
 ## Every state, designed
 
 | State | What the user sees | Status |

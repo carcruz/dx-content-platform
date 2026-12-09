@@ -23,6 +23,36 @@ async function search(page: Page, q: string) {
   await page.getByRole('button', { name: 'Search' }).click();
 }
 
+test.describe('first-run tips (D34)', () => {
+  test('a visitor can hide the welcome tips; they stay hidden and can come back', async ({
+    page,
+  }) => {
+    await page.goto(`/?q=${keyword}`);
+    const tips = page.getByRole('region', { name: /New here\?/ });
+    await expect(tips).toBeVisible();
+    await expect(tips.getByRole('link', { name: 'sign in' })).toHaveAttribute('href', '/login');
+    await tips.getByRole('button', { name: 'Hide these tips' }).click();
+    await expect(tips).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+    await expect(page).toHaveURL(new RegExp(`q=${keyword}`)); // the search is not lost
+
+    await page.reload();
+    await expect(page.getByRole('region', { name: /New here\?/ })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Show welcome tips again' }).click();
+    await expect(page.getByRole('region', { name: /New here\?/ })).toBeVisible();
+  });
+
+  test('hiding the tips works without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Hide these tips' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('region', { name: /New here\?/ })).toHaveCount(0);
+    await context.close();
+  });
+});
+
 test.describe('E2E-01 browse as anonymous', () => {
   test('[AC-S09-01] the listing shows title, summary, image, category, owner and date', async ({
     page,

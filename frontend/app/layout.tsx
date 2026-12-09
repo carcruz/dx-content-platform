@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 // EMBL-EBI Visual Framework 2.x: precompiled component CSS from npm (pinned), bundled and
 // served by this app, so nothing is loaded from a CDN at runtime.
 import '@visual-framework/vf-body/vf-body.css';
@@ -24,6 +25,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { UserMenu } from '@/components/UserMenu';
 import { currentUser } from '@/lib/content';
+import { parseHiddenTips, TIPS_COOKIE } from '@/lib/tips';
 
 export const metadata: Metadata = {
   title: { default: 'Knowledge Hub', template: '%s | Knowledge Hub' },
@@ -41,7 +43,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <main id="main-content" tabIndex={-1} className="kh-main">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter
+          tipsHidden={parseHiddenTips((await cookies()).get(TIPS_COOKIE)?.value).size > 0}
+        />
       </body>
     </html>
   );

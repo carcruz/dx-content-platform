@@ -9,6 +9,7 @@ import {
   type Show,
 } from '@/components/dashboard-filters';
 import { FormattedDate } from '@/components/FormattedDate';
+import { WelcomeTips } from '@/components/WelcomeTips';
 import type { KnowledgeSummary } from '@/lib/api/types';
 import { listKnowledge } from '@/lib/content';
 import { requireEditorPage } from '@/lib/editor-guard';
@@ -50,149 +51,152 @@ export default async function EditorDashboard({ searchParams }: Props) {
   const label = SHOW_LABELS[state.show].toLowerCase();
 
   return (
-    <div className="kh-container kh-dashboard">
-      <div className="kh-dashboard__bar">
-        <h1 className="vf-text vf-text-heading--1">Manage content</h1>
-        <Link className="vf-button vf-button--primary" href="/editor/new">
-          New content
-        </Link>
-      </div>
-
-      <nav className="kh-filters" aria-label="Filter by status">
-        <ul className="kh-filters__list">
-          {SHOWS.map((show) => (
-            <li key={show}>
-              <Link
-                className="kh-filters__link"
-                href={dashboardHref({ show, q: state.q })}
-                aria-current={show === state.show ? 'page' : undefined}
-              >
-                {SHOW_LABELS[show]} <span className="kh-filters__count">{total(show)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <form className="vf-form kh-dashboard__search" role="search" action="/editor">
-        {state.show !== 'all' && <input type="hidden" name="show" value={state.show} />}
-        <div className="vf-form__item">
-          <label className="vf-form__label" htmlFor="dashboard-q">
-            Search titles and summaries
-          </label>
-          <input
-            className="vf-form__input"
-            id="dashboard-q"
-            name="q"
-            type="search"
-            defaultValue={state.q}
-            aria-describedby={state.qError ? 'dashboard-q-error' : undefined}
-            aria-invalid={state.qError ? true : undefined}
-          />
+    <>
+      <WelcomeTips role="editor" next={dashboardHref(state)} />
+      <div className="kh-container kh-dashboard">
+        <div className="kh-dashboard__bar">
+          <h1 className="vf-text vf-text-heading--1">Manage content</h1>
+          <Link className="vf-button vf-button--primary" href="/editor/new">
+            New content
+          </Link>
         </div>
-        <button className="vf-button vf-button--secondary" type="submit">
-          Search
-        </button>
-        {state.qError && (
-          <p id="dashboard-q-error" className="kh-field-error" role="alert">
-            {state.qError}
-          </p>
-        )}
-      </form>
 
-      <p className="kh-dashboard__count" id="dashboard-count">
-        {list.meta.total === 1 ? '1 item' : `${list.meta.total} items`}
-        {state.show !== 'all' && <> ({label})</>}
-        {state.q && <> matching “{state.q}”</>}
-        {list.meta.totalPages > 1 && (
-          <>
-            . Page {list.meta.page} of {list.meta.totalPages}
-          </>
-        )}
-        .
-      </p>
+        <nav className="kh-filters" aria-label="Filter by status">
+          <ul className="kh-filters__list">
+            {SHOWS.map((show) => (
+              <li key={show}>
+                <Link
+                  className="kh-filters__link"
+                  href={dashboardHref({ show, q: state.q })}
+                  aria-current={show === state.show ? 'page' : undefined}
+                >
+                  {SHOW_LABELS[show]} <span className="kh-filters__count">{total(show)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      {list.data.length === 0 ? (
-        <div className="kh-empty">
-          <h2 className="kh-empty__heading">
-            {state.q ? <>Nothing matches “{state.q}”</> : <>No {label} yet</>}
-          </h2>
-          <p className="kh-empty__actions">
-            {state.q && (
-              <Link
-                className="vf-button vf-button--secondary vf-button--sm"
-                href={dashboardHref({ show: state.show })}
-              >
-                Clear search
+        <form className="vf-form kh-dashboard__search" role="search" action="/editor">
+          {state.show !== 'all' && <input type="hidden" name="show" value={state.show} />}
+          <div className="vf-form__item">
+            <label className="vf-form__label" htmlFor="dashboard-q">
+              Search titles and summaries
+            </label>
+            <input
+              className="vf-form__input"
+              id="dashboard-q"
+              name="q"
+              type="search"
+              defaultValue={state.q}
+              aria-describedby={state.qError ? 'dashboard-q-error' : undefined}
+              aria-invalid={state.qError ? true : undefined}
+            />
+          </div>
+          <button className="vf-button vf-button--secondary" type="submit">
+            Search
+          </button>
+          {state.qError && (
+            <p id="dashboard-q-error" className="kh-field-error" role="alert">
+              {state.qError}
+            </p>
+          )}
+        </form>
+
+        <p className="kh-dashboard__count" id="dashboard-count">
+          {list.meta.total === 1 ? '1 item' : `${list.meta.total} items`}
+          {state.show !== 'all' && <> ({label})</>}
+          {state.q && <> matching “{state.q}”</>}
+          {list.meta.totalPages > 1 && (
+            <>
+              . Page {list.meta.page} of {list.meta.totalPages}
+            </>
+          )}
+          .
+        </p>
+
+        {list.data.length === 0 ? (
+          <div className="kh-empty">
+            <h2 className="kh-empty__heading">
+              {state.q ? <>Nothing matches “{state.q}”</> : <>No {label} yet</>}
+            </h2>
+            <p className="kh-empty__actions">
+              {state.q && (
+                <Link
+                  className="vf-button vf-button--secondary vf-button--sm"
+                  href={dashboardHref({ show: state.show })}
+                >
+                  Clear search
+                </Link>
+              )}
+              <Link className="vf-button vf-button--tertiary vf-button--sm" href="/editor/new">
+                Create content
+              </Link>
+            </p>
+          </div>
+        ) : (
+          <div className="kh-table-wrap">
+            <table className="kh-table kh-table--stack" aria-describedby="dashboard-count">
+              <caption className="vf-u-sr-only">
+                Knowledge Content, most recently updated first
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Who can see it</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Last updated</th>
+                  <th scope="col">
+                    <span className="vf-u-sr-only">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.data.map((item) => (
+                  <tr key={item.id}>
+                    <th scope="row">
+                      <Link className="vf-link" href={`/knowledge/${item.id}`}>
+                        {item.title}
+                      </Link>
+                    </th>
+                    <td data-label="Status">
+                      <span className={`kh-status-badge kh-status-badge--${item.status}`}>
+                        {item.status === 'draft' ? 'Draft' : 'Published'}
+                      </span>
+                    </td>
+                    <td data-label="Who can see it">{whoCanSee(item)}</td>
+                    <td data-label="Category">{item.category.name}</td>
+                    <td data-label="Last updated">
+                      <FormattedDate value={item.updatedAt} />
+                    </td>
+                    <td>
+                      <Link className="vf-link kh-table__action" href={`/editor/${item.id}/edit`}>
+                        Edit<span className="vf-u-sr-only"> {item.title}</span>
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {(list.links.prev || list.links.next) && (
+          <nav className="kh-dashboard__pages" aria-label="Pagination">
+            {list.links.prev && (
+              <Link className="vf-link" href={dashboardHref({ ...state, page: state.page - 1 })}>
+                Previous page
               </Link>
             )}
-            <Link className="vf-button vf-button--tertiary vf-button--sm" href="/editor/new">
-              Create content
-            </Link>
-          </p>
-        </div>
-      ) : (
-        <div className="kh-table-wrap">
-          <table className="kh-table kh-table--stack" aria-describedby="dashboard-count">
-            <caption className="vf-u-sr-only">
-              Knowledge Content, most recently updated first
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Title</th>
-                <th scope="col">Status</th>
-                <th scope="col">Who can see it</th>
-                <th scope="col">Category</th>
-                <th scope="col">Last updated</th>
-                <th scope="col">
-                  <span className="vf-u-sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.data.map((item) => (
-                <tr key={item.id}>
-                  <th scope="row">
-                    <Link className="vf-link" href={`/knowledge/${item.id}`}>
-                      {item.title}
-                    </Link>
-                  </th>
-                  <td data-label="Status">
-                    <span className={`kh-status-badge kh-status-badge--${item.status}`}>
-                      {item.status === 'draft' ? 'Draft' : 'Published'}
-                    </span>
-                  </td>
-                  <td data-label="Who can see it">{whoCanSee(item)}</td>
-                  <td data-label="Category">{item.category.name}</td>
-                  <td data-label="Last updated">
-                    <FormattedDate value={item.updatedAt} />
-                  </td>
-                  <td>
-                    <Link className="vf-link kh-table__action" href={`/editor/${item.id}/edit`}>
-                      Edit<span className="vf-u-sr-only"> {item.title}</span>
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {(list.links.prev || list.links.next) && (
-        <nav className="kh-dashboard__pages" aria-label="Pagination">
-          {list.links.prev && (
-            <Link className="vf-link" href={dashboardHref({ ...state, page: state.page - 1 })}>
-              Previous page
-            </Link>
-          )}
-          {list.links.next && (
-            <Link className="vf-link" href={dashboardHref({ ...state, page: state.page + 1 })}>
-              Next page
-            </Link>
-          )}
-        </nav>
-      )}
-    </div>
+            {list.links.next && (
+              <Link className="vf-link" href={dashboardHref({ ...state, page: state.page + 1 })}>
+                Next page
+              </Link>
+            )}
+          </nav>
+        )}
+      </div>
+    </>
   );
 }

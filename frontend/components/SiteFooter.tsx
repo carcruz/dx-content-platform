@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { ShowTipsAgain } from './ShowTipsAgain';
 
-export function SiteFooter() {
+export function SiteFooter({ tipsHidden = false }: { tipsHidden?: boolean }) {
   return (
     <footer className="vf-footer kh-footer">
       <div className="vf-footer__inner kh-footer__inner">
@@ -22,6 +23,11 @@ export function SiteFooter() {
                 Content API reference
               </a>
             </li>
+            {tipsHidden && (
+              <li>
+                <ShowTipsAgain />
+              </li>
+            )}
           </ul>
         </nav>
         <p className="kh-footer__legal">

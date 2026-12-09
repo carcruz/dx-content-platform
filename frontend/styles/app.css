@@ -188,6 +188,105 @@ html .vf-body.kh-body {
   color: var(--kh-text);
 }
 
+/* --- Welcome tips (D34): inline, dismissible, one per role ---------------------- */
+
+.kh-tips {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--kh-border);
+  background: #e8f4ec;
+}
+
+.kh-tips--reader {
+  background: #e8eef8;
+}
+
+.kh-tips--editor {
+  background: var(--kh-surface);
+}
+
+.kh-tips__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.kh-tips__content {
+  flex: 1 1 32rem;
+  max-width: 48rem;
+}
+
+.kh-tips__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.kh-tips__text {
+  margin: 0;
+}
+
+.kh-tips__text + .kh-tips__text,
+.kh-tips__steps + .kh-tips__text {
+  margin-top: 1rem;
+}
+
+.kh-tips__text .vf-badge {
+  margin: 0;
+}
+
+.kh-tips__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.kh-tips__steps li {
+  padding: 0.75rem 1rem;
+  border-radius: var(--kh-radius);
+  background: #fff;
+  counter-increment: step;
+}
+
+.kh-tips__steps li::before {
+  content: counter(step) '. ';
+  font-weight: 600;
+}
+
+.kh-tips__hide {
+  margin: 0;
+}
+
+.kh-tips__hide-button,
+.kh-footer__tips-button {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.kh-tips__hide-button {
+  color: var(--kh-blue-dark);
+}
+
+.kh-footer__tips-button {
+  min-height: 1.5rem;
+  padding: 0;
+  color: #fff;
+}
+
+.kh-footer__tips {
+  margin: 0;
+}
+
 /* --- Intro band with search ---------------------------------------------------- */
 
 .kh-intro {

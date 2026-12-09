@@ -7,9 +7,10 @@ import { listingHref, parseListingParams } from '@/components/listing-url';
 import { Pagination } from '@/components/Pagination';
 import { ResultCount } from '@/components/ResultCount';
 import { SearchForm } from '@/components/SearchForm';
+import { WelcomeTips } from '@/components/WelcomeTips';
 import { ApiError } from '@/lib/api/errors';
 import type { KnowledgeList } from '@/lib/api/types';
-import { currentAuth, listCategories, listKnowledge } from '@/lib/content';
+import { currentAuth, currentUser, listCategories, listKnowledge } from '@/lib/content';
 
 export const metadata: Metadata = { title: { absolute: 'Knowledge Hub' } };
 
@@ -32,6 +33,9 @@ export default async function ListingPage({
   await connection();
   const state = parseListingParams(await searchParams);
   const auth = await currentAuth();
+  const user = await currentUser();
+  // Editors get their tips on the dashboard, where their work starts.
+  const tipsRole = !user ? 'visitor' : user.roles.includes('editor') ? null : 'reader';
 
   const [categories, result] = await Promise.all([
     listCategories(),
@@ -54,6 +58,7 @@ export default async function ListingPage({
 
   return (
     <>
+      {tipsRole && <WelcomeTips role={tipsRole} next={listingHref(state)} />}
       <section className="kh-intro" aria-labelledby="page-title">
         <div className="kh-container">
           <p className="kh-intro__eyebrow">Knowledge Hub</p>
