@@ -42,7 +42,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 
 ## D8 — Monitoring with Prometheus + Grafana (Accepted)
 **Decision:** Prometheus scrapes cAdvisor (container metrics) and the frontend's `/metrics`. Grafana ships with a provisioned dashboard. Every service has a healthcheck and logs to stdout.
-**Consequences:** Runs locally with no paid tooling. Next step: Loki for log aggregation and alerting rules.
+**Consequences:** Runs locally with no paid tooling. Alert rules live in `monitoring/prometheus/rules/` with promtool unit tests. Next step: Loki for log aggregation and an Alertmanager route.
 
 ## D9 — CI on GitHub Actions only (Accepted, supersedes "both platforms")
 **Context:** The brief's stack table allows "GitHub Actions or GitLab CI/CD", while §8 mentions both. The repository is hosted on GitHub; there is no GitLab project or runner.
@@ -88,7 +88,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Why not several repositories:** reviewers clone one repo and run one command. A contract change (`openapi.yaml`, seed data, env vars) lands atomically with the code on both sides of it. The full-stack test suite needs every component at a known version. Splitting would add a compose repo, cross-repo version pinning and multi-PR changes, with no benefit at this team size.
 **Consequences:** A split stays cheap later: each component already has its own Dockerfile, pipeline, image, CODEOWNERS entry and contract (`/api/v1` + OpenAPI). The trigger for splitting is separate teams with different release cadences; the first step would be per-component version tags.
 
-## D19 — API v1 read side: how the BFF talks to Drupal (Proposed)
+## D19 — API v1 read side: how the BFF talks to Drupal (Accepted)
 **Context:** S07 wraps Drupal JSON:API without changing access decisions, and some answers the contract needs are not in core JSON:API.
 **Decision:**
 - **Total count:** core JSON:API returns no collection count. The BFF uses `meta.count` if present; otherwise it derives the total from the last page, or counts with an id-only walk (one extra request per 50 matches). Fine at this scale; `jsonapi_extras` "include count" or Search API (D7) removes the walk.
@@ -96,7 +96,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 - **Roles for raw bearer tokens:** needed only for `status=draft|any`. Read from Simple OAuth's `/oauth/debug`; on any failure the caller has no roles (403). The S06 session stores roles at login and skips the lookup.
 - **Caching:** successful anonymous reads are `public, max-age=60`, authenticated ones `private, no-store`, every error `no-store`. `Vary: Cookie, Authorization` throughout.
 - **Request context:** the request id travels to Drupal through `AsyncLocalStorage`, so the content functions that pages call keep their fixed signatures.
-**Consequences:** Two CMS-side requirements are handed to the CMS and auth lanes (the restricted access reason, and `/oauth/debug` reachable with reader and editor tokens). Until they hold, anonymous on a restricted item gets 404 and bearer callers cannot use `status=any`: both fail closed.
+**Consequences:** The BFF depends on two CMS behaviours: `knowledge_access` gives a "restricted" access reason (D23), and `/oauth/debug` is reachable with reader and editor tokens (D24). If either breaks, the API fails closed: anonymous callers get 404 instead of 401, and bearer callers cannot use `status=any`.
 
 ## D20 — Frontend rendering: real status codes over Cache Components (Accepted)
 **Context:** Next.js 16 with Cache Components sends a prerendered shell and commits to HTTP 200 before a page renders, so a missing item could not return 404 (AC-S09-08) and an outage could not return 503 (AC-S09-11). Every content page depends on the caller and the URL, so there is little static shell to gain.
@@ -114,7 +114,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 - **Trivy from its pinned image**, not `aquasecurity/trivy-action`: fewer third-party actions with write access to the runner, and the same invocation works on any CI platform.
 - **Publish after the stack tests** (`_publish.yml`), not inside `_component.yml`: an image that failed the stack suites is never pushed. Publishing rebuilds from the GitHub Actions layer cache of the scanned build.
 - **Artifact attestations** (`actions/attest-build-provenance`) need a public repository or GitHub Enterprise Cloud. While the repository is private the step is skipped; BuildKit provenance and SBOM are still pushed with the image.
-**Consequences:** `/api/v1` handlers record RED metrics with one call (`recordHttpRequest`) from their shared wrapper, and upstream calls go through `trackUpstream`. Until the API lane adds those calls, the API RED dashboard shows only the health routes.
+**Consequences:** `/api/v1` handlers record RED metrics with one call (`recordHttpRequest`) from their shared wrapper, and upstream calls go through `trackUpstream`.
 
 ## D22 — Two-state workflow: Draft is a default-revision state (Accepted)
 **Context:** AC-S03-04, AC-S05-06 and E2E-05 require that moving a published item to Draft hides it immediately. AC-S03-07 requires a pending draft to sit behind a live published revision. Content Moderation decides "default revision" per state, so both cannot hold with only Draft and Published.
