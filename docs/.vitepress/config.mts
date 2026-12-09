@@ -85,7 +85,8 @@ export default defineConfig({
     base: '/dx-content-platform/',
     cleanUrls: true,
     lastUpdated: true,
-    srcExclude: ['**/node_modules/**'],
+    // accessibility-results.md is generated and only included by accessibility.md (D36).
+    srcExclude: ['**/node_modules/**', 'guide/accessibility-results.md'],
     // The local stack's URLs (localhost:3000 and friends) only exist on a running stack.
     ignoreDeadLinks: 'localhostLinks',
     markdown: {
@@ -111,6 +112,7 @@ export default defineConfig({
             { text: 'The API (/api/v1)', link: '/guide/api' },
             { text: 'Frontend', link: '/guide/frontend' },
             { text: 'Design and user experience', link: '/guide/design-ux' },
+            { text: 'Accessibility', link: '/guide/accessibility' },
             { text: 'Observability', link: '/guide/observability' },
             { text: 'Testing and CI/CD', link: '/guide/delivery' },
             { text: 'Running it for real', link: '/guide/operations' },

@@ -115,9 +115,11 @@ Labels are in sentence case.
 | Target size | Radio buttons are 24 px, meeting WCAG 2.2's 2.5.8 target size |
 | Images | Alt text is required on upload and shown on the detail page. On listing cards the image is decorative (`alt=""`): the linked title already names the item. Decorative icons are `aria-hidden` |
 
-**How it's checked:**
-- **axe-core runs on every page visited in the E2E suite.** Any serious or critical violation
-  fails the build.
+**How it's checked** (details and latest results in [Accessibility](./accessibility.md)):
+- **A dedicated accessibility suite** runs axe on every page and state, per role, at desktop
+  and phone width, plus keyboard checks (skip link, visible focus, no trap, reduced motion).
+  Any serious or critical violation fails the build.
+- **axe-core also runs on every page visited in the E2E suite.**
 - **E2E-07 is keyboard only:** it signs in and submits the create form without a mouse,
   checking focus is visible at each step.
 - **Component tests** check the accessible states: error summary focus, `aria-invalid`, live
@@ -132,4 +134,5 @@ Labels are in sentence case.
   from observed users.
 - **No visual regression tests.** Layer 7 of the testing strategy was optional and not built.
 - **Only automated and keyboard accessibility checks.** No screen-reader walkthrough (NVDA or
-  VoiceOver) has been recorded.
+  VoiceOver) has been recorded. [Accessibility](./accessibility.md#what-automated-checks-cannot-tell)
+  lists what still needs a person.

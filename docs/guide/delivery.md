@@ -23,6 +23,7 @@ How the pieces fit: [Specs overview](../specs/README.md) · [Requirements](../sp
 | Contract | every `/api/v1` response matches `openapi.yaml` | Vitest + ajv | `make test-integration` |
 | Integration | the access matrix (via the BFF **and** Drupal directly), auth, writes, CMS install, observability | Vitest against the live stack | `make test-integration` |
 | End-to-end | journeys for each role, with axe accessibility checks on every page | Playwright, in its pinned Docker image | `make test-e2e` |
+| Accessibility | axe on every page and state, per role, at desktop and phone width; keyboard checks (skip link, visible focus, no trap, reduced motion). Report in the run summary ([D36](../decisions.md#d36--a-dedicated-accessibility-suite-with-its-own-ci-step-and-a-published-report-accepted)) | Playwright + axe-core, in the same image | `make test-a11y` |
 | Drupal | the grant logic in isolation; Drupal coding standards | PHPUnit kernel tests, phpcs (in the CMS dev image) | part of `make test-integration` |
 | Smoke | health, Prometheus targets, probes, dashboards | `scripts/smoke.sh` | `make smoke` |
 

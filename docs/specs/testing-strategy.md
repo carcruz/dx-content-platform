@@ -13,6 +13,7 @@ Tests are written **from the acceptance criteria, before or alongside the code**
 | 4 | Contract | Every `/api/v1` response matches `docs/openapi.yaml` | Vitest + an OpenAPI response validator | `tests/contract/` | CI `stack` job |
 | 5 | Integration (stack) | Access matrix and API behaviour against the real running Compose stack, through both `/api/v1` **and** Drupal JSON:API directly | Vitest (Node fetch) | `tests/integration/` | CI `stack` job |
 | 6 | End-to-end | User journeys in a real browser, plus axe accessibility checks on every page visited | Playwright + `@axe-core/playwright` | `tests/e2e/` | CI `stack` job |
+| 6a | Accessibility | axe on every page and state per role at two widths, plus keyboard checks; generated report (D36) | Playwright + `@axe-core/playwright` | `tests/a11y/` | CI `stack` job, own step |
 | 7 | Visual regression (C) | Unintended layout or style changes | Playwright `toHaveScreenshot`, run only inside the pinned Playwright Docker image | `tests/e2e/visual/` | CI `stack` job, optional |
 | 8 | Smoke | A freshly started stack is healthy and observable | Shell script: healthchecks, one API call per role, Prometheus targets up, Grafana dashboard present | `scripts/smoke.sh` | `make smoke`, end of CI, fresh-clone check |
 | 9 | Drupal kernel (S) | `knowledge_access` grant logic in isolation | PHPUnit kernel tests (SQLite) | `cms/web/modules/custom/knowledge_access/tests/` | CI `cms-unit` job |
@@ -49,6 +50,15 @@ Channels: `api-v1` (through the BFF) and `jsonapi` (Drupal directly). The `jsona
 
 Every page visited in E2E runs `expectNoA11yViolations(page)`, which fails on any `serious` or `critical` axe violation.
 
+## Accessibility suite (D36)
+
+`tests/a11y/` has its own Playwright config (`playwright.a11y.config.ts`) and runs with `make test-a11y`, in the same pinned image as E2E.
+
+- `pages.ts` is the catalogue: every page and state per role. Add a row for each new page or state.
+- `axe.spec.ts` audits each row at desktop (1280 px) and phone (390 px) width. Serious and critical violations fail. Moderate and minor ones are recorded as warnings.
+- `keyboard.spec.ts` runs on the rows marked `keyboard`, with reduced motion requested: the skip link moves focus to `<main>`, every tab stop has a visible focus indicator (screenshot of the area with and without focus must differ), no keyboard trap, and no running animations.
+- `report.ts` (global teardown) writes `tests/a11y-report/report.md` and `report.json`, even when tests fail. CI puts the Markdown in the run summary and uploads both as the `accessibility-report` artifact. `make a11y-report` copies it into `docs/guide/accessibility-results.md`.
+
 ## Make targets (owned by S01)
 
 | Target | Does |
@@ -57,7 +67,9 @@ Every page visited in E2E runs `expectNoA11yViolations(page)`, which fails on an
 | `make reset` | `docker compose down -v`, then `make up` |
 | `make lint` | every static check |
 | `make test-unit` | Vitest in `frontend/` |
-| `make test-stack` | contract + integration + E2E against the running stack |
+| `make test-stack` | contract + integration + E2E + accessibility against the running stack |
+| `make test-a11y` | the accessibility suite alone, with its report |
+| `make a11y-report` | `make test-a11y`, then copy the report into the docs |
 | `make test` | `make reset`, lint, unit, stack, smoke |
 | `make smoke` | `scripts/smoke.sh` |
 
