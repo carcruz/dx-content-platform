@@ -73,7 +73,7 @@
       trivy image --quiet --ignorefile .trivyignore
       --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 "$IMAGE"
     - >
-      trivy fs --quiet --scanners vuln,secret --severity CRITICAL,HIGH --ignore-unfixed
+      trivy fs --quiet --ignorefile .trivyignore --scanners vuln,secret --severity CRITICAL,HIGH --ignore-unfixed
       --exit-code 1 --skip-dirs node_modules --skip-dirs vendor "$COMPONENT"
     - trivy image --quiet --format cyclonedx --output "sbom-$COMPONENT.cdx.json" "$IMAGE"
   artifacts:
