@@ -15,6 +15,10 @@ editors create and edit it. Prometheus and Grafana watch the whole stack.
 - **Spec-driven and test-first.** Every requirement has an ID, and every acceptance criterion
   is proven by a test that names it.
 
+**Documentation site:** https://carcruz.github.io/dx-content-platform/ (the contents of `docs/`,
+built with VitePress). Start with *At a glance* for a one-page summary of the architecture and
+decisions, then read the guides. Preview it locally: `npm ci --prefix docs && npm --prefix docs run dev`.
+
 ![Content listing](docs/screenshots/s09-listing.png)
 
 ## Contents
@@ -379,11 +383,12 @@ Known trade-offs (each recorded in [docs/decisions.md](docs/decisions.md)):
 
 | Document | What it covers |
 |---|---|
+| [docs/index.md](docs/index.md), [docs/guide/](docs/guide) | One-page summary, and explainers per area (access control, auth, API, frontend, observability, delivery). Published as the documentation site |
 | [docs/brief.md](docs/brief.md) | The assessment brief |
 | [docs/specs/README.md](docs/specs/README.md) | How the work was planned and split: work packages, waves, parallel lanes, definitions of ready and done |
 | [docs/specs/requirements.md](docs/specs/requirements.md) | Every brief requirement with an ID, mapped to the spec that delivers it |
 | [docs/specs/testing-strategy.md](docs/specs/testing-strategy.md) | Test layers and regression rules |
-| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D29) |
+| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D30) |
 | [docs/architecture.md](docs/architecture.md) | Diagrams |
 | [docs/openapi.yaml](docs/openapi.yaml) | API contract |
 | [docs/versions.md](docs/versions.md) | Pinned versions |
