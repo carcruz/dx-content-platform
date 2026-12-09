@@ -4,7 +4,7 @@
 #   cms, frontend -> _component.yml: lint, unit, build, Trivy scan (only when changed; always on push)
 #   stack     -> _stack.yml: the whole stack from the images just built, stack suites + smoke
 #   publish-* -> _publish.yml: GHCR push + provenance, only on main and v* tags after stack
-#   ci-ok     -> the single required status check
+#   ci-ok     -> one aggregate status: green only if every job passed or was correctly skipped
 name: ci
 
 on:

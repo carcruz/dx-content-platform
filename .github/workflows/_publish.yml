@@ -59,7 +59,7 @@ jobs:
           provenance: mode=max
           sbom: true
       # Artifact attestations need a public repository (or GitHub Enterprise Cloud for
-      # private ones). While the repository is private this step is skipped; the BuildKit
+      # private ones). On a private repository this step is skipped; the BuildKit
       # provenance and SBOM above are still pushed with the image.
       - if: ${{ !github.event.repository.private }}
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2

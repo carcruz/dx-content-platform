@@ -1,8 +1,8 @@
 # Trivy ignore list (spec S12). Every entry needs a comment with the reason, the owner
-# and a review date. Currently empty: CI fails on any CRITICAL or HIGH finding that has
-# a fix available.
+# and a review date. CI fails on any other CRITICAL or HIGH finding that has a fix
+# available.
 
-# drupal/core false positives (owner: CMS lane, review: 2027-03-01).
+# drupal/core false positives (owner: repository owner, review: 2027-03-01).
 # Trivy lists fixes only for older branches. We run 11.4.14; 11.4.0 (2026-07-01)
 # was released after every listed fix (latest: 11.3.10 on 2026-05-20), so the
 # 11.4 branch already contains them.
