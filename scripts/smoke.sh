@@ -8,8 +8,10 @@ cd "$(dirname "$0")/.."
 
 FRONTEND="${FRONTEND_PUBLIC_URL:-http://localhost:3000}"
 CMS="${CMS_PUBLIC_URL:-http://localhost:8080}"
-PROM="http://localhost:${PROMETHEUS_PORT:-9090}"
-GRAFANA="http://localhost:${GRAFANA_PORT:-3001}"
+# Host where Prometheus and Grafana ports are published (e.g. `docker` under GitLab dind).
+HOST="${SMOKE_HOST:-localhost}"
+PROM="http://${HOST}:${PROMETHEUS_PORT:-9090}"
+GRAFANA="http://${HOST}:${GRAFANA_PORT:-3001}"
 WAIT_SECONDS="${SMOKE_WAIT_SECONDS:-90}"
 
 pass() { printf '  \033[32mok\033[0m   %s\n' "$1"; }
