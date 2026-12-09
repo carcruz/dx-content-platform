@@ -5,7 +5,7 @@ SHELL := /bin/bash
 COMPOSE := docker compose
 TESTS   := tests
 
-.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e test-a11y a11y-report test-persistence clean-test-content smoke test
+.PHONY: help env up down reset logs ps lint lint-repo lint-compose lint-monitoring test-unit test-stack test-integration test-e2e test-a11y a11y-report screenshots test-persistence clean-test-content smoke test
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -71,6 +71,12 @@ test-a11y: ## Accessibility suite (axe + keyboard) against the running stack, wi
 	  -e A11Y_COMMIT=$(shell git rev-parse --short HEAD) \
 	  -v "$(CURDIR):/repo" -v /repo/$(TESTS)/node_modules -w /repo/$(TESTS) \
 	  $(PLAYWRIGHT_IMAGE) sh -c "npm ci --no-fund --no-audit --loglevel=error && npx playwright test -c playwright.a11y.config.ts"
+
+# Documentation screenshots of the frontend, taken from the running stack.
+screenshots: ## Retake the frontend screenshots in docs/screenshots from the running stack
+	docker run --rm --network host --ipc host -e npm_config_update_notifier=false \
+	  -v "$(CURDIR):/repo" -v /repo/$(TESTS)/node_modules -w /repo/$(TESTS) \
+	  $(PLAYWRIGHT_IMAGE) sh -c "npm ci --no-fund --no-audit --loglevel=error && npx playwright test -c playwright.screenshots.config.ts"
 
 a11y-report: ## Run the accessibility suite and copy its report into the docs
 	@status=0; $(MAKE) test-a11y || status=$$?; scripts/a11y-docs.sh; exit $$status
