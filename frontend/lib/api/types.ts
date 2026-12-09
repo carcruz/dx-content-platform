@@ -59,5 +59,9 @@ export interface KnowledgeQuery {
   pageSize?: number;
 }
 
-/** Who is calling. Pages and route handlers resolve this from the session or bearer token. */
-export type Auth = { kind: 'anonymous' } | { kind: 'bearer'; token: string };
+/**
+ * Who is calling. Pages and route handlers resolve this from the session or bearer token
+ * (lib/api/auth.ts). `roles` is optional: the session (S06) knows them already; for a raw
+ * bearer token they are looked up from the CMS only when a check needs them.
+ */
+export type Auth = { kind: 'anonymous' } | { kind: 'bearer'; token: string; roles?: string[] };
