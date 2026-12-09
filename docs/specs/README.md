@@ -33,7 +33,7 @@ docs/brief.md ──► requirements.md ──► S01…S13 specs ──► acce
 | [S09](S09-frontend-browse.md) | Frontend: listing, search, detail | Frontend | 1 | S01 (contract) | Done |
 | [S10](S10-frontend-auth-editor.md) | Frontend: login and editor form | Frontend | 2 | S06, S08, S09 | Done |
 | [S11](S11-observability.md) | Observability: Prometheus, Grafana, logs | Ops | 1 | S01 | Done |
-| [S12](S12-ci-cd.md) | CI/CD: GitHub Actions and GitLab CI | Ops | 1→3 | S01 | Done |
+| [S12](S12-ci-cd.md) | CI/CD: GitHub Actions | Ops | 1→3 | S01 | Done |
 | [S13](S13-documentation.md) | README, diagrams, API docs | Integrator | 3 | all | Done |
 | [Testing](testing-strategy.md) | Test harness and cross-cutting suites | QA | 0→3 | S01 | Done |
 

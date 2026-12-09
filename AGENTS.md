@@ -23,7 +23,7 @@ Reviewers are judging architecture and engineering judgement as much as features
 | API for consumers | Next.js route handlers at `/api/v1/*` (backend-for-frontend): versioned, OpenAPI-documented, consistent error shape. Drupal JSON:API stays internal |
 | Database | MariaDB |
 | Monitoring | Prometheus + Grafana (provisioned dashboard) + cAdvisor; `/health` endpoints; structured logs to stdout |
-| CI/CD | GitHub Actions **and** GitLab CI: lint, test, build, image scan (Trivy), push to the registry (GHCR / GitLab Registry) |
+| CI/CD | GitHub Actions: lint, test, build, image scan (Trivy), push to GHCR. GitLab CI deliberately not built (D9) |
 | Tests | Vitest/Jest for frontend + API layer; role-based access tests against the running stack |
 
 ## Repo layout (target)
@@ -34,7 +34,6 @@ frontend/                 Next.js app: Dockerfile, app/, lib/api/, components/, 
 monitoring/               prometheus.yml, grafana/provisioning/
 docs/                     brief.md, decisions.md, openapi.yaml, architecture diagram
 .github/workflows/        GitHub Actions
-.gitlab-ci.yml
 docker-compose.yml
 .env.example
 README.md
@@ -81,7 +80,7 @@ The Git history is part of the deliverable. Reviewers will read it.
 - Plan before building. Propose the plan for one phase, wait for approval, then implement.
 - Don't add scope beyond `docs/brief.md` without asking.
 - When there's a trade-off, state it and record it in `docs/decisions.md` instead of choosing silently.
-- If something can't be verified (e.g. a GitLab pipeline without a GitLab runner), say so plainly.
+- If something can't be verified (e.g. a manual repository setting), say so plainly.
 
 ## Phases
 1. **Foundation:** repo skeleton, Compose, Drupal image, content model + roles as config, automated install, seed data and users.

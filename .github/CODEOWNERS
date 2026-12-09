@@ -1,9 +1,7 @@
-# Review routing (spec S12). GitLab reads the same file for merge request approvals.
+# Review routing (spec S12).
 *                   @carcruz
 /cms/               @carcruz
 /frontend/          @carcruz
 /monitoring/        @carcruz
 /.github/           @carcruz
-/.gitlab/           @carcruz
-/.gitlab-ci.yml     @carcruz
 /docs/openapi.yaml  @carcruz

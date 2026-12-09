@@ -44,10 +44,10 @@ Short architecture decision records. Each entry: context, decision, consequences
 **Decision:** Prometheus scrapes cAdvisor (container metrics) and the frontend's `/metrics`. Grafana ships with a provisioned dashboard. Every service has a healthcheck and logs to stdout.
 **Consequences:** Runs locally with no paid tooling. Next step: Loki for log aggregation and alerting rules.
 
-## D9 — CI on both GitHub Actions and GitLab CI (Accepted)
-**Context:** The brief asks for GitHub Actions **and** GitLab CI/CD.
-**Decision:** Equivalent pipelines on both: lint, test, build, Trivy scan, push to GHCR or the GitLab Registry.
-**Consequences:** Some duplication. The GitHub pipeline is verified on real pushes; the GitLab one is verified only if a GitLab mirror is set up (state which in the README).
+## D9 — CI on GitHub Actions only (Accepted, supersedes "both platforms")
+**Context:** The brief's stack table allows "GitHub Actions or GitLab CI/CD", while §8 mentions both. The repository is hosted on GitHub; there is no GitLab project or runner.
+**Decision:** One pipeline, on GitHub Actions: lint, unit, build, Trivy scan, full-stack tests, push to GHCR. An earlier parallel GitLab pipeline was removed because it could never run here, so it was unverified code.
+**Consequences:** No duplicated pipeline to keep in step. Porting is mechanical: reusable workflows become `include` + `extends`, path filters become `rules: changes:`, GHCR becomes the GitLab Container Registry, and the Trivy step already runs from a plain image (D21).
 
 ## D10 — Drupal served by a single php:apache image (Accepted)
 **Context:** The CMS image needs a web server and PHP runtime.
@@ -84,7 +84,7 @@ Short architecture decision records. Each entry: context, decision, consequences
 
 ## D18 — Monorepo with per-component pipelines and images (Accepted)
 **Context:** The CMS and frontend each need their own CI pipeline and registry image. The options were one repository or several (cms, frontend, platform/compose).
-**Decision:** One repository. Each component has its own path-filtered pipeline (a reusable GitHub workflow called by an orchestrator; `rules: changes` in GitLab) and its own image: `ghcr.io/<owner>/dx-content-platform/{cms,frontend}`. Images are linked to the repo through the `org.opencontainers.image.source` label, and carry build provenance attestations. Releases are lockstep (`vX.Y.Z` tags both images). The only required status check is an aggregator job, `ci-ok`, because path-filtered jobs that are skipped would otherwise block merges.
+**Decision:** One repository. Each component has its own path-filtered pipeline (a reusable GitHub workflow called by an orchestrator) and its own image: `ghcr.io/<owner>/dx-content-platform/{cms,frontend}`. Images are linked to the repo through the `org.opencontainers.image.source` label, and carry build provenance attestations. Releases are lockstep (`vX.Y.Z` tags both images). The only required status check is an aggregator job, `ci-ok`, because path-filtered jobs that are skipped would otherwise block merges.
 **Why not several repositories:** reviewers clone one repo and run one command. A contract change (`openapi.yaml`, seed data, env vars) lands atomically with the code on both sides of it. The full-stack test suite needs every component at a known version. Splitting would add a compose repo, cross-repo version pinning and multi-PR changes, with no benefit at this team size.
 **Consequences:** A split stays cheap later: each component already has its own Dockerfile, pipeline, image, CODEOWNERS entry and contract (`/api/v1` + OpenAPI). The trigger for splitting is separate teams with different release cadences; the first step would be per-component version tags.
 
@@ -111,10 +111,9 @@ Short architecture decision records. Each entry: context, decision, consequences
 - **User-path probes behind a flag:** `api_list` and `api_restricted_guard` need the API and real Drupal content. `SMOKE_USER_PATHS=0` in `.env.example` keeps `make smoke` green until both land; the matching tests are `it.fails`, so they turn red as soon as the probes pass and the flag cannot be forgotten. Grafana always shows the real state (red until then).
 - **AccessGuardBroken fires on any non-401**, not only on 200: a 200 is a leak, any other status means the guard contract changed. Both need a human.
 - **ContainerRestarting** uses `changes(container_start_time_seconds[10m])`: cAdvisor has no restart counter.
-- **Trivy from its pinned image**, not `aquasecurity/trivy-action`: fewer third-party actions with write access to the runner, and the same invocation works in GitLab.
+- **Trivy from its pinned image**, not `aquasecurity/trivy-action`: fewer third-party actions with write access to the runner, and the same invocation works on any CI platform.
 - **Publish after the stack tests** (`_publish.yml`), not inside `_component.yml`: an image that failed the stack suites is never pushed. Publishing rebuilds from the GitHub Actions layer cache of the scanned build.
 - **Artifact attestations** (`actions/attest-build-provenance`) need a public repository or GitHub Enterprise Cloud. While the repository is private the step is skipped; BuildKit provenance and SBOM are still pushed with the image.
-- **GitLab pipeline** is checked offline only (`scripts/check-gitlab-ci.mjs`: includes, `extends`, stages, `needs`, pinned images). There is no GitLab project to run it on.
 **Consequences:** `/api/v1` handlers record RED metrics with one call (`recordHttpRequest`) from their shared wrapper, and upstream calls go through `trackUpstream`. Until the API lane adds those calls, the API RED dashboard shows only the health routes.
 
 ## D22 — Two-state workflow: Draft is a default-revision state (Accepted)

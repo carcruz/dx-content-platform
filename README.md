@@ -67,7 +67,7 @@ trade-offs: [docs/decisions.md](docs/decisions.md).
 | Database | MariaDB 11.4 LTS |
 | Monitoring | Prometheus, Grafana, blackbox-exporter, cAdvisor, mysqld-exporter |
 | Tests | Vitest, Testing Library, Playwright + axe-core, PHPUnit (kernel), promtool |
-| CI/CD | GitHub Actions (GHCR), GitLab CI (GitLab Registry), Trivy, hadolint, actionlint |
+| CI/CD | GitHub Actions (GHCR), Trivy, hadolint, actionlint |
 
 Exact versions of every image and package: [docs/versions.md](docs/versions.md).
 
@@ -291,11 +291,10 @@ Actions are pinned by commit SHA and jobs get least-privilege tokens.
 `IMAGE_TAG=<version> docker compose pull && docker compose up -d --wait && make smoke`.
 There is no hosted target, because the brief rules out paid cloud services.
 
-**GitLab CI** ([`.gitlab-ci.yml`](.gitlab-ci.yml) and [`.gitlab/ci/`](.gitlab/ci)) has the same
-stages, uses `rules: changes:` and pushes to the GitLab Container Registry.
-**Verification status, stated plainly:** the GitHub pipeline runs green on every push to
-`main`. The GitLab pipeline is structurally validated offline (`scripts/check-gitlab-ci.mjs`)
-but has not run on a GitLab runner, because there is no GitLab project for this repository.
+**Why GitHub Actions only:** the repository lives on GitHub, so one pipeline that really
+runs on every push is worth more than a second one that never could (decision D9). The
+pipeline maps one-to-one onto GitLab CI (reusable workflows become `include` + `extends`,
+path filters become `rules: changes:`, GHCR becomes the GitLab Container Registry).
 
 ## Monitoring and troubleshooting
 
@@ -377,7 +376,6 @@ Known trade-offs (each recorded in [docs/decisions.md](docs/decisions.md)):
   logging (the one remaining pending test, AC-S11-07).
 - **Rendering edge case:** if the CMS fails between the frontend's health check and the page
   render, the page shows 500 instead of 503 (D20).
-- **GitLab:** a real run of the GitLab pipeline.
 
 ## Further documentation
 

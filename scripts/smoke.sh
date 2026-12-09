@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 FRONTEND="${FRONTEND_PUBLIC_URL:-http://localhost:3000}"
 CMS="${CMS_PUBLIC_URL:-http://localhost:8080}"
-# Host where Prometheus and Grafana ports are published (e.g. `docker` under GitLab dind).
+# Host where Prometheus and Grafana ports are published (e.g. `docker` when the stack runs in a docker-in-docker CI job).
 HOST="${SMOKE_HOST:-localhost}"
 PROM="http://${HOST}:${PROMETHEUS_PORT:-9090}"
 GRAFANA="http://${HOST}:${GRAFANA_PORT:-3001}"

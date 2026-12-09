@@ -19,7 +19,7 @@ A reviewer can clone, run, log in, explore and understand every decision without
 8. URLs: frontend, CMS admin, API docs, OpenAPI JSON, Grafana, Prometheus.
 9. API: endpoint summary, `curl` examples for each role (login cookie and bearer token), the error shape, the versioning policy.
 10. Testing: the layers, `make test`, how to run one suite, where the reports go.
-11. CI/CD: the stages, registries, what is verified where (GitHub vs GitLab, stated honestly).
+11. CI/CD: the stages, registries, what is verified where.
 12. Monitoring and troubleshooting: dashboard tour, alerts, following a request by ID, common problems (port clash, slow first build, Apple Silicon).
 13. Security notes: server-side enforcement, token handling, CSRF, file privacy, known trade-offs.
 14. Limitations and next steps: Search API + Solr, PKCE, Loki, per-group restrictions, a rich text editor, multi-site.

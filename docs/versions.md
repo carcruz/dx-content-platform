@@ -18,9 +18,8 @@ committed lockfiles. Update this file whenever a pin changes.
 | mysqld-exporter | `prom/mysqld-exporter:v0.21.0` | |
 | E2E runner | `mcr.microsoft.com/playwright:v1.59.1-noble` | must match `@playwright/test` in `tests/package.json` |
 | CI lint | `rhysd/actionlint:1.7.7` | |
-| CI Dockerfile lint | `hadolint/hadolint:v2.15.1` (`-alpine` in GitLab) | config in `.hadolint.yaml` |
+| CI Dockerfile lint | `hadolint/hadolint:v2.15.1` | config in `.hadolint.yaml` |
 | CI image and filesystem scan | `aquasec/trivy:0.76.2` | fails on fixable CRITICAL/HIGH |
-| GitLab CI | `docker:29.5.3`, `docker:29.5.3-dind`, `composer:2.9.8` | |
 
 ## Application dependencies
 

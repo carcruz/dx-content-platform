@@ -88,7 +88,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
 | R-CI-01 | GitHub Actions pipeline: build, test, deploy (push to registry) | M | S12 |
-| R-CI-02 | GitLab CI pipeline: build, test, deploy (push to registry) | M | S12 |
+| R-CI-02 | GitLab CI pipeline: build, test, deploy (push to registry) | Dropped (D9) | – |
 
 ## Monitoring, logging, troubleshooting (brief §2, §7.3)
 
