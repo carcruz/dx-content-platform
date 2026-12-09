@@ -1,0 +1,52 @@
+# Pinned versions
+
+Every version the platform depends on. Image tags are exact (enforced by
+`scripts/check-pinned-images.sh`); npm and Composer versions are locked by the
+committed lockfiles. Update this file whenever a pin changes.
+
+## Container images
+
+| Service | Image | Notes |
+|---|---|---|
+| db | `mariadb:11.4.13` | MariaDB 11.4 LTS |
+| cms | `php:8.3.36-apache-trixie` (runtime), `composer:2.9.8` (build) | S02 multi-stage build. Trixie rather than bookworm: newer Debian base, fewer known CVEs |
+| frontend | `node:24.23.0-alpine3.23` | Node 24 LTS |
+| prometheus | `prom/prometheus:v3.16.0` | also used for `promtool` in `make lint` |
+| grafana | `grafana/grafana:13.0.14` | |
+| cadvisor | `gcr.io/cadvisor/cadvisor:v0.55.1` | |
+| blackbox | `prom/blackbox-exporter:v0.29.1` | |
+| mysqld-exporter | `prom/mysqld-exporter:v0.21.0` | |
+| E2E runner | `mcr.microsoft.com/playwright:v1.59.1-noble` | must match `@playwright/test` in `tests/package.json` |
+| CI lint | `rhysd/actionlint:1.7.7` | |
+
+## Application dependencies
+
+| Component | Version | Locked by |
+|---|---|---|
+| Drupal core | 11.4.x (11.4.14 at time of writing) | `cms/composer.lock` (S02) |
+| Drush | 13.8.x | `cms/composer.lock` |
+| Simple OAuth | 6.1.x | `cms/composer.lock` |
+| Test tooling | Vitest 5.1.1, Playwright 1.59.1, axe-core/playwright 4.14.1, TypeScript 6.0.3 | `tests/package-lock.json` |
+
+npm installs for this repo used `--before=<date two weeks earlier>` so that
+fresh releases are not picked up before they have had time to settle.
+
+## Local toolchain (verified on)
+
+| Tool | Version |
+|---|---|
+| Docker Engine | 29.5.3 (Colima, 6 CPU / 12 GB) |
+| Docker Compose | 5.1.4 |
+| Node.js (host, for tests) | 24.15.0 |
+| GNU Make | 3.81 |
+
+Recommended minimum for reviewers: Docker with 4 CPUs and 8 GB RAM available to containers.
+
+## GitHub Actions (pinned by commit SHA)
+
+| Action | Tag |
+|---|---|
+| `actions/checkout` | v7.0.1 |
+| `actions/setup-node` | v7.2.0 |
+| `actions/upload-artifact` | v7.0.2 |
+| `dorny/paths-filter` | v4.0.3 |
