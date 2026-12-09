@@ -1,5 +1,16 @@
-# Baseline scrape config. S11 (docs/specs/S11-observability.md) extends it
-# with frontend app metrics, user-path probes and alert rules.
+# Prometheus configuration (spec S11, docs/specs/S11-observability.md).
+#
+# Scrape jobs:
+#   prometheus, cadvisor, mysqld, blackbox   infrastructure and exporters
+#   frontend                                 app metrics from the BFF (frontend/lib/metrics.ts)
+#   probe_platform                           synthetic probes that must pass on every build
+#   probe_user_paths                         synthetic probes of /api/v1 user paths; they turn
+#                                            green once the API lane (S07) and Drupal (S02-S05)
+#                                            are merged. scripts/smoke.sh decides when to
+#                                            enforce them (see SMOKE_USER_PATHS there).
+#
+# Every probe target carries a `probe` label (the probe name used by dashboards and
+# alerts) and a `module` label that selects the blackbox module (blackbox/blackbox.yml).
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
@@ -11,32 +22,64 @@ scrape_configs:
   - job_name: prometheus
     static_configs:
       - targets: ["localhost:9090"]
+        labels: { service: prometheus }
+
+  - job_name: frontend
+    metrics_path: /api/metrics
+    static_configs:
+      - targets: ["frontend:3000"]
+        labels: { service: frontend }
 
   - job_name: cadvisor
     static_configs:
       - targets: ["cadvisor:8080"]
+        labels: { service: cadvisor }
+    metric_relabel_configs:
+      # Keep two short labels from the Docker labels, drop the rest (cardinality).
+      - source_labels: [container_label_com_docker_compose_service]
+        target_label: compose_service
+      - source_labels: [container_label_com_docker_compose_project]
+        target_label: compose_project
+      - action: labeldrop
+        regex: container_label_.*
 
   - job_name: mysqld
     static_configs:
       - targets: ["mysqld-exporter:9104"]
+        labels: { service: mysqld-exporter }
 
   - job_name: blackbox
     static_configs:
       - targets: ["blackbox:9115"]
+        labels: { service: blackbox }
 
-  # Synthetic probes of service health endpoints.
-  - job_name: probe_health
+  - job_name: probe_platform
     metrics_path: /probe
-    params:
-      module: [http_2xx]
     static_configs:
-      - targets:
-          - http://cms:8080/health
-          - http://frontend:3000/api/health/ready
-    relabel_configs:
+      - targets: ["http://cms:8080/health"]
+        labels: { probe: cms_health, module: http_2xx }
+      - targets: ["http://frontend:3000/api/health/ready"]
+        labels: { probe: frontend_ready, module: http_2xx }
+      - targets: ["http://frontend:3000/"]
+        labels: { probe: home_page, module: http_home_page }
+    relabel_configs: &probe_relabel
       - source_labels: [__address__]
         target_label: __param_target
+      - source_labels: [module]
+        target_label: __param_module
       - source_labels: [__param_target]
         target_label: instance
       - target_label: __address__
         replacement: blackbox:9115
+
+  - job_name: probe_user_paths
+    metrics_path: /probe
+    static_configs:
+      - targets: ["http://frontend:3000/api/v1/knowledge?pageSize=1"]
+        labels: { probe: api_list, module: http_api_list }
+      # Anonymous request for a seeded restricted + published item
+      # (cms/scripts/seed/content.json, first item with accessLevel=restricted, status=published).
+      # Must answer 401 (D15). Anything else, a 200 above all, means access control regressed.
+      - targets: ["http://frontend:3000/api/v1/knowledge/4079f8b3-2c8d-58f2-8c57-1ae6ffdae0e2"]
+        labels: { probe: api_restricted_guard, module: http_401 }
+    relabel_configs: *probe_relabel
