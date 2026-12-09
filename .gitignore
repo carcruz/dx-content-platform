@@ -35,3 +35,7 @@ tests/.cache/
 .vscode/*
 !.vscode/extensions.json
 *.swp
+
+# Local agent worktrees and tool caches
+.claude/
+.playwright-mcp/
