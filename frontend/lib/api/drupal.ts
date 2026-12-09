@@ -3,6 +3,7 @@
 // token through unchanged (Drupal decides access), and turns network failures into
 // 503 upstream_unavailable.
 import { cmsInternalUrl, upstreamTimeoutMs } from './config';
+import { trackUpstream } from '@/lib/metrics';
 import { currentRequestId } from '@/lib/request-id';
 import { upstreamUnavailable, UpstreamError } from './errors';
 import type { JsonApiDocument } from './jsonapi';
@@ -27,17 +28,31 @@ function headersFor(opts: DrupalFetchOptions): Headers {
   return headers;
 }
 
+/**
+ * Metric label for a Drupal path, from a fixed set so label values stay bounded:
+ * `/jsonapi/node/knowledge_content/<uuid>` is `jsonapi.node.knowledge_content`.
+ */
+export function upstreamOperation(path: string): string {
+  const segments = new URL(path, 'http://cms').pathname.split('/').filter(Boolean);
+  if (segments[0] === 'jsonapi' && segments.length >= 3) return segments.slice(0, 3).join('.');
+  if (segments[0] === 'system' && segments[1] === 'files') return 'files.private';
+  if (segments[0] === 'oauth' && segments[1]) return `oauth.${segments[1]}`;
+  return 'other';
+}
+
 /** Raw request to Drupal. Resolves on any HTTP status; rejects with 503 if unreachable. */
 export async function drupalFetch(path: string, opts: DrupalFetchOptions = {}): Promise<Response> {
   try {
-    return await fetch(new URL(path, cmsInternalUrl()), {
-      method: opts.method ?? 'GET',
-      body: opts.body,
-      headers: headersFor(opts),
-      signal: opts.signal ?? AbortSignal.timeout(upstreamTimeoutMs()),
-      cache: 'no-store',
-      redirect: 'manual',
-    });
+    return await trackUpstream(upstreamOperation(path), () =>
+      fetch(new URL(path, cmsInternalUrl()), {
+        method: opts.method ?? 'GET',
+        body: opts.body,
+        headers: headersFor(opts),
+        signal: opts.signal ?? AbortSignal.timeout(upstreamTimeoutMs()),
+        cache: 'no-store',
+        redirect: 'manual',
+      }),
+    );
   } catch {
     // DNS failure, connection refused, reset, timeout or abort: the CMS is not usable.
     throw upstreamUnavailable();

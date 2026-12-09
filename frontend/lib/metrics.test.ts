@@ -11,6 +11,7 @@ import {
   withMetrics,
 } from './metrics';
 import { currentRequestId } from './request-id';
+import { drupalFetch, upstreamOperation } from './api/drupal';
 
 const value = async (name: string, labels: Record<string, string>): Promise<number> => {
   const metric = (await getMetrics().registry.getSingleMetric(name)?.get()) ?? { values: [] };
@@ -143,6 +144,34 @@ describe('metrics (S11)', () => {
     ).toBe(1);
     expect(
       await value('upstream_requests_total', { operation: 'knowledge.list', status: 'error' }),
+    ).toBe(1);
+  });
+
+  it('every Drupal call is counted under a bounded operation label', async () => {
+    expect(upstreamOperation('/jsonapi/node/knowledge_content/0b1c?include=x')).toBe(
+      'jsonapi.node.knowledge_content',
+    );
+    expect(upstreamOperation('/jsonapi/taxonomy_term/tags?filter[name]=a')).toBe(
+      'jsonapi.taxonomy_term.tags',
+    );
+    expect(upstreamOperation('/system/files/2026-12/report.pdf')).toBe('files.private');
+    expect(upstreamOperation('/oauth/userinfo')).toBe('oauth.userinfo');
+    expect(upstreamOperation('/health')).toBe('other');
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('{}', { status: 404 })),
+    );
+    try {
+      await drupalFetch('/jsonapi/node/knowledge_content/abc');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(
+      await value('upstream_requests_total', {
+        operation: 'jsonapi.node.knowledge_content',
+        status: '404',
+      }),
     ).toBe(1);
   });
 
