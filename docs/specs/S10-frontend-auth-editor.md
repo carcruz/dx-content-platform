@@ -51,9 +51,9 @@ Validation:
 - **AC-S10-10** Hiding the editor UI is not what protects writes: a reader sending a direct `fetch` POST from the browser console gets 403 (covered by AC-S08-02, linked here for traceability).
 
 ## Tasks
-- [ ] Login page and header user menu.
-- [ ] Route protection: middleware redirects anonymous users, and the server components check the role (403 for readers).
-- [ ] Form components: field, error summary, file input with preview.
-- [ ] Create and edit pages using the S08 endpoints.
-- [ ] Editor dashboard (S).
-- [ ] Tests: component tests for the error summary and the field. E2E-03, 04, 05, 06 and 07. axe checks.
+- [x] Login page and header user menu.
+- [x] Route protection: middleware redirects anonymous users, and the server components check the role (403 for readers).
+- [x] Form components: field, error summary, file input with preview.
+- [x] Create and edit pages using the S08 endpoints.
+- [x] Editor dashboard (S).
+- [x] Tests: component tests for the error summary and the field. E2E-03, 04, 05, 06 and 07. axe checks.

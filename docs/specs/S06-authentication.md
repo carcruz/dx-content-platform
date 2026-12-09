@@ -34,7 +34,7 @@ Users log in through the frontend. The Next.js server holds the Drupal access to
 
 ## Tasks
 - [x] Simple OAuth config, key generation, and consumer creation in `init.sh`.
-- [ ] Session helper (a small, audited library, e.g. `iron-session`, pinned; justify the choice in decisions.md).
-- [ ] Auth route handlers and middleware.
+- [x] Session helper: AES-256-GCM with Node's crypto, no new dependency (D27).
+- [x] Auth route handlers and the proxy (`frontend/proxy.ts`, Next.js 16's renamed middleware).
 - [x] A second consumer `other-channel` for AC-S06-06 (test-only secret in `.env.example`).
-- [ ] Tests: AC-S06-01..09 in `tests/integration/auth.test.ts`. AC-S06-09 is a CI grep plus an image inspection.
+- [x] Tests: AC-S06-01..09 in `tests/integration/auth.test.ts`. AC-S06-09 is a CI grep plus an image inspection.

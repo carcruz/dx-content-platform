@@ -53,9 +53,9 @@ Uploads: images must be jpg, png or webp, at most 5 MB, checked by magic bytes a
 - **AC-S08-12** A cookie-authenticated write with a foreign `Origin` gives 403 (with AC-S06-05).
 
 ## Tasks
-- [ ] Write schemas shared with S10.
-- [ ] Upload handlers that stream to Drupal's JSON:API file upload endpoint with the user's token.
-- [ ] Create and update handlers: map the input to a JSON:API document and resolve tags.
-- [ ] Map Drupal 422 responses to API `details`.
-- [ ] OpenAPI write paths, coordinated with the integrator.
-- [ ] Tests: unit tests for the schemas. Integration and contract tests for AC-S08-01..12. All test items titled `[test] …`.
+- [x] Write schemas shared with S10.
+- [x] Upload handlers that stream to Drupal's JSON:API file upload endpoint with the user's token.
+- [x] Create and update handlers: map the input to a JSON:API document and resolve tags.
+- [x] Map Drupal 422 responses to API `details`.
+- [x] OpenAPI write paths, coordinated with the integrator.
+- [x] Tests: unit tests for the schemas. Integration and contract tests for AC-S08-01..12. All test items titled `[test] …`.
