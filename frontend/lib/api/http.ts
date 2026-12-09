@@ -1,5 +1,6 @@
 // Shared plumbing for every /api/v1 route handler: request id, auth resolution,
 // caching headers, the one error shape and one JSON log line per request.
+import { recordHttpRequest } from '@/lib/metrics';
 import { logUser, resolveAuth } from './auth';
 import { requestIdFrom, runWithContext } from './context';
 import { toApiError } from './errors';
@@ -66,5 +67,6 @@ export async function handle(
       ? { err: failure.message }
       : {}),
   });
+  recordHttpRequest(route, request.method, status, (performance.now() - started) / 1000);
   return response;
 }
