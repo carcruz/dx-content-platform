@@ -1525,7 +1525,7 @@ html .vf-body.kh-body {
 /* --- Overview: gel lanes (spec S14, D37) ----------------------------------------- */
 /* The Research drawing (D35) at full size: one lane per category, one band per item at
    its publish month, newest at the top. The one moving moment on the site: on load the
-   bands run down from the wells into place, once. */
+   bands run down from the top of their lane into place, once. */
 
 .kh-gel-section {
   padding-top: 2.5rem;
@@ -1607,7 +1607,7 @@ html .vf-body.kh-body {
 .kh-gel {
   --pitch: 1.75rem;
   --band: 1.5rem;
-  --well: 1rem;
+  --inset: 0.5rem;
   --head: 3rem;
   display: grid;
   grid-template-columns: 3.75rem minmax(0, 1fr);
@@ -1620,7 +1620,7 @@ html .vf-body.kh-body {
 
 .kh-gel__ladder {
   position: relative;
-  height: calc(var(--head) + var(--well) + var(--height) * var(--pitch));
+  height: calc(var(--head) + var(--inset) + var(--height) * var(--pitch));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1628,7 +1628,7 @@ html .vf-body.kh-body {
 
 .kh-gel__ladder li {
   position: absolute;
-  top: calc(var(--head) + var(--well) + var(--top) * var(--pitch));
+  top: calc(var(--head) + var(--inset) + var(--top) * var(--pitch));
   right: 0;
   left: 0;
   display: flex;
@@ -1700,23 +1700,13 @@ html .vf-body.kh-body {
 
 .kh-gel__track {
   position: relative;
-  height: calc(var(--well) + var(--height) * var(--pitch));
+  height: calc(var(--inset) + var(--height) * var(--pitch));
   border-radius: 0 0 4px 4px;
   background: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--c) 9%, #fff),
     color-mix(in srgb, var(--c) 3%, #fff)
   );
-}
-
-.kh-gel__well {
-  position: absolute;
-  top: 0.25rem;
-  right: 18%;
-  left: 18%;
-  height: 0.5rem;
-  border: 2px solid color-mix(in srgb, var(--c) 55%, #fff);
-  border-radius: 2px;
 }
 
 .kh-gel__bands {
@@ -1727,7 +1717,7 @@ html .vf-body.kh-body {
 
 .kh-gel__bands > li {
   position: absolute;
-  top: calc(var(--well) + var(--top) * var(--pitch) + (var(--pitch) - var(--band)) / 2);
+  top: calc(var(--inset) + var(--top) * var(--pitch) + (var(--pitch) - var(--band)) / 2);
   right: 14%;
   left: 14%;
   margin: 0;

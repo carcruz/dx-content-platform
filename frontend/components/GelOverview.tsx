@@ -115,7 +115,6 @@ export function GelOverview({ overview }: { overview: Overview }) {
                   </Link>
                 </h3>
                 <div className="kh-gel__track">
-                  <span className="kh-gel__well" aria-hidden="true" />
                   {lane.bands.length > 0 && (
                     <ul className="kh-gel__bands" aria-label={`${lane.category.name} items`}>
                       {lane.bands.map((band) => {

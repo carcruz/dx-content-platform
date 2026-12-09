@@ -69,7 +69,7 @@ chart: each category is a lane, each item a band at the month it was published (
 top), with a month ladder on the left. It answers the questions a first-time visitor has
 before they know what to search for: what kinds of content are here, how much, and how recent.
 It is the site's one bold element and its one moment of motion: on load the bands run down
-from the wells into place, once.
+from the top of their lane into place, once.
 
 | Part | How |
 |---|---|

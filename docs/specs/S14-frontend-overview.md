@@ -28,7 +28,7 @@ ladder beside it.
 - A caption names the band under the pointer or with keyboard focus.
 - *Show as a table* lists the same items (month, title, category) as links.
 - A skip link before the chart moves past it to the results.
-- On load the bands run down from the wells into place once. With *reduce motion* on,
+- On load the bands run down from the top of their lane into place once. With *reduce motion* on,
   nothing moves.
 
 ## Acceptance criteria
