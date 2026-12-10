@@ -24,8 +24,8 @@ editors create and edit it. Prometheus and Grafana watch the whole stack.
 ## The short version
 
 I built this with **spec-driven development**. Before any code, I gave every requirement in
-the brief an ID, recorded the architecture choices in a [decision log](docs/decisions.md), and split the work into specs whose
-acceptance criteria are proven by tests that carry their IDs. Then I built one verified piece
+the brief an ID, recorded the architecture choices in a [decision log](docs/decisions.md), and
+split the work into specs whose acceptance criteria are proven by tests that carry their IDs. Then I built one verified piece
 at a time; the Git history shows the order: plan, API contract, Drupal, operations, sign-in and
 editing, documentation, public demo, user experience.
 
@@ -77,7 +77,7 @@ Prometheus ◄── frontend /api/metrics, blackbox probes, cAdvisor, mysqld-ex
   Grafana ships with three provisioned dashboards.
 
 Diagrams (context, containers, where access is decided, the authenticated write flow):
-[docs/architecture.md](docs/architecture.md). Every significant choice, with its
+[docs/guide/how-it-works.md](docs/guide/how-it-works.md). Every significant choice, with its
 trade-offs: [docs/decisions.md](docs/decisions.md).
 
 ## Technology stack and prerequisites
@@ -400,13 +400,12 @@ trigger and a path in [Running it for real](docs/guide/operations.md) and the
 
 | Document | What it covers |
 |---|---|
-| [docs/index.md](docs/index.md), [docs/guide/](docs/guide) | One-page summary, and explainers per area (access control, auth, API, frontend, design and UX, observability, delivery, operations). Published as the documentation site |
+| [docs/index.md](docs/index.md), [docs/at-a-glance.md](docs/at-a-glance.md), [docs/guide/](docs/guide) | How it was built and why, a one-page summary, and explainers per area (access control, auth, API, frontend, design and UX, observability, delivery, operations). Published as the documentation site |
 | [docs/brief.md](docs/brief.md) | The assessment brief |
 | [docs/specs/README.md](docs/specs/README.md) | How the work was planned: work packages, acceptance criteria, definitions of ready and done |
 | [docs/specs/requirements.md](docs/specs/requirements.md) | Every brief requirement with an ID, mapped to the spec that delivers it |
 | [docs/specs/testing-strategy.md](docs/specs/testing-strategy.md) | Test layers and regression rules |
-| [docs/decisions.md](docs/decisions.md) | Decision log (D1–D32) |
-| [docs/architecture.md](docs/architecture.md) | Diagrams |
+| [docs/decisions.md](docs/decisions.md) | Decision log |
 | [docs/openapi.yaml](docs/openapi.yaml) | API contract |
 | [docs/versions.md](docs/versions.md) | Pinned versions |
 | [docs/screenshots/](docs/screenshots) | Listing, detail, user-experience states and the Grafana overview |
