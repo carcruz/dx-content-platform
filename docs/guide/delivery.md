@@ -78,11 +78,12 @@ flowchart LR
 A release is a pair of images in the registry. Any host with Docker runs them:
 
 ```bash
-IMAGE_TAG=v1.0.0 docker compose pull && docker compose up -d --wait && make smoke
+IMAGE_TAG=v1.2.0 docker compose pull && docker compose up -d --wait && make smoke
 ```
 
-There is no hosted environment, because the brief rules out paid cloud services. This
-documentation site is built and deployed by its own workflow (`docs.yml`). Images, Compose and
-what changes for production: [Running it for real](operations.md).
+The public demo runs exactly this on one small server, through `deploy/demo.sh`
+([The public demo](operations.md#the-public-demo)). This documentation site is built and
+deployed by its own workflow (`docs.yml`). Images, Compose and what changes for production:
+[Running it for real](operations.md).
 
 Spec: [S12](../specs/S12-ci-cd.md).
