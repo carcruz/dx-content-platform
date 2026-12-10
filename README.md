@@ -57,11 +57,23 @@ size, with a separate image and pipeline per component so it can be split later.
 
 ## Architecture
 
-```
-Browser ──cookie──► Next.js (pages + /api/v1 BFF) ──user's OAuth token──► Drupal 11 (JSON:API) ──► MariaDB
-Other apps ──bearer token──► /api/v1                                         ▲
-CMS admin ──────────────────────────────────────────────────── /user/login ─┘
-Prometheus ◄── frontend /api/metrics, blackbox probes, cAdvisor, mysqld-exporter ──► Grafana
+```mermaid
+flowchart TB
+  browser([Browser<br/>visitor, reader, editor])
+  apps([Other apps and sites])
+  admin([CMS administrator])
+  subgraph platform [Docker Compose]
+    fe[Next.js<br/>pages + /api/v1 BFF]
+    cms[Drupal 11, headless<br/>content, roles, node grants]
+    db[(MariaDB 11.4)]
+    mon[Prometheus + Grafana]
+  end
+  browser -->|session cookie| fe
+  apps -->|bearer token| fe
+  admin -->|admin UI| cms
+  fe -->|JSON:API with the user's token| cms
+  cms --> db
+  mon -.->|metrics and probes| fe
 ```
 
 - **Drupal 11 (headless):** content model, taxonomy, editorial workflow, roles and
