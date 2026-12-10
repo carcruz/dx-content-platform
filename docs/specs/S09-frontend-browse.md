@@ -23,6 +23,11 @@ A Next.js 16.4.6 scaffold is on `main` (App Router, TypeScript strict, ESLint, P
 - Pages call the API layer **in process** (the same `lib/api` functions the route handlers use), not over HTTP to themselves.
 - Restricted items opened by an anonymous user: a "Sign in to view this content" page with a link to `/login?next=…` (based on the 401 from S07).
 - A badge shows "Restricted" for readers and editors, and "Draft" for editors.
+- Category chips under the search box filter in one click and keep `q`. An *All* chip comes
+  first and is marked `aria-current` when no category is chosen. The chosen chip shows a ✕
+  and links to the same search without the category, so a second click turns the filter
+  off; screen readers hear "{Category}, selected. Remove filter". Other chips switch the
+  filter to their category.
 
 ## Visual Framework
 VF 2.x CSS and components from npm (`@visual-framework/vf-*`, pinned). Global header and footer, `vf-card`, `vf-form`, `vf-pagination`, `vf-badge`. Fonts are self-hosted (no runtime CDN), so the stack runs offline.
@@ -50,6 +55,7 @@ Multi-stage: `deps` (`npm ci`), `build` (`next build`, standalone output), `runt
 - **AC-S09-09** axe reports no serious or critical violations on the listing, the empty state, the detail page and the 404 page.
 - **AC-S09-10** The final image is under 250 MB, runs as non-root, and passes hadolint.
 - **AC-S09-11** With the CMS down, the listing renders the error page (no stack trace) with HTTP 503.
+- **AC-S09-12** The category chips can be turned off where they are: *All* is current when no category is chosen, and the chosen chip, named "selected. Remove filter" with a visible ✕, leads to the same search without the category.
 
 ## Tasks
 - [x] Next.js scaffold (App Router, TypeScript strict, ESLint, Prettier).
