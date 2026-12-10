@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Architecture</title>
+  <desc id="d">Browsers and other apps call the Next.js frontend, which calls headless Drupal over JSON:API with the user's own token. Drupal stores content in MariaDB. The CMS administrator uses the Drupal admin UI. Prometheus and Grafana collect metrics and probes. All services run in Docker Compose.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#444"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #222; }
+    .box { fill: #fff; stroke: #444; stroke-width: 1.5; }
+    .actor { fill: #f3f4f6; stroke: #444; stroke-width: 1.5; }
+    .name { font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12.5px; fill: #555; text-anchor: middle; }
+    .label { font-size: 12.5px; fill: #333; }
+    .line { stroke: #444; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <rect width="760" height="450" fill="#fff"/>
+
+  <rect class="actor" x="30" y="20" width="210" height="54" rx="27"/>
+  <text class="name" x="135" y="43">Browser</text>
+  <text class="sub" x="135" y="61">visitor, reader, editor</text>
+  <rect class="actor" x="275" y="20" width="210" height="54" rx="27"/>
+  <text class="name" x="380" y="52">Other apps and sites</text>
+  <rect class="actor" x="520" y="20" width="210" height="54" rx="27"/>
+  <text class="name" x="625" y="52">CMS administrator</text>
+
+  <rect x="15" y="160" width="730" height="275" rx="6" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text class="label" x="30" y="182" font-weight="600">Docker Compose</text>
+
+  <rect class="box" x="80" y="210" width="250" height="64" rx="4"/>
+  <text class="name" x="205" y="237">Next.js</text>
+  <text class="sub" x="205" y="256">pages and the /api/v1 BFF</text>
+  <rect class="box" x="450" y="210" width="250" height="64" rx="4"/>
+  <text class="name" x="575" y="237">Drupal 11, headless</text>
+  <text class="sub" x="575" y="256">content, roles, node grants</text>
+  <rect class="box" x="450" y="350" width="250" height="56" rx="4"/>
+  <text class="name" x="575" y="383">MariaDB 11.4</text>
+  <rect class="box" x="80" y="350" width="250" height="56" rx="4"/>
+  <text class="name" x="205" y="383">Prometheus + Grafana</text>
+
+  <path class="line" d="M135 74L175 208"/>
+  <text class="label" x="140" y="122" text-anchor="end">session cookie</text>
+  <path class="line" d="M380 74L240 208"/>
+  <text class="label" x="346" y="122">bearer token</text>
+  <path class="line" d="M625 74L595 208"/>
+  <text class="label" x="626" y="122">admin UI</text>
+  <path class="line" d="M330 242L448 242"/>
+  <text class="label" x="389" y="232" text-anchor="middle">JSON:API</text>
+  <text class="label" x="389" y="262" text-anchor="middle">user's token</text>
+  <path class="line" d="M575 274L575 348"/>
+  <path class="line" d="M205 350L205 276" stroke-dasharray="5 4"/>
+  <text class="label" x="215" y="318">metrics and probes</text>
+</svg>

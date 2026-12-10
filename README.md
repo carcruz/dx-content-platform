@@ -57,24 +57,7 @@ size, with a separate image and pipeline per component so it can be split later.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-  browser([Browser<br/>visitor, reader, editor])
-  apps([Other apps and sites])
-  admin([CMS administrator])
-  subgraph platform [Docker Compose]
-    fe[Next.js<br/>pages + /api/v1 BFF]
-    cms[Drupal 11, headless<br/>content, roles, node grants]
-    db[(MariaDB 11.4)]
-    mon[Prometheus + Grafana]
-  end
-  browser -->|session cookie| fe
-  apps -->|bearer token| fe
-  admin -->|admin UI| cms
-  fe -->|JSON:API with the user's token| cms
-  cms --> db
-  mon -.->|metrics and probes| fe
-```
+![Architecture: browsers and other apps call Next.js, which calls headless Drupal with the user's own token; Drupal stores content in MariaDB; Prometheus and Grafana monitor the stack; all of it runs in Docker Compose](docs/images/architecture.svg)
 
 - **Drupal 11 (headless):** content model, taxonomy, editorial workflow, roles and
   OAuth, all as exported config. A custom module, `knowledge_access`, writes node access
