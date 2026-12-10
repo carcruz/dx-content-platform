@@ -3,7 +3,7 @@
 Every requirement in `docs/brief.md` has an ID here. The **Spec** column says which work package delivers it. The acceptance criteria (ACs) in that spec prove it.
 Priority: **M** = must (brief requirement), **S** = should (strongly implied, or our own standard), **C** = could (stretch).
 
-## CMS (brief §6.1)
+## CMS (brief section 6.1)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-CMS-09 | At least 20 sample items covering different categories and access levels | M | S04 |
 | R-CMS-10 | Supports multiple websites and apps consuming content through APIs | M | S07, S06 |
 
-## Frontend (brief §6.2)
+## Frontend (brief section 6.2)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-FE-15 | Uses the EMBL-EBI Visual Framework | S | S09 |
 | R-FE-16 | Accessible (we target WCAG 2.2 AA) | M | S09, S10 |
 
-## Authentication and authorisation (brief §6.2)
+## Authentication and authorisation (brief section 6.2)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-AUTH-02 | CMS administrator access managed separately | M | S04 |
 | R-AUTH-03 | Access control enforced on the server, never only in the frontend | M | S05, S08 |
 
-## API (brief §6.3)
+## API (brief section 6.3)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-API-12 | API documentation | M | S07, S13 |
 | R-API-13 | Versioning considered | M | S07 |
 
-## Docker and Compose (brief §7)
+## Docker and Compose (brief section 7)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -83,14 +83,14 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-CMP-03 | Clone, `cp .env.example .env`, `docker compose up --build -d` works | M | S01, S12 |
 | R-CMP-04 | No paid cloud, no undocumented manual steps | M | S01, S13 |
 
-## CI/CD (brief §8)
+## CI/CD (brief section 8)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
 | R-CI-01 | GitHub Actions pipeline: build, test, deploy (push to registry) | M | S12 |
 | R-CI-02 | GitLab CI pipeline: build, test, deploy (push to registry) | Dropped (D9) | – |
 
-## Monitoring, logging, troubleshooting (brief §2, §7.3)
+## Monitoring, logging, troubleshooting (brief sections 2 and 7.3)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-OBS-05 | Alert rules for service down, error rate and probe failure | S | S11 |
 | R-OBS-06 | Logs searchable in Grafana (Loki) | C | S11 |
 
-## Quality (brief §2, §5)
+## Quality (brief sections 2 and 5)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|
@@ -110,7 +110,7 @@ Priority: **M** = must (brief requirement), **S** = should (strongly implied, or
 | R-QA-03 | Accessibility checked automatically (axe) | S | testing-strategy |
 | R-QA-04 | Visual regression snapshots of key pages | C | testing-strategy |
 
-## Documentation (brief §5, §9)
+## Documentation (brief sections 5 and 9)
 
 | ID | Requirement | Pri | Spec |
 |---|---|---|---|

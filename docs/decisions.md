@@ -315,7 +315,7 @@ simple_oauth 6 removed the password grant (D5), and tokens get roles only from s
 
 ### D9: CI on GitHub Actions only
 
-**Context:** §8 of the brief asks for a pipeline on GitHub Actions *and* GitLab CI/CD; its stack table says "GitHub Actions or GitLab CI/CD". The repository is hosted on GitHub; there is no GitLab project or runner.
+**Context:** Section 8 of the brief asks for a pipeline on GitHub Actions *and* GitLab CI/CD; its stack table says "GitHub Actions or GitLab CI/CD". The repository is hosted on GitHub; there is no GitLab project or runner.
 
 **Decision:** Deliberately meet only half of that requirement. One pipeline, on GitHub Actions: lint, unit, build, Trivy scan, full-stack tests, push to GHCR. An earlier parallel GitLab pipeline was removed because it could never run here, so it was unverified code.
 

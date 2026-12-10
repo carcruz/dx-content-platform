@@ -7,7 +7,7 @@ to more channels and sites, and what is deliberately left for later.
 
 Two custom images, `cms` and `frontend`. Everything else runs pinned upstream images.
 
-| Brief §7.1 asks for | `cms` (Drupal) | `frontend` (Next.js) |
+| Brief section 7.1 asks for | `cms` (Drupal) | `frontend` (Next.js) |
 |---|---|---|
 | Multi-stage build | `ext-build` compiles PHP extensions, `vendor` installs locked Composer packages, `runtime` gets neither compilers nor Composer | `deps` installs, `build` makes the standalone output, `runtime` is plain Alpine with only the Node.js binary |
 | Size | about 1.2 GB (Debian PHP + Apache, Drupal core and contrib) | about 240 MB (AC-S09-10 sets a 250 MB limit) |

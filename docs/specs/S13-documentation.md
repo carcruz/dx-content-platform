@@ -8,7 +8,7 @@ A reviewer can clone, run, log in, explore and understand every decision without
 ## Owns
 `README.md`, `docs/architecture.md` (Mermaid diagrams), `docs/decisions.md` (final pass), the `/api-docs` page in the frontend (server-rendered from the OpenAPI document, no CDN; see D31)
 
-## README outline (brief §9 is covered by sections 1–10)
+## README outline (brief section 9 is covered by sections 1–10)
 1. Overview and features: what it does, with screenshots.
 2. Architecture: a diagram and one paragraph per component; links to `docs/architecture.md` and `docs/decisions.md`.
 3. Technology stack and prerequisites: versions from `docs/versions.md`; Docker ≥ X, 8 GB RAM.
