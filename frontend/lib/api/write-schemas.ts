@@ -2,6 +2,10 @@
 // the BFF run the same rules, and Drupal validates again on save. Client-safe: zod only.
 import { z } from 'zod';
 
+// No `new Function` code generation (D38): the pages' Content-Security-Policy has no
+// 'unsafe-eval', and zod's probe for it would be reported as a violation in the browser.
+z.config({ jitless: true });
+
 const text = (missing: string, max: number) =>
   z.string({ error: missing }).trim().min(1, missing).max(max, `Must be at most ${max} characters`);
 
