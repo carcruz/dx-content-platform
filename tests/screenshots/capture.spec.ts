@@ -43,12 +43,12 @@ const SHOTS: Shot[] = [
     path: `/knowledge/${publicItem.uuid}`,
     fullPage: true,
   },
-  { file: 'ux-overview.png', role: 'anonymous', path: '/', element: '.kh-gel-section' },
+  { file: 'ux-overview.png', role: 'anonymous', path: '/', element: '.kh-overview' },
   {
     file: 'ux-overview-reader.png',
     role: 'reader',
     path: '/',
-    element: '.kh-gel-section',
+    element: '.kh-overview',
     prepare: hideTips('reader'),
   },
   {

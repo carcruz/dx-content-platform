@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { RememberListing } from '@/components/BackToResults';
 import { EmptyState } from '@/components/EmptyState';
-import { GelOverview } from '@/components/GelOverview';
+import { CategoryOverview } from '@/components/CategoryOverview';
 import { KnowledgeCard } from '@/components/KnowledgeCard';
 import { listingHref, parseListingParams } from '@/components/listing-url';
 import { Pagination } from '@/components/Pagination';
@@ -40,7 +40,7 @@ export default async function ListingPage({
   // Editors get their tips on the dashboard, where their work starts.
   const tipsRole = !user ? 'visitor' : user.roles.includes('editor') ? null : 'reader';
 
-  // The overview (S14) is for arriving visitors: only on the unfiltered first page.
+  // The overview (S16) is for arriving visitors: only on the unfiltered first page.
   const showOverview = !state.q && !state.category && state.page === 1;
   const categoriesPromise = listCategories();
   const [categories, result, overview] = await Promise.all([
@@ -98,7 +98,7 @@ export default async function ListingPage({
         </div>
       </section>
 
-      {overview && <GelOverview overview={overview} />}
+      {overview && <CategoryOverview overview={overview} />}
 
       <section id="results" className="kh-container kh-results" aria-labelledby="results-title">
         <h2 id="results-title" className="vf-u-sr-only">

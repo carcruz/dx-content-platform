@@ -1,50 +1,55 @@
-// The home-page overview (spec S14, decision D37): every item the current user can read,
-// laid out as gel lanes (one per category) with bands at each item's publish month.
-// Built only from what listKnowledge returned for this user, so it can never show or count
-// an item the API withheld (signed-in-only items for visitors, drafts for everyone).
-import type { Auth, KnowledgeSummary, Term } from '@/lib/api/types';
+// The home-page overview (spec S16, decision D40): one row per category with its count, its
+// activity over the last 12 months and its newest item. Every number is what listKnowledge
+// returned for this user, so it can never count an item the API withheld (signed-in-only
+// items for visitors, drafts for everyone). Its size does not depend on how many items exist.
+import type { Auth, KnowledgeList, KnowledgeSummary, Term } from '@/lib/api/types';
 import { listKnowledge } from '@/lib/content';
 
-/** Pages of 50 read for the overview; past this the overview says it shows the newest. */
-export const OVERVIEW_MAX_PAGES = 4;
+/** Months in the activity strip, ending with the current month. */
+export const OVERVIEW_MONTHS = 12;
+/** Pages of 50 read for the strip; past this the summary says the months are incomplete. */
+export const OVERVIEW_MAX_PAGES = 10;
 const PAGE_SIZE = 50;
-/** Beyond this many months the rows become quarters, so the chart stays readable. */
-const MAX_MONTH_ROWS = 24;
+/** The most items the strip reads: the summary names it when the window holds more. */
+export const OVERVIEW_MAX_ITEMS = OVERVIEW_MAX_PAGES * PAGE_SIZE;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-export interface OverviewRow {
-  /** Sortable key, "2026-03" or "2026-Q1". */
+export interface OverviewMonth {
+  /** Sortable key, "2026-03". */
   key: string;
-  /** Short label for the ladder, "Mar 26" or "Q1 26". */
+  /** Short label, "Mar 26". */
   short: string;
-  /** Full label for names and the table, "March 2026" or "January to March 2026". */
+  /** Full label, "March 2026". */
   long: string;
 }
 
-export interface OverviewBand {
-  item: KnowledgeSummary;
-  /** Index into rows (0 = newest, the top of the gel). */
-  row: number;
-  /** Position among the bands sharing this lane and row (0-based), and how many share it. */
-  slot: number;
-  slots: number;
+export interface CategoryCount {
+  total: number;
+  restricted: number;
+  newest: KnowledgeSummary | null;
 }
 
-export interface OverviewLane {
+export interface CategoryStat extends CategoryCount {
   category: Term;
-  bands: OverviewBand[];
+  /** Items per month, oldest month first, one entry per OverviewMonth. */
+  months: number[];
+  /** Items in the 12-month window (the sum of months). */
+  inWindow: number;
 }
 
 export interface Overview {
-  /** Newest first: row 0 is the top of the gel. */
-  rows: OverviewRow[];
-  lanes: OverviewLane[];
-  /** Every item drawn, newest first (the table equivalent). */
-  items: OverviewBand[];
-  unit: 'month' | 'quarter';
+  categories: CategoryStat[];
+  /** Oldest first, the current month last. */
+  months: OverviewMonth[];
   total: number;
   restricted: number;
-  /** True when the API had more items than the overview read. */
-  truncated: boolean;
+  newest: KnowledgeSummary | null;
+  lastThirtyDays: number;
+  /** Largest category count and largest month cell: the shared scales of the bars. */
+  maxCount: number;
+  maxMonth: number;
+  /** False when the window held more items than the overview read. */
+  monthsComplete: boolean;
 }
 
 const MONTHS = [
@@ -62,110 +67,128 @@ const MONTHS = [
   'December',
 ];
 
-/** Year and 0-based month of an ISO date, in UTC (as FormattedDate shows it). */
-function yearMonth(iso: string): { y: number; m: number } {
-  const d = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
-  return { y: d.getUTCFullYear(), m: d.getUTCMonth() };
-}
-
 const pad = (n: number) => String(n).padStart(2, '0');
-const yy = (y: number) => pad(y % 100);
+const toDate = (iso: string) => new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
+/** Months since year 0 (UTC), so months can be counted by subtraction. */
+const monthIndex = (d: Date) => d.getUTCFullYear() * 12 + d.getUTCMonth();
 
-function monthRow(y: number, m: number): OverviewRow {
+function month(index: number): OverviewMonth {
+  const y = Math.floor(index / 12);
+  const m = index % 12;
   return {
     key: `${y}-${pad(m + 1)}`,
-    short: `${MONTHS[m]!.slice(0, 3)} ${yy(y)}`,
+    short: `${MONTHS[m]!.slice(0, 3)} ${pad(y % 100)}`,
     long: `${MONTHS[m]} ${y}`,
   };
 }
 
-function quarterRow(y: number, q: number): OverviewRow {
+/** "2026-01-01": the first day of the window, comparable with publishedAt as a string. */
+export function windowStart(now: Date): string {
+  return `${month(monthIndex(now) - OVERVIEW_MONTHS + 1).key}-01`;
+}
+
+export interface OverviewInput {
+  categories: Term[];
+  counts: Map<string, CategoryCount>;
+  /** Published items the user can read, newest first, covering the window if complete. */
+  recent: KnowledgeSummary[];
+  total: number;
+  monthsComplete: boolean;
+  now: Date;
+}
+
+export function buildOverview(input: OverviewInput): Overview {
+  const { categories, counts, recent, total, monthsComplete, now } = input;
+  const last = monthIndex(now);
+  const first = last - OVERVIEW_MONTHS + 1;
+  const months = Array.from({ length: OVERVIEW_MONTHS }, (_, i) => month(first + i));
+
+  const stats: CategoryStat[] = categories.map((category) => ({
+    category,
+    ...(counts.get(category.id) ?? { total: 0, restricted: 0, newest: null }),
+    months: Array<number>(OVERVIEW_MONTHS).fill(0),
+    inWindow: 0,
+  }));
+  const byId = new Map(stats.map((s) => [s.category.id, s]));
+
+  let lastThirtyDays = 0;
+  for (const item of recent) {
+    const date = toDate(item.publishedAt);
+    if (date > now) continue;
+    if (now.getTime() - date.getTime() <= 30 * DAY_MS) lastThirtyDays++;
+    const stat = byId.get(item.category.id);
+    const slot = monthIndex(date) - first;
+    if (stat && slot >= 0) {
+      stat.months[slot]!++;
+      stat.inWindow++;
+    }
+  }
+
   return {
-    key: `${y}-Q${q + 1}`,
-    short: `Q${q + 1} ${yy(y)}`,
-    long: `${MONTHS[q * 3]} to ${MONTHS[q * 3 + 2]} ${y}`,
+    categories: stats,
+    months,
+    total,
+    restricted: stats.reduce((sum, s) => sum + s.restricted, 0),
+    newest: recent.find((i) => toDate(i.publishedAt) <= now) ?? recent[0] ?? null,
+    lastThirtyDays,
+    maxCount: Math.max(0, ...stats.map((s) => s.total)),
+    maxMonth: Math.max(0, ...stats.flatMap((s) => s.months)),
+    monthsComplete,
   };
 }
 
 /**
- * Lays out items (any order) into rows and lanes. Every month (or quarter) between the
- * oldest and newest item gets a row, empty or not, so distance on the gel means time.
- * Every category gets a lane, empty or not, in the order given.
+ * Asks the API, as this user, for everything the overview shows: the total, each category's
+ * count and newest item, signed-in-only counts (signed-in users only), and the newest items
+ * until the 12-month window is covered. The requests run in parallel.
  */
-export function buildOverview(
-  items: KnowledgeSummary[],
+export async function loadOverview(
+  auth: Auth,
   categories: Term[],
-  truncated = false,
-): Overview {
-  const sorted = [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-  const lanes: OverviewLane[] = categories.map((category) => ({ category, bands: [] }));
-  const empty = { rows: [], lanes, items: [], total: 0, restricted: 0, truncated };
-  if (sorted.length === 0) return { ...empty, unit: 'month' };
+  now: Date = new Date(),
+): Promise<Overview> {
+  const signedIn = auth.kind !== 'anonymous';
+  const published = { status: 'published', sort: '-publishedAt' } as const;
 
-  const newest = yearMonth(sorted[0]!.publishedAt);
-  const oldest = yearMonth(sorted[sorted.length - 1]!.publishedAt);
-  const span = (newest.y - oldest.y) * 12 + (newest.m - oldest.m) + 1;
-  const unit = span > MAX_MONTH_ROWS ? 'quarter' : 'month';
+  const perCategory = Promise.all(
+    categories.map(async (c): Promise<[string, CategoryCount]> => {
+      const [list, restricted] = await Promise.all([
+        listKnowledge({ ...published, category: c.id, page: 1, pageSize: 1 }, auth),
+        signedIn
+          ? listKnowledge(
+              { ...published, category: c.id, accessLevel: 'restricted', page: 1, pageSize: 1 },
+              auth,
+            ).then((l) => l.meta.total)
+          : 0,
+      ]);
+      return [c.id, { total: list.meta.total, restricted, newest: list.data[0] ?? null }];
+    }),
+  );
 
-  // Rows from newest down to oldest; index = distance from the newest period.
-  const rows: OverviewRow[] = [];
-  const rowOf = (iso: string): number => {
-    const { y, m } = yearMonth(iso);
-    return unit === 'month'
-      ? (newest.y - y) * 12 + (newest.m - m)
-      : (newest.y - y) * 4 + (Math.floor(newest.m / 3) - Math.floor(m / 3));
-  };
-  const rowCount = rowOf(sorted[sorted.length - 1]!.publishedAt) + 1;
-  for (let i = 0; i < rowCount; i++) {
-    if (unit === 'month') {
-      const n = newest.y * 12 + newest.m - i;
-      rows.push(monthRow(Math.floor(n / 12), n % 12));
-    } else {
-      const n = newest.y * 4 + Math.floor(newest.m / 3) - i;
-      rows.push(quarterRow(Math.floor(n / 4), n % 4));
+  const readRecent = async () => {
+    const start = windowStart(now);
+    const recent: KnowledgeSummary[] = [];
+    let list: KnowledgeList;
+    let page = 1;
+    for (;;) {
+      list = await listKnowledge({ ...published, page, pageSize: PAGE_SIZE }, auth);
+      recent.push(...list.data);
+      const oldest = list.data.at(-1);
+      const more =
+        page < list.meta.totalPages && oldest !== undefined && oldest.publishedAt >= start;
+      if (!more) return { recent, total: list.meta.total, complete: true };
+      if (page >= OVERVIEW_MAX_PAGES) return { recent, total: list.meta.total, complete: false };
+      page++;
     }
-  }
-
-  const laneById = new Map(lanes.map((l) => [l.category.id, l]));
-  const all: OverviewBand[] = [];
-  for (const item of sorted) {
-    const band: OverviewBand = { item, row: rowOf(item.publishedAt), slot: 0, slots: 1 };
-    all.push(band);
-    // An item in a category the list does not know still appears in the table.
-    laneById.get(item.category.id)?.bands.push(band);
-  }
-  // Bands sharing a lane and row split the row between them.
-  for (const lane of lanes) {
-    const byRow = new Map<number, OverviewBand[]>();
-    for (const b of lane.bands) byRow.set(b.row, [...(byRow.get(b.row) ?? []), b]);
-    for (const group of byRow.values())
-      group.forEach((b, i) => Object.assign(b, { slot: i, slots: group.length }));
-  }
-
-  return {
-    rows,
-    lanes,
-    items: all,
-    unit,
-    total: all.length,
-    restricted: all.filter((b) => b.item.accessLevel === 'restricted').length,
-    truncated,
   };
-}
 
-/** Reads the published items this user can see, newest first, up to OVERVIEW_MAX_PAGES. */
-export async function loadOverview(auth: Auth, categories: Term[]): Promise<Overview> {
-  const items: KnowledgeSummary[] = [];
-  let page = 1;
-  let totalPages = 1;
-  do {
-    const list = await listKnowledge(
-      { status: 'published', sort: '-publishedAt', page, pageSize: PAGE_SIZE },
-      auth,
-    );
-    items.push(...list.data);
-    totalPages = list.meta.totalPages;
-    page++;
-  } while (page <= totalPages && page <= OVERVIEW_MAX_PAGES);
-  return buildOverview(items, categories, totalPages > OVERVIEW_MAX_PAGES);
+  const [entries, { recent, total, complete }] = await Promise.all([perCategory, readRecent()]);
+  return buildOverview({
+    categories,
+    counts: new Map(entries),
+    recent,
+    total,
+    monthsComplete: complete,
+    now,
+  });
 }

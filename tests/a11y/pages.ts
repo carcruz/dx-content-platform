@@ -38,15 +38,6 @@ export const PAGES: PageCase[] = [
   // Visitor
   { role: 'anonymous', name: 'Home with welcome tips and overview', path: '/', keyboard: true },
   { role: 'anonymous', name: 'Home, tips hidden', path: '/', prepare: hideTips },
-  {
-    role: 'anonymous',
-    name: 'Home, overview as a table',
-    path: '/',
-    prepare: async (page) => {
-      await page.getByText('Show the overview as a table').click();
-      await page.getByRole('table').waitFor();
-    },
-  },
   { role: 'anonymous', name: 'Search results', path: `/?q=${keyword}` },
   {
     role: 'anonymous',
