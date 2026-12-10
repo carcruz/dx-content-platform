@@ -243,40 +243,6 @@ The full contract is [docs/openapi.yaml](docs/openapi.yaml), also served at
 | GET | `/categories`, `/tags` | anyone | Taxonomy terms |
 | POST | `/auth/login`, `/auth/logout`; GET `/auth/me` | browsers | Cookie session |
 
-**Examples** (copy and paste against the running stack):
-
-```bash
-API=http://localhost:3000/api/v1
-
-# Search anonymously
-curl -s "$API/knowledge?q=genome&pageSize=5" | jq '.meta, [.data[].title]'
-
-# A restricted item is 401 anonymously...
-curl -s -o /dev/null -w '%{http_code}\n' $API/knowledge/4079f8b3-2c8d-58f2-8c57-1ae6ffdae0e2
-
-# ...and 200 for a signed-in reader (browser-style cookie session; Origin is required)
-curl -s -c /tmp/kh.jar -H 'Origin: http://localhost:3000' -H 'Content-Type: application/json' \
-  -d '{"username":"reader","password":"reader-local-only"}' $API/auth/login
-curl -s -b /tmp/kh.jar $API/knowledge/4079f8b3-2c8d-58f2-8c57-1ae6ffdae0e2 | jq '.data.title'
-
-# Another channel: get a token from the CMS with its own OAuth client, then call /api/v1
-TOKEN=$(curl -s -d grant_type=password -d client_id=other-channel -d client_secret=other-secret-local-only \
-  -d username=editor -d password=editor-local-only http://localhost:8080/oauth/token | jq -r .access_token)
-curl -s -H "Authorization: Bearer $TOKEN" "$API/knowledge?status=any&pageSize=1" | jq '.meta.total'
-
-# Create a draft as the editor
-CATEGORY=$(curl -s $API/categories | jq -r '.data[0].id')
-curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d "{
-  \"title\": \"My first item\", \"summary\": \"Short summary\", \"body\": \"<p>Body</p>\",
-  \"categoryId\": \"$CATEGORY\", \"contentOwner\": \"Docs Team\", \"publishedAt\": \"2026-12-10\",
-  \"accessLevel\": \"public\", \"status\": \"draft\" }" $API/knowledge | jq '.data.id'
-
-# Errors always have one shape
-curl -s "$API/knowledge?pageSize=99" | jq
-# {"error":{"status":400,"code":"bad_request","message":"Invalid query parameters",
-#   "details":[{"field":"pageSize","message":"Must be at most 50"}]}}
-```
-
 **Status codes:** 400 bad request, 401 not signed in or wrong credentials, 403 not allowed
 (including a foreign `Origin` on cookie writes, and admins on the frontend), 404 not found
 (drafts are 404 to non-editors), 413 file too large, 415 wrong type, 422 validation failed
