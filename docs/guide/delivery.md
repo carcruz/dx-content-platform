@@ -69,7 +69,7 @@ flowchart LR
 A release is a pair of images in the registry. Any host with Docker runs them:
 
 ```bash
-IMAGE_TAG=v1.2.0 docker compose pull && docker compose up -d --wait && make smoke
+IMAGE_TAG=v1.4.0 docker compose pull && docker compose up -d --wait && make smoke
 ```
 
 The public demo runs exactly this on one small server, through `deploy/demo.sh`
