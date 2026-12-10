@@ -19,7 +19,7 @@ accessibility is built in and checked.
 
 | User | Goal | Journey |
 |---|---|---|
-| **Visitor** (anonymous) | Find and read public content | Home → the overview (a category name opens its listing, a newest title opens the item), or search, or one click on a category under the search box → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
+| **Visitor** (anonymous) | Find and read public content | Home → the overview (a category name opens its listing, a newest title opens the item), or search, or one click on a category chip under the search box (a second click, or *All*, turns it off) → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
 | **Reader** (signed in) | Also read restricted content | Restricted item → "Sign in to view this content" → sign in → back to the item |
 | **Editor** | Publish and maintain content | Sign in → *Manage content* (filter by status, search) → create or edit → *Save draft* or *Publish* → item with a confirmation saying who can read it, and links back to *Manage content*, *Edit again* or *Create another item* |
 | **Administrator** | Configure the CMS | Works in Drupal's admin UI. The frontend refuses admin sign-ins and points to the CMS |
