@@ -43,6 +43,16 @@ access-matrix tests.
 | **API (RED)** | Rate, errors and p50/p95/p99 per route; Drupal upstream latency and failures; auth events; content writes |
 | **Containers + MariaDB** | CPU, memory, network and restarts per service; MariaDB health; Node.js event loop and heap |
 
+These screenshots come from the public demo, which you can open read-only at
+[grafana.3-222-86-86.sslip.io](https://grafana.3-222-86-86.sslip.io). The dip in the probe charts near 10:00 is a
+deploy restarting the CMS and frontend.
+
+![Platform overview: every service up, no firing alerts or restarts, all five user-path probes passing, the access guard answering 401, and probe latency over six hours](../screenshots/grafana-overview.png)
+
+![API (RED): requests per second, 5xx ratio and p50/p95/p99 latency per route, with rate by route and responses by status code over six hours](../screenshots/grafana-api.png)
+
+![Containers + MariaDB: uptime, restarts, CPU and memory per service, with CPU, memory and network over six hours](../screenshots/grafana-containers.png)
+
 ## Alerts
 
 [`monitoring/prometheus/rules/platform.yml`](../../monitoring/prometheus/rules/platform.yml),
