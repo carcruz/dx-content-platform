@@ -408,8 +408,12 @@ html .vf-body.kh-body {
   background: rgb(255 255 255 / 0.15);
 }
 
+/* :visited too: the base rule above sets white text on visited links, which would
+   otherwise win over these and leave white text on the white chip. */
 .kh-quick-cats__link[aria-current='page'],
-.kh-quick-cats__link--chosen {
+.kh-quick-cats__link[aria-current='page']:visited,
+.kh-quick-cats__link--chosen,
+.kh-quick-cats__link--chosen:visited {
   background: #fff;
   color: var(--kh-green-darkest);
   font-weight: 600;
