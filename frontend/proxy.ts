@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { resolveSession } from '@/lib/auth/current';
 import { SESSION_COOKIE } from '@/lib/auth/session';
+import { cmsPublicUrl } from '@/lib/api/config';
 import { checkReadiness } from '@/lib/health';
+import { contentSecurityPolicy, newNonce } from '@/lib/security-headers';
 
 // Runs before rendering (Next.js 16 Proxy, Node.js runtime).
 //
@@ -65,7 +67,36 @@ function withSessionCookie(header: string | null, value: string | null): string 
 // page being rendered (the forwarded Cookie header). An unusable session is cleared.
 // Then /editor/* needs a session: anonymous visitors go to /login?next=… (the role
 // check, 403 for readers, is in the editor pages themselves).
+// D38: every page gets a Content-Security-Policy with a fresh nonce. Next.js reads the
+// nonce from the request's CSP header and puts it on the scripts it renders.
+function pagePolicy(): string {
+  return contentSecurityPolicy({
+    nonce: newNonce(),
+    cmsPublicUrl: cmsPublicUrl(),
+    dev: process.env.NODE_ENV === 'development',
+    https: (process.env.FRONTEND_PUBLIC_URL ?? '').startsWith('https:'),
+  });
+}
+
+/** Continue to the page, with the CSP on the request (for the nonce) and the response. */
+function next(request: NextRequest, csp: string, cookieHeader?: string): NextResponse {
+  const headers = new Headers(request.headers);
+  headers.set('content-security-policy', csp);
+  if (cookieHeader !== undefined) headers.set('cookie', cookieHeader);
+  const res = NextResponse.next({ request: { headers } });
+  res.headers.set('Content-Security-Policy', csp);
+  return res;
+}
+
+/** The pages that depend on the session and the CMS (S06, S09, S10). */
+const CONTENT_PAGE = /^\/(?:$|knowledge(?:\/|$)|editor(?:\/|$)|login$)/;
+
 export async function proxy(request: NextRequest) {
+  const csp = pagePolicy();
+  const { pathname, search } = request.nextUrl;
+  // Other pages (/api-docs, /unavailable, not found) only need the policy.
+  if (!CONTENT_PAGE.test(pathname)) return next(request, csp);
+
   const cookie = request.cookies.get(SESSION_COOKIE)?.value;
   let resolved: Awaited<ReturnType<typeof resolveSession>> = { session: null, invalid: false };
   try {
@@ -75,7 +106,6 @@ export async function proxy(request: NextRequest) {
     resolved = { session: null, invalid: false };
   }
 
-  const { pathname, search } = request.nextUrl;
   if (pathname.startsWith('/editor') && !resolved.session) {
     const login = new URL('/login', request.url);
     login.searchParams.set('next', `${pathname}${search}`);
@@ -91,20 +121,24 @@ export async function proxy(request: NextRequest) {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'no-store',
         'Retry-After': '30',
+        'Content-Security-Policy': csp,
       },
     });
   }
 
-  if (!resolved.setCookie) return NextResponse.next();
-  const headers = new Headers(request.headers);
-  headers.set('cookie', withSessionCookie(request.headers.get('cookie'), resolved.sealed ?? null));
-  const res = NextResponse.next({ request: { headers } });
+  if (!resolved.setCookie) return next(request, csp);
+  const res = next(
+    request,
+    csp,
+    withSessionCookie(request.headers.get('cookie'), resolved.sealed ?? null),
+  );
   res.headers.append('Set-Cookie', resolved.setCookie);
   return res;
 }
 
 export const config = {
-  // Pages only: API routes resolve the session and report their own 503 (S07);
-  // health stays independent.
-  matcher: ['/', '/knowledge/:path*', '/editor/:path*', '/login'],
+  // Pages only: API routes resolve the session and report their own 503 (S07), health
+  // stays independent, and static files and /tips (a form post that redirects) need no
+  // policy.
+  matcher: ['/((?!api/|_next/static|_next/image|icon.svg|favicon.ico|tips).*)'],
 };
