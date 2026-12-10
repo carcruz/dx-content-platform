@@ -14,10 +14,10 @@ every install is identical and changes go through review like code.
 | Featured image | `field_featured_image` | image, `public://` | no | JPEG/PNG/WebP, 5 MB, alt text required |
 | Category | `field_category` | term reference | yes | Research, News, Events, Policy, Guidance, Reports |
 | Tags | `field_tags` | term references | no | free tagging, created on save |
-| Content owner | `field_content_owner` | text | yes | a team or a person ([D13](../decisions.md#d13--content-owner-as-a-text-field-accepted)); the node author is still kept for audit |
+| Content owner | `field_content_owner` | text | yes | a team or a person ([D13](../decisions.md#d13)); the node author is still kept for audit |
 | Published date | `field_published_date` | date | yes | editorial date |
 | Last updated | `changed` | automatic | | |
-| Supporting document | `field_supporting_document` | file, **`private://`** | no | PDF, 10 MB ([D14](../decisions.md#d14--private-supporting-documents-public-images-accepted)) |
+| Supporting document | `field_supporting_document` | file, **`private://`** | no | PDF, 10 MB ([D14](../decisions.md#d14)) |
 | Access level | `field_access_level` | `public` / `restricted` | yes | default `public` |
 | Publication status | `moderation_state` | workflow | yes | `draft` / `published` |
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 
 Draft is a *default-revision* state, so unpublishing hides an item **immediately**. The
 trade-off: an editor can't stage a draft behind a live version. A third state restores that
-later without changing the API ([D22](../decisions.md#d22--two-state-workflow-draft-is-a-default-revision-state-accepted)).
+later without changing the API ([D22](../decisions.md#d22)).
 
 ## Roles
 
@@ -54,8 +54,8 @@ later without changing the API ([D22](../decisions.md#d22--two-state-workflow-dr
 | Module | Why it exists |
 |---|---|
 | `knowledge_access` | Node grants from Access level and publication state. See [Access control](access-control.md) |
-| `knowledge_hub` | Disables every JSON:API resource except the five the platform needs ([D25](../decisions.md#d25--writable-but-trimmed-jsonapi-accepted)). Applies an OAuth client's default scopes when a token request names none ([D24](../decisions.md#d24--password-grant-via-simple_oauth_password_grant-with-consumer-default-scopes-accepted)) |
-| `platform_health` | `/health` as JSON. A small file included from `settings.php` answers 503 before Drupal boots if the database is unreachable ([D26](../decisions.md#d26--health-check-that-answers-before-drupal-boots-accepted)) |
+| `knowledge_hub` | Disables every JSON:API resource except the five the platform needs ([D25](../decisions.md#d25)). Applies an OAuth client's default scopes when a token request names none ([D24](../decisions.md#d24)) |
+| `platform_health` | `/health` as JSON. A small file included from `settings.php` answers 503 before Drupal boots if the database is unreachable ([D26](../decisions.md#d26)) |
 
 ## Install, upgrade and seed
 
@@ -80,7 +80,7 @@ commit them.
 
 ## The image
 
-One `php:8.3-apache` based image ([D10](../decisions.md#d10--drupal-served-by-a-single-phpapache-image-accepted)).
+One `php:8.3-apache` based image ([D10](../decisions.md#d10)).
 It is built in stages: Composer runs in a build stage that matches the runtime's PHP
 extensions, the runtime stage has no compilers, and a separate `dev` target carries phpcs and
 PHPUnit. Apache logs to stdout and includes each request's `X-Request-Id`.

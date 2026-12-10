@@ -1,8 +1,8 @@
 # How it works
 
 This page shows the parts of the system, then follows a request through them and explains
-where each responsibility lives. The decisions behind every box are in the
-[decision log](../decisions.md); the API contract is [openapi.yaml](../openapi.yaml).
+where each responsibility lives. The decisions behind every box are in
+[Architecture decisions](../decisions.md); the API contract is [openapi.yaml](../openapi.yaml).
 
 ## Context
 

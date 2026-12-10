@@ -124,7 +124,7 @@ export default defineConfig({
           text: 'Reference',
           items: [
             { text: 'Setup (README)', link: '/readme' },
-            { text: 'Decision log', link: '/decisions' },
+            { text: 'Architecture decisions', link: '/decisions' },
             { text: 'Pinned versions', link: '/versions' },
             { text: 'Assessment brief', link: '/brief' },
           ],

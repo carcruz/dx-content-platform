@@ -1,7 +1,7 @@
 # Testing and CI/CD
 
 Every acceptance criterion is proven by a test that carries its ID in its name
-([D16](../decisions.md#d16--spec-driven-test-first-delivery-accepted)). The method, and which
+([D16](../decisions.md#d16)). The method, and which
 criteria are not cited by a test, are in [How it was built](../how-it-was-built.md). The full
 plan for the test layers is the [testing strategy](../specs/testing-strategy.md).
 
@@ -14,7 +14,7 @@ plan for the test layers is the [testing strategy](../specs/testing-strategy.md)
 | Contract | every `/api/v1` response matches `openapi.yaml` | Vitest + ajv | `make test-integration` |
 | Integration | the access matrix (via the BFF **and** Drupal directly), auth, writes, CMS install, observability | Vitest against the live stack | `make test-integration` |
 | End-to-end | journeys for each role, with axe accessibility checks on every page | Playwright, in its pinned Docker image | `make test-e2e` |
-| Accessibility | axe on every page and state, per role, at desktop and phone width; keyboard checks (skip link, visible focus, no trap, reduced motion). Report in the run summary ([D36](../decisions.md#d36--a-dedicated-accessibility-suite-with-its-own-ci-step-and-a-published-report-accepted)) | Playwright + axe-core, in the same image | `make test-a11y` |
+| Accessibility | axe on every page and state, per role, at desktop and phone width; keyboard checks (skip link, visible focus, no trap, reduced motion). Report in the run summary ([D36](../decisions.md#d36)) | Playwright + axe-core, in the same image | `make test-a11y` |
 | Drupal | the grant logic in isolation; Drupal coding standards | PHPUnit kernel tests, phpcs (in the CMS dev image) | part of `make test-integration` |
 | Smoke | health, Prometheus targets, probes, dashboards | `scripts/smoke.sh` | `make smoke` |
 
@@ -44,7 +44,7 @@ flowchart LR
   check, so `ci-ok` aggregates every job into one status, which is the check to require if
   branch protection is turned on. It isn't on today: the history was built by pushing verified
   commits straight to `main`
-  ([D18](../decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted)).
+  ([D18](../decisions.md#d18)).
 - **The stack job is the reviewer's experience:** it starts from `.env.example` with empty
   volumes, exactly like `docker compose up`. Logs and Playwright traces are uploaded on failure.
 - **Publish only after the stack passes**, so an image that failed the tests is never pushed.
@@ -53,7 +53,7 @@ flowchart LR
 - **Why GitHub Actions only:** the brief asks for GitHub Actions and GitLab CI. The repository
   lives on GitHub, and a second pipeline that could never run here would be unverified code.
   Porting to GitLab CI is mechanical
-  ([D9](../decisions.md#d9--ci-on-github-actions-only-accepted)).
+  ([D9](../decisions.md#d9)).
 
 ## Supply chain
 

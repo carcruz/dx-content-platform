@@ -20,12 +20,12 @@ Framework 2** (pinned `@visual-framework/*` packages). The same app serves the p
 Every page depends on who is calling and on the URL, so pages render **on the server, per
 request**. Next.js Cache Components (partial prerendering) is turned off on purpose: it sends
 a prerendered shell and commits to HTTP 200 before the page knows whether the item exists
-([D20](../decisions.md#d20--frontend-rendering-real-status-codes-over-cache-components-accepted)).
+([D20](../decisions.md#d20)).
 That gives:
 
 - a real **404** for a missing item (`notFound()` runs before streaming);
 - a real **403** for a reader on `/editor/*` (`forbidden()`, behind Next.js's experimental
-  `authInterrupts` flag, [D29](../decisions.md#d29--editor-ui-real-403-via-forbidden-session-handled-before-rendering-accepted));
+  `authInterrupts` flag, [D29](../decisions.md#d29));
 - a real **503** when the CMS is down (below).
 
 ## `proxy.ts`: before every page
@@ -46,7 +46,7 @@ things that can't happen once rendering has started:
 
 A second line of defence behind the body sanitiser: even if markup got into a page, it could
 not run script, load a plugin, post a form to another site or put the page in a frame
-([D38](../decisions.md#d38--a-nonce-based-content-security-policy-and-security-headers-set-by-nextjs-accepted),
+([D38](../decisions.md#d38),
 [S15](../specs/S15-security-headers.md)).
 
 | Header | Where | What it does |

@@ -26,7 +26,7 @@ reference.
 
 The demo runs the released images with the same Compose file as a local install, on one small
 AWS Lightsail server behind Caddy with a Let's Encrypt certificate
-([D32](decisions.md#d32--optional-public-demo-on-one-lightsail-instance-behind-caddy-accepted)).
+([D32](decisions.md#d32)).
 Only the public paths are open: the metrics endpoint, Drupal's admin login and its internal
 JSON:API all return 404, and the CMS hostname serves images only. To run it yourself:
 
@@ -49,7 +49,7 @@ flowchart LR
 1. **Requirements.** Every requirement in the [brief](brief.md) got an ID
    ([requirements catalogue](specs/requirements.md)).
 2. **Architecture and decisions.** I chose the stack and the shape of the system first, and
-   recorded each choice in the [decision log](decisions.md) with its context, the options
+   recorded each choice in [Architecture decisions](decisions.md) with its context, the options
    and the consequences.
 3. **Specs.** I split the work into packages (S01–S15). Each spec lists the paths it owns,
    what it depends on, and **acceptance criteria** written as statements a test can check
@@ -67,7 +67,7 @@ this in detail.
 
 ## The decisions that shaped it
 
-**Drupal 11 as the CMS** ([D1](decisions.md#d1--drupal-11-as-the-headless-cms-accepted)).
+**Drupal 11 as the CMS** ([D1](decisions.md#d1)).
 Drupal is the CMS EMBL-EBI uses, and its core already has what this brief needs: JSON:API,
 Content Moderation, taxonomies, fine-grained permissions and configuration management. I had
 not built with Drupal before, so I chose an approach that keeps the risk low: the whole site
@@ -75,20 +75,20 @@ not built with Drupal before, so I chose an approach that keeps the risk low: th
 and the install is automated, so every environment is built the same way and every change is
 reviewable. Working in its ecosystem was one of the parts of this project I enjoyed most.
 
-**MariaDB as the database** ([D6](decisions.md#d6--mariadb-accepted)). It follows from
+**MariaDB as the database** ([D6](decisions.md#d6)). It follows from
 Drupal: it is the database most Drupal sites run on, so it is the best documented and best
 supported pairing.
 
 **Access control inside Drupal**
-([D3](decisions.md#d3--restricted-content-enforced-with-drupal-node-access-grants-accepted)).
+([D3](decisions.md#d3)).
 Public, signed-in-only and draft content are enforced by a small custom module using Drupal's
 node access grants. That means the rules hold wherever Drupal checks access, not only in the
 API I wrote. The frontend only shows what the server has already decided.
 
 **A backend-for-frontend in front of Drupal**
-([D2](decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted),
-[D5](decisions.md#d5--authentication-flow-accepted),
-[D27](decisions.md#d27--bff-session-aes-256-gcm-cookie-with-node-crypto-revocation-in-memory-accepted)).
+([D2](decisions.md#d2),
+[D5](decisions.md#d5),
+[D27](decisions.md#d27)).
 I wanted the CMS to be as hard to reach as possible. Browsers and other apps only talk to
 Next.js. It serves the pages and a documented, versioned API, and it keeps OAuth tokens on
 the server, inside an encrypted cookie the browser cannot read. Drupal's JSON:API stays
@@ -96,22 +96,22 @@ internal, and every call still carries the real user's token, so Drupal makes th
 access decision.
 
 **One repository**
-([D18](decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted)). All
+([D18](decisions.md#d18)). All
 services live in one repository so a reviewer clones one thing and starts everything with one
 command, and a contract change lands on both sides at once. Each component still has its own
 image and pipeline. For a larger project with separate teams, release cycles and more users, I
 would split it into several repositories; that step is cheap from here.
 
 **Built to be operated**
-([D8](decisions.md#d8--monitoring-with-prometheus--grafana-accepted),
-[D17](decisions.md#d17--synthetic-probes-as-the-runtime-safety-net-accepted),
-[D9](decisions.md#d9--ci-on-github-actions-only-accepted)). Prometheus and Grafana watch the
+([D8](decisions.md#d8),
+[D17](decisions.md#d17),
+[D9](decisions.md#d9)). Prometheus and Grafana watch the
 stack, and synthetic probes check it the way a user would, including one that asks for
 signed-in-only content anonymously every 15 seconds and raises an alert if it is not refused.
 GitHub Actions builds, scans and tests every change against the full stack before an image is
 published.
 
-The [decision log](decisions.md) has the rest, with the trade-offs and what would change for
+The [Architecture decisions](decisions.md) page has the rest, with the trade-offs and what would change for
 production.
 
 ## How it was built, stage by stage
@@ -139,6 +139,6 @@ variables.
 - [At a glance](at-a-glance.md): the architecture, who can see what, and the key trade-offs
   on one page.
 - [How it works](guide/how-it-works.md) and the other guides: each part of the system.
-- [Decision log](decisions.md): every decision with its context and consequences.
+- [Architecture decisions](decisions.md): every decision with its context and consequences.
 - [How it was built](how-it-was-built.md): the method, the specs and the role of AI.
 - [README](readme.md): setup, environment, API examples, testing and CI/CD.

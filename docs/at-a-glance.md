@@ -43,18 +43,18 @@ encrypted `HttpOnly` cookie that the browser stores but cannot read.
 
 ## Stack
 
-Why each piece was chosen is on the [Overview](index.md#the-decisions-that-shaped-it) and in
-the [decision log](decisions.md).
+Why each piece was chosen is on the [Overview](index.md#the-decisions-that-shaped-it). The
+[key decisions](decisions.md#key-decisions) table lists the main trade-offs.
 
 | Layer | Choice | Decision |
 |---|---|---|
-| CMS | Drupal 11, headless | [D1](decisions.md#d1--drupal-11-as-the-headless-cms-accepted) |
-| Access control | Custom module `knowledge_access` (node grants) | [D3](decisions.md#d3--restricted-content-enforced-with-drupal-node-access-grants-accepted) |
-| Frontend and API | Next.js 16 (App Router, TypeScript strict) | [D2](decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted) |
-| Auth | OAuth (Simple OAuth) behind the BFF, AES-256-GCM session cookie | [D5](decisions.md#d5--authentication-flow-accepted), [D27](decisions.md#d27--bff-session-aes-256-gcm-cookie-with-node-crypto-revocation-in-memory-accepted) |
-| Database | MariaDB 11.4 LTS | [D6](decisions.md#d6--mariadb-accepted) |
-| Monitoring | Prometheus, Grafana, blackbox, cAdvisor, mysqld-exporter | [D8](decisions.md#d8--monitoring-with-prometheus--grafana-accepted), [D17](decisions.md#d17--synthetic-probes-as-the-runtime-safety-net-accepted) |
-| CI/CD | GitHub Actions to GHCR | [D9](decisions.md#d9--ci-on-github-actions-only-accepted), [D18](decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted) |
+| CMS | Drupal 11, headless | [D1](decisions.md#d1) |
+| Access control | Custom module `knowledge_access` (node grants) | [D3](decisions.md#d3) |
+| Frontend and API | Next.js 16 (App Router, TypeScript strict) | [D2](decisions.md#d2) |
+| Auth | OAuth (Simple OAuth) behind the BFF, AES-256-GCM session cookie | [D5](decisions.md#d5), [D27](decisions.md#d27) |
+| Database | MariaDB 11.4 LTS | [D6](decisions.md#d6) |
+| Monitoring | Prometheus, Grafana, blackbox, cAdvisor, mysqld-exporter | [D8](decisions.md#d8), [D17](decisions.md#d17) |
+| CI/CD | GitHub Actions to GHCR | [D9](decisions.md#d9), [D18](decisions.md#d18) |
 
 ## Who can see what
 
@@ -80,44 +80,10 @@ proves it, row by row ([Access control](guide/access-control.md)).
    editor's token. Drupal's entity, field, grant and moderation checks have the final say.
    ([Authentication](guide/authentication.md), [API](guide/api.md))
 
-## Key decisions and their trade-offs
-
-| Decision | Trade-off accepted |
-|---|---|
-| BFF in front of Drupal, JSON:API kept internal (D2) | An extra layer to maintain, in exchange for one stable, documented contract and server-side tokens |
-| Access enforced by node grants in Drupal (D3) | Grants need a permissions rebuild on install (automated) |
-| Restricted is 401, draft is 404 (D15) | The *existence* of restricted items is not secret; drafts stay invisible |
-| Password grant, used only by the BFF (D5, D24) | Deprecated in OAuth 2.1. Authorization code + PKCE is the first follow-up; it changes the sign-in flow, not the API or the access rules |
-| Session revocation in memory (D27) | Holds for one frontend instance. Redis is the step for several |
-| Search via JSON:API filters (D7) | No relevance ranking or body search. Search API + Solr/OpenSearch fits behind the same contract |
-| Two-state workflow, Draft and Published (D22) | Unpublishing is immediate, but a draft can't be staged behind a live version |
-| Private PDFs, public images (D14) | A restricted item's image is reachable if someone knows its URL |
-| Pages rendered per request, no Cache Components (D20) | Real 404/503 status codes instead of a prerendered 200 shell |
-| One repo, per-component pipelines and images (D18) | Reviewers clone one thing. Splitting later is cheap |
-| GitHub Actions only (D9) | No second pipeline that could never run here |
-
-All 37 decisions with context and consequences: [Decision log](decisions.md).
-
-## How we know it works
-
-- **Spec-driven:** every acceptance criterion is proven by a test that carries its ID
-  ([How it was built](how-it-was-built.md)).
-- **Layers:** static checks, unit and component tests, OpenAPI contract tests, an access
-  matrix run against the live stack (through `/api/v1` *and* directly against Drupal),
-  Playwright journeys with axe accessibility checks, Drupal kernel tests, and a smoke test.
-- **CI:** every push to `main` builds the images, scans them with Trivy, starts the whole
-  stack from `.env.example` exactly as a reviewer would, and runs every suite before anything
-  is published ([Testing and CI/CD](guide/delivery.md)).
-- **Persistence:** a slow test creates an item with an image and a PDF, runs
-  `docker compose down` and `up`, and checks that all three are still served.
-- **At runtime:** a blackbox probe asks for a restricted item anonymously every 15 seconds and
-  expects 401. The `AccessGuardBroken` alert fires if it ever gets anything else
-  ([Observability](guide/observability.md)).
-
 ## By the numbers
 
 24 seed items across 6 categories · 3 test users · 8 containers · 3 Grafana dashboards ·
-6 alert rules · 38 recorded decisions · every image, package and action pinned
+6 alert rules · every image, package and action pinned
 ([versions](versions.md)).
 
 ## What is deliberately not done (yet)

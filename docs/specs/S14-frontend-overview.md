@@ -1,6 +1,6 @@
 # S14: Frontend: overview of published content (gel lanes)
 
-**Lane:** Frontend · **Wave:** 3 · **Depends on:** S07, S09 · **Requirements:** R-FE-01, R-FE-15, R-FE-16 · **Decision:** [D37](../decisions.md#d37--a-gel-lane-overview-of-published-content-on-the-home-page-accepted)
+**Lane:** Frontend · **Wave:** 3 · **Depends on:** S07, S09 · **Requirements:** R-FE-01, R-FE-15, R-FE-16 · **Decision:** [D37](../decisions.md#d37)
 
 ## Goal
 Give visitors, before they search, a picture of everything they can read: what kinds of

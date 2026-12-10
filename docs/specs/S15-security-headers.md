@@ -1,6 +1,6 @@
 # S15: Security headers and Content-Security-Policy
 
-**Lane:** Frontend · **Wave:** 3 · **Depends on:** S06, S09 · **Requirements:** R-FE-13, R-DOC-07 · **Decision:** [D38](../decisions.md#d38--a-nonce-based-content-security-policy-and-security-headers-set-by-nextjs-accepted)
+**Lane:** Frontend · **Wave:** 3 · **Depends on:** S06, S09 · **Requirements:** R-FE-13, R-DOC-07 · **Decision:** [D38](../decisions.md#d38)
 
 ## Goal
 A second line of defence behind the body sanitiser (AC-S07-12): even if markup got into a

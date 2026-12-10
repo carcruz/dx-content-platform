@@ -8,7 +8,7 @@ it (landmarks, forms, announcements) are in
 ## How it is checked
 
 Accessibility has its own test suite, separate from the end-to-end journeys
-([D36](../decisions.md#d36--a-dedicated-accessibility-suite-with-its-own-ci-step-and-a-published-report-accepted)).
+([D36](../decisions.md#d36)).
 
 | Check | What it proves | Where |
 |---|---|---|

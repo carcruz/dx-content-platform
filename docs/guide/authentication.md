@@ -33,7 +33,7 @@ sequenceDiagram
 
 - **Roles come from scopes.** Each OAuth client has default scopes (`knowledge:reader`,
   `knowledge:editor`). Simple OAuth still limits a token to roles the user actually holds
-  ([D24](../decisions.md#d24--password-grant-via-simple_oauth_password_grant-with-consumer-default-scopes-accepted)).
+  ([D24](../decisions.md#d24)).
 - **Administrators are refused** by the frontend. They work in the Drupal admin UI only.
 
 ## The session cookie
@@ -41,7 +41,7 @@ sequenceDiagram
 [`frontend/lib/auth/session.ts`](../../frontend/lib/auth/session.ts) seals the tokens with
 AES-256-GCM from Node's built-in `crypto`. One standard primitive gives both confidentiality and
 integrity, with no extra dependency and no session store
-([D27](../decisions.md#d27--bff-session-aes-256-gcm-cookie-with-node-crypto-revocation-in-memory-accepted)).
+([D27](../decisions.md#d27)).
 
 | Property | Value |
 |---|---|
@@ -79,7 +79,7 @@ password grant is deprecated in OAuth 2.1 because the client sees the user's pas
 that client is our own server-side BFF, the password goes straight to Drupal, and nothing
 reaches the browser. That keeps the risk low enough for the deadline. Moving to PKCE means a
 redirect to Drupal's login page and a callback route in the BFF; the session cookie, the
-API contract and the access rules stay as they are ([D5](../decisions.md#d5--authentication-flow-accepted)).
+API contract and the access rules stay as they are ([D5](../decisions.md#d5)).
 
 ## Where it's tested
 

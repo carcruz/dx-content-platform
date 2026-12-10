@@ -40,19 +40,19 @@ Each user then *holds* realms based on their permissions:
 **Why grants, and not a check in the API layer?** Drupal applies grants everywhere it reads
 nodes: single entity access, entity queries and JSON:API collections (through the
 `node_access` query tag), views, and private file downloads. A rule in the BFF would protect
-only the BFF ([D3](../decisions.md#d3--restricted-content-enforced-with-drupal-node-access-grants-accepted)).
+only the BFF ([D3](../decisions.md#d3)).
 
 **Fails closed:** any access level other than an explicit `public` (missing, unexpected) is
 treated as restricted.
 
 **Why a third realm for drafts?** Without it, an unpublished node has no grant row at all, and
 the `node_access` query returns nothing, so even editors would see no drafts in listings
-([D23](../decisions.md#d23--editors-see-drafts-through-a-third-grant-realm-accepted)).
+([D23](../decisions.md#d23)).
 
 ## 401 or 404?
 
 A hidden item gets a different status code depending on *why* it is hidden
-([D15](../decisions.md#d15--status-codes-for-hidden-content-accepted)):
+([D15](../decisions.md#d15)):
 
 | Case | `/api/v1` | Reason |
 |---|---|---|
@@ -81,7 +81,7 @@ gives 3 results anonymously and 4 as a reader.
 **Files:** supporting PDFs live on Drupal's private file system. `/api/v1/files/{id}` streams
 one only if Drupal lets the caller see the item (anonymous: 401, reader: 200). Featured images
 are public files, so a restricted item's image is reachable if someone knows its URL. That is
-a documented trade-off ([D14](../decisions.md#d14--private-supporting-documents-public-images-accepted)).
+a documented trade-off ([D14](../decisions.md#d14)).
 
 Full matrix, with the JSON:API channel: [S05](../specs/S05-access-control.md#access-matrix).
 
@@ -105,4 +105,4 @@ Full matrix, with the JSON:API channel: [S05](../specs/S05-access-control.md#acc
 
 Per-group access (for example, restricted to one team) is another realm with group ids as
 grant ids. The API contract doesn't change
-([D11](../decisions.md#d11--one-restricted-access-level-accepted)).
+([D11](../decisions.md#d11)).

@@ -3,7 +3,7 @@
 `/api/v1` is the public contract for every consumer: the frontend and any other site or app.
 It is implemented as Next.js route handlers (a backend-for-frontend, BFF), and Drupal JSON:API
 is not part of the public contract. Locally the CMS port publishes JSON:API so the access
-tests can prove the rules hold without the BFF; in production only the BFF would reach it ([D2](../decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted)).
+tests can prove the rules hold without the BFF; in production only the BFF would reach it ([D2](../decisions.md#d2)).
 
 **Contract:** [`docs/openapi.yaml`](../openapi.yaml) (OpenAPI 3.1). The running stack also
 serves it at `/api/v1/openapi.json`, renders it as a reference page at `/api-docs` (D31), and
@@ -62,16 +62,16 @@ Every error, from every route, looks like this
 - **Search** runs in Drupal as JSON:API filters: case-insensitive `CONTAINS` on title and
   summary, plus category and tag filters. There is no separate search service at this scale.
   Search API with Solr or OpenSearch is the next step, behind the same contract
-  ([D7](../decisions.md#d7--server-side-search-with-jsonapi-filters-accepted)).
+  ([D7](../decisions.md#d7)).
 - **Total count:** core JSON:API doesn't return one. The BFF works it out from the last page,
-  or by walking ids only ([D19](../decisions.md#d19--api-v1-read-side-how-the-bff-talks-to-drupal-accepted)).
+  or by walking ids only ([D19](../decisions.md#d19)).
 - **Caching:** anonymous successes are `public, max-age=60`. Anything authenticated, and every
   error, is `no-store`. `Vary: Cookie, Authorization` throughout.
 - **Body HTML** is sanitised with an allowlist on every read, from the stored source.
 
 ## Writing
 
-Validate in the BFF, decide in Drupal ([D28](../decisions.md#d28--api-v1-write-side-validate-in-the-bff-decide-in-drupal-accepted)):
+Validate in the BFF, decide in Drupal ([D28](../decisions.md#d28)):
 
 1. Resolve the caller and check the editor role. This is only to fail fast: Drupal checks again.
 2. Validate with **one zod schema** ([`write-schemas.ts`](../../frontend/lib/api/write-schemas.ts)),

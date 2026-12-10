@@ -1,7 +1,7 @@
 # Observability
 
 Prometheus and Grafana, provisioned from files in `monitoring/`, running locally with no paid
-tooling ([D8](../decisions.md#d8--monitoring-with-prometheus--grafana-accepted)). The aim is to
+tooling ([D8](../decisions.md#d8)). The aim is to
 answer "does the platform work **for users**?", not just "are the containers up?"
 
 ## What is collected
@@ -26,7 +26,7 @@ flowchart LR
 
 Drupal has no native Prometheus metrics. It is observed through probes, cAdvisor, MariaDB
 metrics and the BFF's upstream metrics
-([D17](../decisions.md#d17--synthetic-probes-as-the-runtime-safety-net-accepted)).
+([D17](../decisions.md#d17)).
 
 ## The access guard probe
 

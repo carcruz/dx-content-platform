@@ -19,7 +19,7 @@ flowchart LR
 3. Tests were written from the acceptance criteria, before or alongside the code, and carry
    the criterion's ID in their name. `grep -r AC-S05-01` finds the requirement and its proof.
 4. `scripts/check-traceability.sh` lists any criterion without a citing test.
-5. Decisions made along the way went into the [decision log](decisions.md). Where a decision
+5. Decisions made along the way were recorded in [Architecture decisions](decisions.md). Where a decision
    changed a spec (for example D22 superseding AC-S03-07), the spec says so.
 
 ## How AI was used
@@ -28,7 +28,7 @@ The code and documents were written with AI coding agents (Claude Code), directe
 reviewed by the author. The method above is what kept that honest:
 
 - **The author owned the decisions.** The architecture, the stack, the access model and every
-  trade-off in the [decision log](decisions.md) were decided by the author. Agents proposed
+  trade-off in [Architecture decisions](decisions.md) were decided by the author. Agents proposed
   options; a decision was recorded only once it was accepted.
 - **Specs before code.** Agents worked from one spec at a time, with the paths it owns and
   checkable acceptance criteria. [`AGENTS.md`](../AGENTS.md) is the standing context every

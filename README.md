@@ -24,7 +24,7 @@ editors create and edit it. Prometheus and Grafana watch the whole stack.
 ## The short version
 
 I built this with **spec-driven development**. Before any code, I gave every requirement in
-the brief an ID, recorded the architecture choices in a [decision log](docs/decisions.md), and
+the brief an ID, recorded each architecture choice in [Architecture decisions](docs/decisions.md), and
 split the work into specs whose acceptance criteria are proven by tests that carry their IDs. Then I built one verified piece
 at a time; the Git history shows the order: plan, API contract, Drupal, operations, sign-in and
 editing, documentation, public demo, user experience.
@@ -355,8 +355,8 @@ rate limiting, a public metrics endpoint):
 **Limitations and next steps.** Authorization code + PKCE instead of the password grant,
 shared session revocation for several frontend instances, Search API with Solr or OpenSearch,
 per-group restricted access, a rich-text editor, Loki and alert notifications. Each has a
-trigger and a path in [Running it for real](docs/guide/operations.md) and the
-[decision log](docs/decisions.md).
+trigger and a path in [Running it for real](docs/guide/operations.md) and in
+[Architecture decisions](docs/decisions.md).
 
 ## Further documentation
 
@@ -367,7 +367,7 @@ trigger and a path in [Running it for real](docs/guide/operations.md) and the
 | [docs/specs/README.md](docs/specs/README.md) | How the work was planned: work packages, acceptance criteria, definitions of ready and done |
 | [docs/specs/requirements.md](docs/specs/requirements.md) | Every brief requirement with an ID, mapped to the spec that delivers it |
 | [docs/specs/testing-strategy.md](docs/specs/testing-strategy.md) | Test layers and regression rules |
-| [docs/decisions.md](docs/decisions.md) | Decision log |
+| [docs/decisions.md](docs/decisions.md) | Architecture decisions |
 | [docs/openapi.yaml](docs/openapi.yaml) | API contract |
 | [docs/versions.md](docs/versions.md) | Pinned versions |
 | [docs/screenshots/](docs/screenshots) | Listing, detail, user-experience states and the Grafana overview |

@@ -39,7 +39,7 @@ framework.
 ## First-run tips
 
 Each role gets a short welcome strip where its work starts
-([D34](../decisions.md#d34--first-run-tips-an-inline-welcome-strip-per-role-hidden-with-a-cookie-accepted)):
+([D34](../decisions.md#d34)):
 
 | Role | Where | Says |
 |---|---|---|
@@ -57,13 +57,13 @@ in the footer brings them back. The tips never name or count content the person 
 Within the Visual Framework (IBM Plex Sans, VF greens and blues, VF components) the site
 adds a wordmark (three stacked index tabs) and one drawing per category, used for the
 sample images and for cards without an image
-([D35](../decisions.md#d35--branding-inside-the-visual-framework-a-wordmark-and-category-drawings-accepted)).
+([D35](../decisions.md#d35)).
 Labels are in sentence case.
 
 ## Overview of published content
 
 Above the cards, the unfiltered home page shows everything the person can read as a gel
-([D37](../decisions.md#d37--a-gel-lane-overview-of-published-content-on-the-home-page-accepted),
+([D37](../decisions.md#d37),
 spec [S14](../specs/S14-frontend-overview.md)). The Research drawing from D35 becomes the
 chart: each category is a lane, each item a band at the month it was published (newest at the
 top), with a month ladder on the left. It answers the questions a first-time visitor has
@@ -150,7 +150,7 @@ How this is tested, and the latest results, are on the [Accessibility](./accessi
 ## Known gaps
 
 - **Body editing is a plain HTML text area.** An accessible rich-text editor was out of reach
-  for the deadline ([D29](../decisions.md#d29--editor-ui-real-403-via-forbidden-session-handled-before-rendering-accepted)).
+  for the deadline ([D29](../decisions.md#d29)).
 - **Alt text** can only be changed together with a new image upload (D29).
 - **No user research or usability testing**: the journeys come from the brief's roles, not
   from observed users.

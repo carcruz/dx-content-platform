@@ -48,7 +48,7 @@ It uses the published release images and the same Compose file, plus
 [`deploy/docker-compose.demo.yml`](../../deploy/docker-compose.demo.yml): Caddy in front with HTTPS,
 no other ports open, `/api/metrics` blocked, security headers on, only the CMS's public files
 reachable, and Grafana read-only. Content resets to the seed every night at 03:00 UTC
-([D32](../decisions.md#d32--optional-public-demo-on-one-lightsail-instance-behind-caddy-accepted)).
+([D32](../decisions.md#d32)).
 
 Checked from outside the server: the certificate is from Let's Encrypt; `/api/metrics`,
 Drupal's admin login and `/jsonapi` all return 404; the CMS hostname serves only the public
@@ -98,7 +98,7 @@ Each is known and out of the brief's scope, but would be fixed before going live
   control on the token endpoint.
 - **No CSP violation reporting.** Pages carry a nonce-based Content-Security-Policy and the
   usual security headers
-  ([D38](../decisions.md#d38--a-nonce-based-content-security-policy-and-security-headers-set-by-nextjs-accepted)),
+  ([D38](../decisions.md#d38)),
   but violations are only visible in the browser. In production, add `report-to` with an
   endpoint that feeds the logs.
 - **`/api/metrics` is public.** Locally Prometheus scrapes it over the internal network, but
