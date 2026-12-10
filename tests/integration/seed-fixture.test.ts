@@ -7,22 +7,22 @@ describe('seed fixture contract', () => {
   const count = (pred: (i: (typeof seed.items)[number]) => boolean) =>
     seed.items.filter(pred).length;
 
-  it('has 24 items with unique UUIDs, 4 per category', () => {
-    expect(seed.items).toHaveLength(24);
-    expect(new Set(seed.items.map((i) => i.uuid)).size).toBe(24);
+  it('has 72 items with unique UUIDs, 12 per category', () => {
+    expect(seed.items).toHaveLength(72);
+    expect(new Set(seed.items.map((i) => i.uuid)).size).toBe(72);
     for (const { name } of seed.categories) {
       expect(
         count((i) => i.category === name),
         name,
-      ).toBe(4);
+      ).toBe(12);
     }
   });
 
   it('has the access/status distribution the access matrix expects', () => {
-    expect(visibleTo('anonymous')).toHaveLength(12);
-    expect(visibleTo('reader')).toHaveLength(18);
-    expect(count((i) => i.status === 'draft' && i.accessLevel === 'public')).toBe(3);
-    expect(count((i) => i.status === 'draft' && i.accessLevel === 'restricted')).toBe(3);
+    expect(visibleTo('anonymous')).toHaveLength(36);
+    expect(visibleTo('reader')).toHaveLength(54);
+    expect(count((i) => i.status === 'draft' && i.accessLevel === 'public')).toBe(9);
+    expect(count((i) => i.status === 'draft' && i.accessLevel === 'restricted')).toBe(9);
   });
 
   it('has deterministic search keywords', () => {

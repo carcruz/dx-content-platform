@@ -23,21 +23,25 @@ Editors get no admin UI permissions (no config, no user management).
 `admin` (administrator), `editor` (editor), `reader` (reader). Passwords come from `.env`. Emails are `<name>@example.com`.
 
 ## Seed fixture: `cms/scripts/seed/content.json`
-24 items with **fixed UUIDs**: 6 categories × 4 items. Each category has:
+72 items with **fixed UUIDs**: 6 categories × 12 items. Items 1–4 of each category are the
+original set; items 5–12 were added later so the listing and the home page overview look like
+a working site, with recent dates. Each category has:
 
-| Slot | Access | State |
+| Items | Access | State |
 |---|---|---|
-| 1 | public | published |
-| 2 | public | published |
-| 3 | restricted | published |
+| 1, 2, 5–8 | public | published |
+| 3, 9, 10 | restricted | published |
 | 4 | public in Research/News/Events, restricted in Policy/Guidance/Reports | draft |
+| 11 | public | draft |
+| 12 | restricted | draft |
 
-Totals: **12 public published, 6 restricted published, 3 public drafts, 3 restricted drafts.**
-Expected visibility: anonymous 12, reader 18, editor 24 (with `status=any`).
+Totals: **36 public published, 18 restricted published, 9 public drafts, 9 restricted drafts.**
+Expected visibility: anonymous 36, reader 54, editor 72 (with `status=any`).
 
 Search fixtures, so keyword tests are deterministic:
 - The keyword **"genome"** appears in the title or summary of exactly 3 public published, 1 restricted published and 1 draft item.
 - The keyword **"zebrafish"** appears in no item (for the empty-result tests).
+- Items 5–12 use neither word, so the counts above hold.
 
 Other rules:
 - At least 8 items have a featured image (small committed JPEG/PNG files, under 100 KB each, with alt text).
@@ -49,7 +53,7 @@ Seed script: `drush php:script seed.php` reads the JSON, creates the terms and n
 
 ## Acceptance criteria
 - **AC-S04-01** After install, exactly the users `admin`, `editor` and `reader` exist with their roles, and can log in with the `.env` passwords.
-- **AC-S04-02** After install, the 24 fixture items exist with the UUIDs, states and access levels from the fixture.
+- **AC-S04-02** After install, the 72 fixture items exist with the UUIDs, states and access levels from the fixture.
 - **AC-S04-03** Running the seed a second time creates no duplicates.
 - **AC-S04-04** The editor cannot open `/admin/config`, `/admin/people` or `/admin/structure` (403).
 - **AC-S04-05** The reader cannot open `/node/add/knowledge_content` (403).

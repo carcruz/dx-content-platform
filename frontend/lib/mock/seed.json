@@ -499,6 +499,903 @@
       "status": "draft",
       "featuredImage": null,
       "supportingDocument": null
+    },
+    {
+      "uuid": "33d42bc4-c498-58a6-afbb-e98296ce73a8",
+      "key": "research-5",
+      "title": "Single-cell atlas reaches one million cells",
+      "summary": "The atlas now holds expression profiles for over a million cells across twelve tissues, with a new browser for comparing cell types.",
+      "body": "<p>The atlas now holds expression profiles for over a million cells across twelve tissues, with a new browser for comparing cell types.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes single-cell atlas reaches one million cells in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "single-cell",
+        "data release"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-12-03",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/research-5.png",
+        "alt": "Illustration for Research: blue gel electrophoresis lanes"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "bdaf2f76-2fdf-5d02-a3a0-df4890aac725",
+      "key": "research-6",
+      "title": "Cryo-EM maps added to the structure archive",
+      "summary": "Recent cryo-electron microscopy maps are now searchable alongside fitted models, with validation reports for each entry.",
+      "body": "<p>Recent cryo-electron microscopy maps are now searchable alongside fitted models, with validation reports for each entry.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes cryo-EM maps added to the structure archive in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "structure",
+        "cryo-em"
+      ],
+      "contentOwner": "Structural Biology Unit",
+      "publishedDate": "2026-10-21",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "5f5005d3-c5f8-5f0b-83cf-30ae59ddaf0d",
+      "key": "research-7",
+      "title": "Benchmarking variant callers on long reads",
+      "summary": "A comparison of five variant callers on long-read data, with accuracy, run time and memory for each, and the scripts to reproduce it.",
+      "body": "<p>A comparison of five variant callers on long-read data, with accuracy, run time and memory for each, and the scripts to reproduce it.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes benchmarking variant callers on long reads in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "benchmarks",
+        "variants"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-08-14",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/research-7.png",
+        "alt": "Illustration for Research: blue gel electrophoresis lanes"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "502f8605-bfe1-53e0-81a2-8c7f019c18df",
+      "key": "research-8",
+      "title": "Microbiome sample metadata: a shared checklist",
+      "summary": "A minimal checklist for describing environmental and host-associated microbiome samples, agreed with three partner archives.",
+      "body": "<p>A minimal checklist for describing environmental and host-associated microbiome samples, agreed with three partner archives.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes microbiome sample metadata: a shared checklist in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "metadata",
+        "microbiome"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2025-12-02",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "3345f888-969b-56ff-8db7-9f8a5630bc42",
+      "key": "research-9",
+      "title": "Pilot results: machine learning for protein function",
+      "summary": "Early results from a pilot that predicts protein function from sequence, with the cases where it fails and what we plan next.",
+      "body": "<p>Early results from a pilot that predicts protein function from sequence, with the cases where it fails and what we plan next.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes pilot results: machine learning for protein function in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "machine learning",
+        "proteins"
+      ],
+      "contentOwner": "Structural Biology Unit",
+      "publishedDate": "2026-11-12",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/research-9.pdf"
+      }
+    },
+    {
+      "uuid": "ad527f0e-acb3-5f72-936b-e5e04092a13d",
+      "key": "research-10",
+      "title": "Compute allocation for the next research cycle",
+      "summary": "How shared compute will be divided between groups in the next cycle, and how to request more for large analyses.",
+      "body": "<p>How shared compute will be divided between groups in the next cycle, and how to request more for large analyses.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes compute allocation for the next research cycle in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "compute",
+        "planning"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-09-03",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "a6527748-1f23-547c-b603-520a2f7af7db",
+      "key": "research-11",
+      "title": "Draft: spatial transcriptomics data model",
+      "summary": "A proposed data model for spatial transcriptomics submissions, open for comments from the curation team.",
+      "body": "<p>A proposed data model for spatial transcriptomics submissions, open for comments from the curation team.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: spatial transcriptomics data model in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "data model"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-12-07",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "89a66a66-a190-5fd8-8eb6-9c596afef830",
+      "key": "research-12",
+      "title": "Draft: lab notebook retention guidance",
+      "summary": "Proposed rules for how long electronic lab notebooks are kept, and who can read them after a project ends.",
+      "body": "<p>Proposed rules for how long electronic lab notebooks are kept, and who can read them after a project ends.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: lab notebook retention guidance in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Research",
+      "tags": [
+        "records"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-11-30",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "2b2f9974-c6c3-5857-9942-101f8bc0ee78",
+      "key": "news-5",
+      "title": "New search engine for the data portal goes live",
+      "summary": "The portal now uses a faster search engine with typo tolerance and filters by organism, assay and release date.",
+      "body": "<p>The portal now uses a faster search engine with typo tolerance and filters by organism, assay and release date.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes new search engine for the data portal goes live in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "search",
+        "portal"
+      ],
+      "contentOwner": "Web Development Team",
+      "publishedDate": "2026-12-08",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/news-5.png",
+        "alt": "Illustration for News: a red front page with a headline and columns"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "de59810a-fd20-5a2e-8c3c-5b1739a28516",
+      "key": "news-6",
+      "title": "Partnership announced with two national biobanks",
+      "summary": "Two national biobanks will deposit summary data with us, making it findable alongside existing public studies.",
+      "body": "<p>Two national biobanks will deposit summary data with us, making it findable alongside existing public studies.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes partnership announced with two national biobanks in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "partners",
+        "data sharing"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2026-11-05",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "2262232d-c6da-5bd4-a0e2-0056cfebc142",
+      "key": "news-7",
+      "title": "Scheduled maintenance completed ahead of time",
+      "summary": "The storage upgrade planned for the weekend finished early; every service is back and running on the new hardware.",
+      "body": "<p>The storage upgrade planned for the weekend finished early; every service is back and running on the new hardware.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes scheduled maintenance completed ahead of time in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "services",
+        "maintenance"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-09-22",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "4f658d95-82cc-55a2-9ea9-cd39989f147f",
+      "key": "news-8",
+      "title": "Award for open science training materials",
+      "summary": "Our introductory course on reproducible analysis received a community award for open educational resources.",
+      "body": "<p>Our introductory course on reproducible analysis received a community award for open educational resources.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes award for open science training materials in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "training",
+        "awards"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2026-03-30",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/news-8.png",
+        "alt": "Illustration for News: a red front page with a headline and columns"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "c40b3d72-20e1-5f28-a238-0773381e18ee",
+      "key": "news-9",
+      "title": "Staff update: new head of data services",
+      "summary": "An introduction to the new head of data services, their priorities for the first year and how to get in touch.",
+      "body": "<p>An introduction to the new head of data services, their priorities for the first year and how to get in touch.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes staff update: new head of data services in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "staff"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-10-09",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "939fa98b-1275-5cd9-89c5-f52bd4fa7e82",
+      "key": "news-10",
+      "title": "Office move: what changes for building access",
+      "summary": "The timeline for the office move, new access badges and where shared equipment will go.",
+      "body": "<p>The timeline for the office move, new access badges and where shared equipment will go.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes office move: what changes for building access in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "facilities"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-06-25",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "b9f9a7ff-9447-517e-919a-70ac5786a142",
+      "key": "news-11",
+      "title": "Draft: autumn newsletter",
+      "summary": "Highlights from the past three months: releases, training numbers and upcoming events.",
+      "body": "<p>Highlights from the past three months: releases, training numbers and upcoming events.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: autumn newsletter in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "newsletter"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2026-12-04",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "120e4bfa-0c8d-510f-9500-66b271f0cbee",
+      "key": "news-12",
+      "title": "Draft: press note on funding outcome",
+      "summary": "A holding statement on the funding decision, to be released once partners have confirmed.",
+      "body": "<p>A holding statement on the funding decision, to be released once partners have confirmed.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: press note on funding outcome in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "News",
+      "tags": [
+        "funding"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2026-12-09",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "f204e1b9-6588-5f56-a590-a196b2df61c8",
+      "key": "events-5",
+      "title": "Winter school on bioinformatics pipelines",
+      "summary": "A five-day course on building and running workflow pipelines, with hands-on sessions and a final project.",
+      "body": "<p>A five-day course on building and running workflow pipelines, with hands-on sessions and a final project.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes winter school on bioinformatics pipelines in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "training",
+        "pipelines"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2026-11-26",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/events-5.png",
+        "alt": "Illustration for Events: a teal calendar of dots with one day marked"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "c169ad37-3611-57af-9656-cc2a0dd374f3",
+      "key": "events-6",
+      "title": "Community call: feedback on the new portal",
+      "summary": "An open call to share what works and what does not in the new data portal, with the development team listening.",
+      "body": "<p>An open call to share what works and what does not in the new data portal, with the development team listening.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes community call: feedback on the new portal in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "portal",
+        "community"
+      ],
+      "contentOwner": "Web Development Team",
+      "publishedDate": "2026-10-28",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "0b69bd66-ae23-5ea3-ad0b-a7cb9c354edc",
+      "key": "events-7",
+      "title": "Workshop on reproducible notebooks",
+      "summary": "A half-day workshop on writing analysis notebooks that others can rerun, using containers and pinned environments.",
+      "body": "<p>A half-day workshop on writing analysis notebooks that others can rerun, using containers and pinned environments.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes workshop on reproducible notebooks in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "workshop",
+        "reproducibility"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2026-06-11",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/events-7.png",
+        "alt": "Illustration for Events: a teal calendar of dots with one day marked"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "0bab31df-a758-530b-bfbc-4134b73919d3",
+      "key": "events-8",
+      "title": "Hybrid seminar series: data for public health",
+      "summary": "Monthly seminars on how open data supports public health work, in person and online.",
+      "body": "<p>Monthly seminars on how open data supports public health work, in person and online.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes hybrid seminar series: data for public health in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "seminar",
+        "public health"
+      ],
+      "contentOwner": "Events Team",
+      "publishedDate": "2025-07-16",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "dbabc83e-bf5f-5d85-983c-d8da48346918",
+      "key": "events-9",
+      "title": "Steering committee meeting: papers and agenda",
+      "summary": "The agenda and papers for the next steering committee meeting, including the budget review.",
+      "body": "<p>The agenda and papers for the next steering committee meeting, including the budget review.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes steering committee meeting: papers and agenda in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "governance"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-11-19",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/events-9.pdf"
+      }
+    },
+    {
+      "uuid": "7fd31549-7ef8-51fb-82d6-fe9566df972b",
+      "key": "events-10",
+      "title": "Team away day: plan and travel",
+      "summary": "The plan for the team away day, travel arrangements and the sessions each group will run.",
+      "body": "<p>The plan for the team away day, travel arrangements and the sessions each group will run.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes team away day: plan and travel in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "staff"
+      ],
+      "contentOwner": "Events Team",
+      "publishedDate": "2026-08-27",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "05190c2c-b3f5-5bd2-8781-0b41a1371967",
+      "key": "events-11",
+      "title": "Draft: spring conference call for abstracts",
+      "summary": "The call for abstracts for the spring conference, with topics, deadlines and review criteria.",
+      "body": "<p>The call for abstracts for the spring conference, with topics, deadlines and review criteria.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: spring conference call for abstracts in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "conference"
+      ],
+      "contentOwner": "Events Team",
+      "publishedDate": "2026-12-06",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "45ae53db-b50c-572f-9d76-90dbc9ae0713",
+      "key": "events-12",
+      "title": "Draft: internal training calendar for next year",
+      "summary": "The proposed internal training sessions for next year, for managers to review before it is shared.",
+      "body": "<p>The proposed internal training sessions for next year, for managers to review before it is shared.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: internal training calendar for next year in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Events",
+      "tags": [
+        "training",
+        "planning"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2026-12-02",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "8d05bc08-b8ec-5688-b9db-94e4bc623d76",
+      "key": "policy-5",
+      "title": "Data retention policy for public archives",
+      "summary": "How long submitted data and metadata are kept, when records may be withdrawn, and how we handle requests.",
+      "body": "<p>How long submitted data and metadata are kept, when records may be withdrawn, and how we handle requests.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes data retention policy for public archives in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "retention",
+        "open data"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2026-10-14",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/policy-5.png",
+        "alt": "Illustration for Policy: purple ruled lines, like the clauses of a document"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "cddc8742-d7b4-5796-95ef-f8e8678f14d1",
+      "key": "policy-6",
+      "title": "Citation policy for datasets and services",
+      "summary": "How to cite our datasets and services in publications, with recommended formats and persistent identifiers.",
+      "body": "<p>How to cite our datasets and services in publications, with recommended formats and persistent identifiers.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes citation policy for datasets and services in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "citation",
+        "licensing"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2026-04-08",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "a01f01fc-10c7-58a5-822e-d708a2686373",
+      "key": "policy-7",
+      "title": "Accessibility statement for web services",
+      "summary": "Our accessibility commitments for public web services, known issues and how to report a problem.",
+      "body": "<p>Our accessibility commitments for public web services, known issues and how to report a problem.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes accessibility statement for web services in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "accessibility",
+        "services"
+      ],
+      "contentOwner": "Web Development Team",
+      "publishedDate": "2026-12-01",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "7a3c0d71-01d3-5b9e-958e-a6080ed86471",
+      "key": "policy-8",
+      "title": "Responsible use of AI tools in curation",
+      "summary": "Principles for using AI tools in data curation: where they may help, where a person must decide, and how use is recorded.",
+      "body": "<p>Principles for using AI tools in data curation: where they may help, where a person must decide, and how use is recorded.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes responsible use of AI tools in curation in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "ai",
+        "curation"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2026-07-02",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/policy-8.png",
+        "alt": "Illustration for Policy: purple ruled lines, like the clauses of a document"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "4302c177-a9df-5773-8299-cfcd3860dacd",
+      "key": "policy-9",
+      "title": "Remote working policy for staff",
+      "summary": "Who can work remotely, how to arrange it and the equipment and security rules that apply.",
+      "body": "<p>Who can work remotely, how to arrange it and the equipment and security rules that apply.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes remote working policy for staff in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "staff",
+        "security"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-09-17",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/policy-9.pdf"
+      }
+    },
+    {
+      "uuid": "9ec47394-80ce-540b-abbb-61542bf61ed7",
+      "key": "policy-10",
+      "title": "Procurement thresholds and approvals",
+      "summary": "Spending thresholds, the approvals each one needs and how to raise a purchase request.",
+      "body": "<p>Spending thresholds, the approvals each one needs and how to raise a purchase request.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes procurement thresholds and approvals in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "procurement"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-02-12",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "28d94517-75f3-54ba-bba3-c64e9eff2dea",
+      "key": "policy-11",
+      "title": "Draft: open access publishing policy update",
+      "summary": "Proposed changes to how staff publications are made open access, including rights retention.",
+      "body": "<p>Proposed changes to how staff publications are made open access, including rights retention.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: open access publishing policy update in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "open access"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2026-12-05",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "fd676649-aa9d-5a21-a289-0be9dfe734cb",
+      "key": "policy-12",
+      "title": "Draft: incident response policy",
+      "summary": "A draft of the steps staff follow when a security incident is suspected, for review by the security office.",
+      "body": "<p>A draft of the steps staff follow when a security incident is suspected, for review by the security office.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: incident response policy in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Policy",
+      "tags": [
+        "security"
+      ],
+      "contentOwner": "Information Security Office",
+      "publishedDate": "2026-11-27",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "d83b130a-0494-54a0-80d5-35a94849a2db",
+      "key": "guidance-5",
+      "title": "How to use the programmatic search API",
+      "summary": "A step-by-step guide to querying the search API from scripts, with paging, filters and rate limits explained.",
+      "body": "<p>A step-by-step guide to querying the search API from scripts, with paging, filters and rate limits explained.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes how to use the programmatic search API in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "api",
+        "how-to"
+      ],
+      "contentOwner": "Web Development Team",
+      "publishedDate": "2026-11-17",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/guidance-5.png",
+        "alt": "Illustration for Guidance: an orange route between two points"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "a653ee3d-94d7-5b62-9620-60004286dfcd",
+      "key": "guidance-6",
+      "title": "Preparing metadata for a successful submission",
+      "summary": "The metadata fields that most often cause submissions to be returned, and how to get them right the first time.",
+      "body": "<p>The metadata fields that most often cause submissions to be returned, and how to get them right the first time.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes preparing metadata for a successful submission in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "metadata",
+        "submission"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-09-09",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "fea6f8da-4d51-5b6c-9b3e-27e689e60529",
+      "key": "guidance-7",
+      "title": "Choosing a licence for your dataset",
+      "summary": "A short guide to common data licences, what each allows and which we recommend for public archives.",
+      "body": "<p>A short guide to common data licences, what each allows and which we recommend for public archives.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes choosing a licence for your dataset in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "licensing",
+        "open data"
+      ],
+      "contentOwner": "Policy Office",
+      "publishedDate": "2026-05-27",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/guidance-7.png",
+        "alt": "Illustration for Guidance: an orange route between two points"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "c05655c6-9112-5ab5-a2e8-ba7db76d9a63",
+      "key": "guidance-8",
+      "title": "Writing plain language summaries",
+      "summary": "How to write a summary that a non-specialist can follow, with before and after examples from real entries.",
+      "body": "<p>How to write a summary that a non-specialist can follow, with before and after examples from real entries.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes writing plain language summaries in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "writing",
+        "accessibility"
+      ],
+      "contentOwner": "Communications Office",
+      "publishedDate": "2025-10-28",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "2a0b407d-aff3-5c28-b4c8-c81a4bcac85f",
+      "key": "guidance-9",
+      "title": "Requesting access to controlled datasets",
+      "summary": "The steps to request access to controlled datasets, the committee that reviews requests and typical timelines.",
+      "body": "<p>The steps to request access to controlled datasets, the committee that reviews requests and typical timelines.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes requesting access to controlled datasets in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "human data",
+        "access"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-10-22",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/guidance-9.pdf"
+      }
+    },
+    {
+      "uuid": "004ebcf6-655f-5603-90ef-6159e6064189",
+      "key": "guidance-10",
+      "title": "Onboarding checklist for new staff",
+      "summary": "Accounts, training and first-week tasks for new staff, with who to contact for each.",
+      "body": "<p>Accounts, training and first-week tasks for new staff, with who to contact for each.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes onboarding checklist for new staff in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "staff",
+        "onboarding"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-07-21",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "7c20ac22-96c9-5730-a10e-300c817fe3dd",
+      "key": "guidance-11",
+      "title": "Draft: guide to versioning datasets",
+      "summary": "Proposed guidance on when to issue a new dataset version and how to describe what changed.",
+      "body": "<p>Proposed guidance on when to issue a new dataset version and how to describe what changed.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: guide to versioning datasets in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "versioning"
+      ],
+      "contentOwner": "Data Services Team",
+      "publishedDate": "2026-12-08",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "e5b741fd-4d0a-582d-8a3b-5cd8a32acd0b",
+      "key": "guidance-12",
+      "title": "Draft: secure file transfer for partners",
+      "summary": "Draft instructions for sending large files to partners securely, with approved tools.",
+      "body": "<p>Draft instructions for sending large files to partners securely, with approved tools.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: secure file transfer for partners in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Guidance",
+      "tags": [
+        "security",
+        "partners"
+      ],
+      "contentOwner": "Information Security Office",
+      "publishedDate": "2026-11-23",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "139b44fb-7d53-54fc-bc50-20838dab76e4",
+      "key": "reports-5",
+      "title": "Service usage report: second half of the year",
+      "summary": "Visits, downloads and API calls for the second half of the year, by service and by region.",
+      "body": "<p>Visits, downloads and API calls for the second half of the year, by service and by region.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes service usage report: second half of the year in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "usage",
+        "metrics"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-12-09",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/reports-5.png",
+        "alt": "Illustration for Reports: a green bar chart"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "ed6a63ee-bd95-54a4-9ec7-b891203f0b56",
+      "key": "reports-6",
+      "title": "Training impact survey results",
+      "summary": "What participants did with what they learned, six months after our courses, from a survey of 800 people.",
+      "body": "<p>What participants did with what they learned, six months after our courses, from a survey of 800 people.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes training impact survey results in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "training",
+        "survey"
+      ],
+      "contentOwner": "Training Team",
+      "publishedDate": "2026-10-02",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "bc3469a8-6bdd-51a5-a9da-f5cb80c1e50b",
+      "key": "reports-7",
+      "title": "Data growth and storage outlook",
+      "summary": "How fast stored data grew this year, what drives it and what that means for storage over the next three years.",
+      "body": "<p>How fast stored data grew this year, what drives it and what that means for storage over the next three years.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes data growth and storage outlook in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "capacity",
+        "storage"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-06-30",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": {
+        "file": "images/reports-7.png",
+        "alt": "Illustration for Reports: a green bar chart"
+      },
+      "supportingDocument": null
+    },
+    {
+      "uuid": "a024dcc5-c51c-5602-93a8-3c5ca6b02e37",
+      "key": "reports-8",
+      "title": "Carbon footprint of compute services",
+      "summary": "An estimate of the energy use and emissions of our compute services, and the changes that reduced them.",
+      "body": "<p>An estimate of the energy use and emissions of our compute services, and the changes that reduced them.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes carbon footprint of compute services in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "sustainability",
+        "metrics"
+      ],
+      "contentOwner": "Infrastructure Group",
+      "publishedDate": "2026-03-18",
+      "accessLevel": "public",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "679a1044-8685-519a-8714-445f3bf4e5b6",
+      "key": "reports-9",
+      "title": "Quarterly budget review",
+      "summary": "Spend against budget for the quarter, with forecasts and the main risks for the rest of the year.",
+      "body": "<p>Spend against budget for the quarter, with forecasts and the main risks for the rest of the year.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes quarterly budget review in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "costs",
+        "planning"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-10-30",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": {
+        "file": "documents/reports-9.pdf"
+      }
+    },
+    {
+      "uuid": "ea7af002-7e81-5450-aac3-55052c5a8949",
+      "key": "reports-10",
+      "title": "Security audit summary",
+      "summary": "Findings from this year's external security audit, the fixes made and those still open.",
+      "body": "<p>Findings from this year's external security audit, the fixes made and those still open.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes security audit summary in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "security",
+        "compliance"
+      ],
+      "contentOwner": "Information Security Office",
+      "publishedDate": "2026-08-06",
+      "accessLevel": "restricted",
+      "status": "published",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "d3bc736d-2373-58f1-b6e1-d6416aad58c1",
+      "key": "reports-11",
+      "title": "Draft: annual review for funders",
+      "summary": "The draft annual review for funders: highlights, numbers and plans, for review before submission.",
+      "body": "<p>The draft annual review for funders: highlights, numbers and plans, for review before submission.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: annual review for funders in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "annual report",
+        "funding"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-12-07",
+      "accessLevel": "public",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
+    },
+    {
+      "uuid": "953ef063-b083-5968-bbf2-ddd1251f483f",
+      "key": "reports-12",
+      "title": "Draft: staff survey summary",
+      "summary": "A summary of the staff survey results, for managers to discuss before it is shared more widely.",
+      "body": "<p>A summary of the staff survey results, for managers to discuss before it is shared more widely.</p><h2>Background</h2><p>This item is sample content for the Knowledge Hub platform. It describes draft: staff survey summary in enough detail to exercise the detail page layout.</p><ul><li>Who it is for</li><li>What changes</li><li>Where to find more information</li></ul>",
+      "category": "Reports",
+      "tags": [
+        "survey",
+        "staff"
+      ],
+      "contentOwner": "Directorate Office",
+      "publishedDate": "2026-11-29",
+      "accessLevel": "restricted",
+      "status": "draft",
+      "featuredImage": null,
+      "supportingDocument": null
     }
   ]
 }

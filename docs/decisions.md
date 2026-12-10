@@ -117,6 +117,12 @@ Supporting PDFs on `private://`, served through Drupal's access-checked file rou
 
 JSON:API is writable (S08 writes go through it with the user's token; entity and field access still apply). An event subscriber in `knowledge_hub` disables every resource type except `node--knowledge_content`, `taxonomy_term--category`, `taxonomy_term--tags`, `file--file` and `user--user`.
 
+<a id="d39"></a>
+
+### D39: A larger sample set with recent dates
+
+The original 24 items proved the access rules but left the site looking empty: a visitor saw 12 items, two per category, and the home page overview stopped in July 2026. 48 more items (8 per category) bring the seed to 72, dated up to December 2026, so the listing, pagination and overview behave like a working site. They keep the same mix of access levels and states, avoid the search fixture words, and the tests that count items now expect 36, 54 and 72. The demo picks them up on its next content reset.
+
 ## Access and sign-in
 
 <a id="d3"></a>

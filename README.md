@@ -11,7 +11,7 @@ editors create and edit it. Prometheus and Grafana watch the whole stack.
 - **One public API, `/api/v1`.** Versioned, documented with OpenAPI 3.1, with one error shape.
   Drupal JSON:API stays internal.
 - **Starts from a clean clone in one command.** Drupal installs from exported config with
-  24 sample items and three test users.
+  72 sample items and three test users.
 - **Spec-driven and test-first.** Every requirement has an ID, and every acceptance criterion
   is proven by a test that names it.
 
@@ -137,7 +137,7 @@ deployed with [deploy/demo.sh](deploy/demo.sh) (decision D32). Logins there: `re
 4. **The server decides, not the page:** run the `curl` examples in [API](#api). A restricted
    item is 401 without a session, and Drupal's own JSON:API gives the same answer
    (`curl -s http://localhost:8080/jsonapi/node/knowledge_content | jq '.data | length'`
-   returns only the 12 public, published items).
+   returns only the 36 public, published items).
 5. **API reference:** http://localhost:3000/api-docs.
 6. **Monitoring:** Grafana at http://localhost:3001 (`admin` / `grafana-local-only`) opens on
    the platform overview, including the probe that checks restricted content stays closed.
@@ -205,8 +205,8 @@ several content owners.
 
 | User | Role | Password | Can |
 |---|---|---|---|
-| (none) | Anonymous | | Read the 12 public published items |
-| `reader` | Authenticated reader | `reader-local-only` | Also read the 6 restricted published items |
+| (none) | Anonymous | | Read the 36 public published items |
+| `reader` | Authenticated reader | `reader-local-only` | Also read the 18 restricted published items |
 | `editor` | Content editor | `editor-local-only` | Also see drafts; create, edit and publish content |
 | `admin` | Administrator | `admin-local-only` | Everything, in the CMS only (the frontend refuses admin logins) |
 

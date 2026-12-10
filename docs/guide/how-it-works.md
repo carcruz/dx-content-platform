@@ -78,7 +78,7 @@ flowchart LR
 
 On first start, [`cms/docker/init.sh`](../../cms/docker/init.sh) installs Drupal from the
 exported config in `cms/config/sync`, generates OAuth keys, creates the test users and the
-two OAuth clients, loads the 24 seed items and rebuilds node access. On later starts it runs
+two OAuth clients, loads the 72 seed items and rebuilds node access. On later starts it runs
 `drush deploy` instead. Every step is idempotent, and a marker means an interrupted first
 install starts over. Details: [Content model and CMS](content-model.md).
 

@@ -74,7 +74,7 @@ reason ever goes missing, the result is still hidden content (fails closed).
 | Reader | 200 | 200 | 404 | 404 |
 | Editor | 200 | 200 | 200 | 200 |
 
-**Collections:** anonymous get the 12 public items, readers get 18, and editors get all 24
+**Collections:** anonymous get the 36 public items, readers get 54, and editors get all 72
 with `status=any`. Search never returns an item the caller couldn't open directly: `genome`
 gives 3 results anonymously and 4 as a reader.
 

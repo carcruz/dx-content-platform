@@ -38,7 +38,7 @@ Unknown params are rejected with 400. Values of the wrong type or out of range g
 // GET /api/v1/knowledge
 {
   "data": [KnowledgeSummary],
-  "meta": { "total": 18, "page": 1, "pageSize": 10, "totalPages": 2 },
+  "meta": { "total": 54, "page": 1, "pageSize": 10, "totalPages": 6 },
   "links": { "self": "...", "next": "...", "prev": null }
 }
 
@@ -76,7 +76,7 @@ Unknown params are rejected with 400. Values of the wrong type or out of range g
 - Every handler logs one JSON line per request: `ts, level, requestId, method, route, status, durationMs, user` (role only, never the token).
 
 ## Acceptance criteria
-- **AC-S07-01** `GET /knowledge` as anonymous returns only public published items, with `meta.total` equal to 12 (seed) and `pageSize` 10.
+- **AC-S07-01** `GET /knowledge` as anonymous returns only public published items, with `meta.total` equal to 36 (seed) and `pageSize` 10.
 - **AC-S07-02** `q=genome` returns the counts from S05. `q=zebrafish` returns 200, `data: []`, `meta.total: 0`.
 - **AC-S07-03** `category=<Research uuid>` returns only Research items. An unknown uuid returns 422 `validation_failed`.
 - **AC-S07-04** Pagination: `page=2&pageSize=5` returns items 6–10 of the default sort. `links.next` and `links.prev` are correct. `page=999` returns an empty list.

@@ -35,10 +35,10 @@ const asRole = async (role: 'anonymous' | SignedInRole) =>
 const ids = (list: List) => list.data.map((i) => i.id);
 
 describe('S07 API v1 read', () => {
-  it('[AC-S07-01] anonymous list: only public published items, total 12, pageSize 10', async () => {
+  it('[AC-S07-01] anonymous list: only public published items, total 36, pageSize 10', async () => {
     const res = await api<List>('/knowledge');
     expect(res.status).toBe(200);
-    expect(res.body.meta).toMatchObject({ total: 12, page: 1, pageSize: 10, totalPages: 2 });
+    expect(res.body.meta).toMatchObject({ total: 36, page: 1, pageSize: 10, totalPages: 4 });
     expect(res.body.data).toHaveLength(10);
     const all = await api<List>('/knowledge?pageSize=50');
     expect(ids(all.body).sort()).toEqual(
@@ -108,7 +108,7 @@ describe('S07 API v1 read', () => {
     expect(res.body.error.code).toBe('forbidden');
   });
 
-  it('[AC-S07-06] status=any is 403 for reader and returns all 24 items for editor', async () => {
+  it('[AC-S07-06] status=any is 403 for reader and returns all 72 items for editor', async () => {
     const reader = await api<ErrorBody>('/knowledge?status=any', {
       headers: await bearer('reader'),
     });

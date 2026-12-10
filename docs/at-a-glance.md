@@ -82,7 +82,7 @@ proves it, row by row ([Access control](guide/access-control.md)).
 
 ## By the numbers
 
-24 seed items across 6 categories · 3 test users · 8 containers · 3 Grafana dashboards ·
+72 seed items across 6 categories · 3 test users · 8 containers · 3 Grafana dashboards ·
 6 alert rules · every image, package and action pinned
 ([versions](versions.md)).
 

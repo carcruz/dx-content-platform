@@ -42,7 +42,12 @@ describe('API mock (API_MOCK=1)', () => {
     const expected = seed.items.filter(
       (i) => i.accessLevel === 'public' && i.status === 'published',
     );
-    expect(res.meta).toEqual({ total: expected.length, page: 1, pageSize: 10, totalPages: 2 });
+    expect(res.meta).toEqual({
+      total: expected.length,
+      page: 1,
+      pageSize: 10,
+      totalPages: Math.ceil(expected.length / 10),
+    });
     expect(res.data.every((i) => i.accessLevel === 'public' && i.status === 'published')).toBe(
       true,
     );
