@@ -98,8 +98,7 @@ export default defineConfig({
         { text: 'Overview', link: '/' },
         { text: 'At a glance', link: '/at-a-glance' },
         { text: 'Guide', link: '/guide/how-it-works' },
-        { text: 'Decisions', link: '/decisions' },
-        { text: 'Appendix', link: '/how-it-was-built' },
+        { text: 'How it was built', link: '/how-it-was-built' },
       ],
       sidebar: [
         { text: 'Overview', link: '/' },
@@ -121,17 +120,7 @@ export default defineConfig({
           ],
         },
         {
-          text: 'Reference',
-          items: [
-            { text: 'Setup (README)', link: '/readme' },
-            { text: 'Architecture decisions', link: '/decisions' },
-            { text: 'Pinned versions', link: '/versions' },
-            { text: 'Assessment brief', link: '/brief' },
-          ],
-        },
-        {
-          text: 'Appendix: how it was built',
-          collapsed: true,
+          text: 'How it was built',
           items: [
             { text: 'Method and traceability', link: '/how-it-was-built' },
             { text: 'Specs overview', link: '/specs/README' },
@@ -158,6 +147,21 @@ export default defineConfig({
                 { text: 'S15 Security headers', link: '/specs/S15-security-headers' },
               ],
             },
+          ],
+        },
+        {
+          text: 'Reference',
+          items: [
+            { text: 'Setup (README)', link: '/readme' },
+            { text: 'Assessment brief', link: '/brief' },
+          ],
+        },
+        {
+          text: 'Appendix',
+          collapsed: true,
+          items: [
+            { text: 'Architecture decisions', link: '/decisions' },
+            { text: 'Pinned versions', link: '/versions' },
           ],
         },
       ],

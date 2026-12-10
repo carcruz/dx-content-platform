@@ -1,9 +1,9 @@
 # How it was built
 
-This appendix holds the working documents behind the platform: the requirements catalogue,
-the testing strategy, and one spec per work package (S01–S15). They are the plan the code was
-built from, kept for traceability. To understand the system itself, the
-[guides](guide/how-it-works.md) are the better read.
+How the platform was planned and built: the requirements catalogue, the testing strategy and
+one spec per work package (S01–S15). Each spec says what was expected and why, and its
+acceptance criteria point to the tests that prove it. For how the system works today, read
+the [guides](guide/how-it-works.md).
 
 ## The method
 

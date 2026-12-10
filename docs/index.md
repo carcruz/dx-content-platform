@@ -139,6 +139,6 @@ variables.
 - [At a glance](at-a-glance.md): the architecture, who can see what, and the key trade-offs
   on one page.
 - [How it works](guide/how-it-works.md) and the other guides: each part of the system.
-- [Architecture decisions](decisions.md): every decision with its context and consequences.
 - [How it was built](how-it-was-built.md): the method, the specs and the role of AI.
-- [README](readme.md): setup, environment, API examples, testing and CI/CD.
+- [README](readme.md): setup, environment, testing and CI/CD.
+- [Architecture decisions](decisions.md): the full decision log, by area.
