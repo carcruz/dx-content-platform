@@ -117,7 +117,7 @@ All 37 decisions with context and consequences: [Decision log](decisions.md).
 ## By the numbers
 
 24 seed items across 6 categories · 3 test users · 8 containers · 3 Grafana dashboards ·
-6 alert rules · 37 recorded decisions · every image, package and action pinned
+6 alert rules · 38 recorded decisions · every image, package and action pinned
 ([versions](versions.md)).
 
 ## What is deliberately not done (yet)
@@ -125,6 +125,6 @@ All 37 decisions with context and consequences: [Decision log](decisions.md).
 Authorization code + PKCE sign-in · shared session revocation · Search API with Solr or
 OpenSearch · per-group restricted access · a rich-text editor · Loki for log search ·
 alert notifications · a GitLab CI pipeline (D9). Before production: rate limiting on sign-in,
-security headers, and a private metrics endpoint. Each is described, with the path to it, in
+CSP violation reporting, and a private metrics endpoint. Each is described, with the path to it, in
 [Running it for real](guide/operations.md), which also covers the container images, scaling,
 adding channels and sites, and where AI features fit.

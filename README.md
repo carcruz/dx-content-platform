@@ -397,9 +397,10 @@ Details and a troubleshooting table: [Observability](docs/guide/observability.md
 **Security.** Access rules are enforced in Drupal with node grants, for every channel; the
 BFF calls Drupal with the user's own token and may refuse a request early, but never grants
 access Drupal would refuse. Cookie writes are CSRF-checked by `Origin`, input is validated
-twice (zod, then Drupal), body HTML is sanitised, uploads are checked by content, and PDFs
+twice (zod, then Drupal), body HTML is sanitised, pages carry a nonce-based
+Content-Security-Policy, uploads are checked by content, and PDFs
 live in private storage behind access-checked routes. Details and the known gaps (no login
-rate limiting, no security headers yet, a public metrics endpoint):
+rate limiting, a public metrics endpoint):
 [Running it for real](docs/guide/operations.md#security-gaps-before-production).
 
 **Limitations and next steps.** Authorization code + PKCE instead of the password grant,

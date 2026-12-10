@@ -96,9 +96,11 @@ Each is known and out of the brief's scope, but would be fixed before going live
 - **No rate limiting on sign-in.** `/api/v1/auth/login` and Drupal's `/oauth/token` accept
   unlimited attempts. Add a limit per IP and per user at the proxy, or with Drupal's flood
   control on the token endpoint.
-- **No security headers.** No Content-Security-Policy, HSTS, `X-Frame-Options` or
-  `Referrer-Policy` are set yet. They belong in `next.config.ts` (or the edge proxy), with a
-  CSP tested against the Visual Framework's scripts.
+- **No CSP violation reporting.** Pages carry a nonce-based Content-Security-Policy and the
+  usual security headers
+  ([D38](../decisions.md#d38--a-nonce-based-content-security-policy-and-security-headers-set-by-nextjs-accepted)),
+  but violations are only visible in the browser. In production, add `report-to` with an
+  endpoint that feeds the logs.
 - **`/api/metrics` is public.** Locally Prometheus scrapes it over the internal network, but
   the port is published. In production the endpoint is reachable only from the monitoring
   network, or protected with a token.

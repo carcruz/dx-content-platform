@@ -40,6 +40,24 @@ things that can't happen once rendering has started:
    in the editor pages, and a third time in the API and Drupal on every write.
 3. **CMS down:** it probes the CMS `/health` (cached for 2 seconds). On failure it answers
    **503** with a static "temporarily unavailable" page and `Retry-After`.
+4. **Content-Security-Policy:** every page gets a policy with a fresh nonce (below).
+
+## Security headers
+
+A second line of defence behind the body sanitiser: even if markup got into a page, it could
+not run script, load a plugin, post a form to another site or put the page in a frame
+([D38](../decisions.md#d38--a-nonce-based-content-security-policy-and-security-headers-set-by-nextjs-accepted),
+[S15](../specs/S15-security-headers.md)).
+
+| Header | Where | What it does |
+|---|---|---|
+| `Content-Security-Policy` | Pages, set in `proxy.ts` | Scripts run only with this response's nonce, which Next.js puts on its own scripts. No `'unsafe-inline'` or `'unsafe-eval'` for scripts. Images from this site and the CMS only. No plugins, no `<base>` changes, forms post only here, no framing |
+| `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` | Every response, API included, set in `next.config.ts` | No MIME sniffing, no framing in older browsers, no full URLs leaked to other sites, no camera, microphone or location |
+| `Strict-Transport-Security` | The HTTPS edge (Caddy on the demo) | Only meaningful over HTTPS |
+
+Inline *styles* are allowed: the overview positions its bands with inline custom
+properties. The editor form's validation library (zod) runs without code generation, so it
+needs no `eval`. E2E-09 fails on any policy violation.
 
 After sign-in, sign-out and a successful save, the browser does a full page load, so the
 server-rendered header never shows a stale session.
