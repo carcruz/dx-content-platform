@@ -118,7 +118,7 @@ make smoke
 Then open http://localhost:3000. To stop: `docker compose down`. To start again from
 nothing: `make reset` (deletes all volumes).
 
-**Running the published images instead of building:** set `IMAGE_TAG=v1.4.0` (or `main`)
+**Running the published images instead of building:** set `IMAGE_TAG=v1.5.0` (or `main`)
 in `.env`, then `docker compose pull && docker compose up -d --wait`. The images are public
 packages on GHCR (`ghcr.io/carcruz/dx-content-platform/{cms,frontend}`).
 
