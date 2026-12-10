@@ -541,6 +541,7 @@
             "showPoints": "never",
             "spanNulls": true,
             "axisSoftMin": 0,
+            "axisSoftMax": 0.1,
             "stacking": {
               "mode": "none",
               "group": "A"
