@@ -51,6 +51,8 @@ The strip is part of the page, never a modal: it blocks nothing and holds no foc
 *Hide these tips* works without JavaScript and is remembered; with JavaScript, focus moves
 to the page heading and a live region says the tips are hidden. *Show welcome tips again*
 in the footer brings them back. The tips never name or count content the person can't see.
+On the public demo only, the visitor strip adds one line saying the site is an assessment
+demo, with links to this documentation and the code.
 
 ## Identity
 

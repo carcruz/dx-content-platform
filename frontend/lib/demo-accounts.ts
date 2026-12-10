@@ -28,3 +28,14 @@ export function parseDemoAccounts(raw: string | undefined): DemoAccount[] {
 }
 
 export const demoAccounts = (): DemoAccount[] => parseDemoAccounts(process.env.DEMO_ACCOUNTS);
+
+/**
+ * True on the public demo only: it is the one place that sets DEMO_ACCOUNTS. The visitor
+ * welcome strip then also says what the site is and links to its documentation and code.
+ */
+export const isPublicDemo = (): boolean => demoAccounts().length > 0;
+
+export const DEMO_LINKS = {
+  docs: 'https://carcruz.github.io/dx-content-platform/',
+  repo: 'https://github.com/carcruz/dx-content-platform',
+} as const;

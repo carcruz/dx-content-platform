@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { DEMO_LINKS, isPublicDemo } from '@/lib/demo-accounts';
 import { parseHiddenTips, TIPS_COOKIE, type TipsRole } from '@/lib/tips';
 import { DismissibleTips } from './DismissibleTips';
 
@@ -28,6 +29,19 @@ export async function WelcomeTips({ role, next }: { role: TipsRole; next: string
             </Link>{' '}
             to also read items marked Signed-in only.
           </p>
+          {isPublicDemo() && (
+            <p className="kh-tips__text">
+              This site is the live demo of a technical assessment. Read{' '}
+              <a className="vf-link" href={DEMO_LINKS.docs}>
+                how it was built
+              </a>
+              , browse{' '}
+              <a className="vf-link" href={DEMO_LINKS.repo}>
+                the code on GitHub
+              </a>
+              , or sign in with a demo account to try each role.
+            </p>
+          )}
         </>
       )}
       {role === 'reader' && (

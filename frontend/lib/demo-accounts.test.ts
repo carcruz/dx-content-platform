@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { parseDemoAccounts } from './demo-accounts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isPublicDemo, parseDemoAccounts } from './demo-accounts';
 
 describe('parseDemoAccounts', () => {
   it('shows nothing when unset or empty (every local stack)', () => {
@@ -18,5 +18,19 @@ describe('parseDemoAccounts', () => {
     expect(parseDemoAccounts('admin:x,editor,reader:,<b>:y,reader:ok')).toEqual([
       { username: 'reader', password: 'ok', canDo: expect.any(String) },
     ]);
+  });
+});
+
+describe('isPublicDemo', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('is false on a local stack, where DEMO_ACCOUNTS is empty', () => {
+    vi.stubEnv('DEMO_ACCOUNTS', '');
+    expect(isPublicDemo()).toBe(false);
+  });
+
+  it('is true when the demo sets its logins', () => {
+    vi.stubEnv('DEMO_ACCOUNTS', 'reader:reader-demo,editor:editor-demo');
+    expect(isPublicDemo()).toBe(true);
   });
 });

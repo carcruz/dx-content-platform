@@ -373,7 +373,7 @@ simple_oauth 6 removed the password grant (D5), and tokens get roles only from s
 
 ### D33: Demo logins shown on the sign-in page, only when configured
 
-The public demo's reader and editor logins are listed on its sign-in page, from a `DEMO_ACCOUNTS` variable that only the demo sets; local stacks leave it empty and look unchanged. Only the `reader` and `editor` names are accepted, so it can't advertise the administrator.
+The public demo's reader and editor logins are listed on its sign-in page, from a `DEMO_ACCOUNTS` variable that only the demo sets; local stacks leave it empty and look unchanged. Only the `reader` and `editor` names are accepted, so it can't advertise the administrator. The same signal adds one line to the visitor welcome strip: the site is an assessment demo, with links to the documentation and the code.
 
 <a id="d34"></a>
 
