@@ -51,7 +51,7 @@ flowchart LR
 2. **Architecture and decisions.** I chose the stack and the shape of the system first, and
    recorded each choice in the [decision log](decisions.md) with its context, the options
    and the consequences.
-3. **Specs.** I split the work into packages (S01–S14). Each spec lists the paths it owns,
+3. **Specs.** I split the work into packages (S01–S15). Each spec lists the paths it owns,
    what it depends on, and **acceptance criteria** written as statements a test can check
    ([specs](specs/README.md)).
 4. **Tests from the criteria.** Every test carries the ID of the criterion it proves, so
