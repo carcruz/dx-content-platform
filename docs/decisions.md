@@ -397,4 +397,16 @@ Keep the Visual Framework's type and colours and add two owned elements: a wordm
 
 ### D37: A gel-lane overview of published content on the home page
 
-The unfiltered home page shows published content as a gel: one lane per category, one band per item at its publish month. It is built from the same `/api/v1` listing with the person's own access, so a visitor never learns, even as a count, that restricted items or drafts exist. A category overview, a timeline and a tag map were tried on paper and dropped. HTML and CSS only, no chart library. Details: [Overview of published content](guide/design-ux.md#overview-of-published-content), spec S14.
+**Superseded by [D40](#d40).** The unfiltered home page shows published content as a gel: one lane per category, one band per item at its publish month. It is built from the same `/api/v1` listing with the person's own access, so a visitor never learns, even as a count, that restricted items or drafts exist. A category overview, a timeline and a tag map were tried on paper and dropped. HTML and CSS only, no chart library. Details: [Overview of published content](guide/design-ux.md#overview-of-published-content), spec S14.
+
+<a id="d40"></a>
+
+### D40: A category table replaces the gel-lane overview
+
+**Context:** With the larger seed (D39) the D37 gel drew 36 to 72 bands across 19 months and six lanes. Every lane showed the same count, so the lanes said little about the mix of content. Recent items were scattered across rows. The bands added 42 tab stops before the results. On a phone the section was more than 1,100 px tall, and it stopped reading at 200 items. It no longer answered a first-time visitor's questions: what kinds of content are here, how much, and how recent.
+
+**Options:** (a) A category table: one row per category with its count as a number and a bar, a 12-month activity strip, and its newest item. (b) A category × quarter heatmap table. (c) One stacked bar of category shares plus a "latest five" list.
+
+**Decision:** (a). The chart is drawn inside a real table, so there is no separate picture and table to keep in step, and no hover caption. Counts come from `meta.total` of the person's own listing requests: the unfiltered listing, one request per category, and, for signed-in users only, one per category filtered to signed-in-only items. A visitor's numbers therefore never include signed-in-only items or drafts. The monthly strip reads only the newest items, up to 500. (b) cannot link a cell anywhere, because the API has no date filter, and it does not show the newest item. (c) repeats the first cards just below it and says little when categories are even. HTML and CSS only, no chart library.
+
+**Consequences:** Fixed height whatever the number of items, and exact counts at any size. Up to 12 tab stops instead of 42, and no client script. The home page makes 7 small API requests for a visitor and 13 for a signed-in user, in parallel, instead of reading up to four pages of 50. Individual items no longer appear on a timeline; the cards and the listing's sort cover that. On a phone the monthly strip is left out. Details: [Overview of published content](guide/design-ux.md#overview-of-published-content), spec S16.
