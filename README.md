@@ -24,8 +24,7 @@ editors create and edit it. Prometheus and Grafana watch the whole stack.
 ## The short version
 
 I built this with **spec-driven development**. Before any code, I gave every requirement in
-the brief an ID, recorded the architecture choices in a [decision log](docs/decisions.md)
-(37 entries, each with context, options and consequences), and split the work into specs whose
+the brief an ID, recorded the architecture choices in a [decision log](docs/decisions.md), and split the work into specs whose
 acceptance criteria are proven by tests that carry their IDs. Then I built one verified piece
 at a time; the Git history shows the order: plan, API contract, Drupal, operations, sign-in and
 editing, documentation, public demo, user experience.

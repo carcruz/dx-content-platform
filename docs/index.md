@@ -50,7 +50,7 @@ flowchart LR
    ([requirements catalogue](specs/requirements.md)).
 2. **Architecture and decisions.** I chose the stack and the shape of the system first, and
    recorded each choice in the [decision log](decisions.md) with its context, the options
-   and the consequences. There are 37 entries; each one is something I can defend.
+   and the consequences.
 3. **Specs.** I split the work into packages (S01–S14). Each spec lists the paths it owns,
    what it depends on, and **acceptance criteria** written as statements a test can check
    ([specs](specs/README.md)).
@@ -111,8 +111,8 @@ signed-in-only content anonymously every 15 seconds and raises an alert if it is
 GitHub Actions builds, scans and tests every change against the full stack before an image is
 published.
 
-The [decision log](decisions.md) holds all 37 decisions, including the trade-offs I accepted
-and what I would change for production.
+The [decision log](decisions.md) has the rest, with the trade-offs and what would change for
+production.
 
 ## How it was built, stage by stage
 
