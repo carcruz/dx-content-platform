@@ -69,9 +69,9 @@ styles in `frontend/styles/app.css`, and the overview section of `frontend/app/(
   renders the same number of rows and month bars.
 
 ## Tasks
-- [ ] Spec, and S14 marked as replaced.
-- [ ] Overview model with unit tests (AC-S16-07, AC-S16-08).
-- [ ] Category overview component and styles, wired into the home page; gel component and
+- [x] Spec, and S14 marked as replaced.
+- [x] Overview model with unit tests (AC-S16-07, AC-S16-08).
+- [x] Category overview component and styles, wired into the home page; gel component and
       caption removed.
-- [ ] E2E for AC-S16-01..06, and home-page rows in `tests/a11y/pages.ts`.
-- [ ] D40, design guide, screenshots.
+- [x] E2E for AC-S16-01..06, and home-page rows in `tests/a11y/pages.ts`.
+- [x] D40, design guide, screenshots.

@@ -264,7 +264,7 @@ its ID (for example `[AC-S05-01]`), so `grep -r AC-S05-01` finds the requirement
 | Contract | Every `/api/v1` response validated against `docs/openapi.yaml` | part of `make test-integration` |
 | Integration | The access matrix (anonymous, reader, editor × public, restricted, draft), through `/api/v1` and directly against Drupal; auth; writes; CMS install; observability | `make test-integration` |
 | End-to-end | Browse, search, sign in, create and edit with an image, unpublish, sign out, keyboard only; axe accessibility checks on every page | `make test-e2e` (runs in the pinned Playwright image) |
-| Accessibility | axe on all 24 pages and states, per role, at desktop and phone width; skip link, visible focus, no keyboard trap, reduced motion. Writes a report | `make test-a11y` (`make a11y-report` copies it into the docs) |
+| Accessibility | axe on all 23 pages and states, per role, at desktop and phone width; skip link, visible focus, no keyboard trap, reduced motion. Writes a report | `make test-a11y` (`make a11y-report` copies it into the docs) |
 | Drupal | Kernel tests for the grant logic, phpcs (Drupal standards) | part of `make test-integration` (`cms-static`) |
 | Smoke | Health, Prometheus targets, probes, Grafana dashboards | `make smoke` |
 

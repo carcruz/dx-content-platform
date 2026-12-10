@@ -12,7 +12,7 @@ Accessibility has its own test suite, separate from the end-to-end journeys
 
 | Check | What it proves | Where |
 |---|---|---|
-| **axe on every page and state** | No WCAG 2.0, 2.1 or 2.2 (A and AA) rule that a machine can test is broken: contrast, names, labels, landmarks, heading order, ARIA, target size | 24 pages and states, as visitor, reader and editor, at desktop (1280 px) and phone (390 px) width |
+| **axe on every page and state** | No WCAG 2.0, 2.1 or 2.2 (A and AA) rule that a machine can test is broken: contrast, names, labels, landmarks, heading order, ARIA, target size | 23 pages and states, as visitor, reader and editor, at desktop (1280 px) and phone (390 px) width |
 | **Skip link** | The first Tab reaches *Skip to main content*, and Enter moves focus to `<main>` (2.4.1) | Key pages, both widths |
 | **Focus always visible** | Tabbing through the whole page, every stop changes how it looks when it takes focus (2.4.7) | Key pages, both widths |
 | **No keyboard trap** | Tab always moves on; focus never gets stuck (2.1.2) | Key pages, both widths |

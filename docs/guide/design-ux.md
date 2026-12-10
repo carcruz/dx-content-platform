@@ -19,7 +19,7 @@ accessibility is built in and checked.
 
 | User | Goal | Journey |
 |---|---|---|
-| **Visitor** (anonymous) | Find and read public content | Home → the overview (a band opens an item, a lane name opens a category), or search, or one click on a category under the search box → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
+| **Visitor** (anonymous) | Find and read public content | Home → the overview (a category name opens its listing, a newest title opens the item), or search, or one click on a category under the search box → result count → detail → *More in {category}* or *Back to results* (the same search, filter and page) → PDF download |
 | **Reader** (signed in) | Also read restricted content | Restricted item → "Sign in to view this content" → sign in → back to the item |
 | **Editor** | Publish and maintain content | Sign in → *Manage content* (filter by status, search) → create or edit → *Save draft* or *Publish* → item with a confirmation saying who can read it, and links back to *Manage content*, *Edit again* or *Create another item* |
 | **Administrator** | Configure the CMS | Works in Drupal's admin UI. The frontend refuses admin sign-ins and points to the CMS |
@@ -64,36 +64,42 @@ Labels are in sentence case.
 
 ## Overview of published content
 
-Above the cards, the unfiltered home page shows everything the person can read as a gel
-([D37](../decisions.md#d37),
-spec [S14](../specs/S14-frontend-overview.md)). The Research drawing from D35 becomes the
-chart: each category is a lane, each item a band at the month it was published (newest at the
-top), with a month ladder on the left. It answers the questions a first-time visitor has
-before they know what to search for: what kinds of content are here, how much, and how recent.
-It is the site's one bold element and its one moment of motion: on load the bands run down
-from the top of their lane into place, once.
+Above the cards, the unfiltered home page shows what the person can read at a glance
+([D40](../decisions.md#d40),
+spec [S16](../specs/S16-frontend-category-overview.md)). It answers a first-time visitor's
+questions before they know what to search for: what kinds of content are here, how much,
+and how recent. A summary sentence gives the total, the newest date and how many items
+appeared in the last 30 days. Under it, a table has one row per category: its count as a
+number and a bar, its last 12 months as small bars, and its newest item. Its size does not
+grow with the content, from 24 items to thousands. The count bars are the site's one moment
+of motion: they grow from the left once, on load.
+
+It replaces the gel-lane chart of [D37](../decisions.md#d37), which drew one band per item.
+With the larger sample set (D39) that meant 36 to 72 bands across 19 months: every lane
+showed the same count, recent items were scattered, and the bands added 42 tab stops before
+the results.
 
 | Part | How |
 |---|---|
-| Data | The same `/api/v1` listing, with the person's own access, published only. A visitor's gel has no signed-in-only bands and no drafts, and no count includes them. A reader's signed-in-only items are hatched and named "signed-in only" |
-| Links | Each band opens its item. Each lane name, with its count, opens that category's listing |
-| Caption | A line beside the chart names the band under the pointer or with focus. It is part of the page, not a tooltip, so it covers nothing (WCAG 1.4.13) |
-| Text equivalent | *Show the overview as a table* lists the same items (month, title, category) as links |
-| Keyboard | Bands are ordinary links in reading order. *Skip the overview* moves past the chart to the results |
-| Motion | With *reduce motion* switched on, the bands are drawn in place |
-| Phone | The six lanes stay side by side; the lane names turn upright, like labels on a gel photo |
+| Data | Each number is `meta.total` from the person's own `/api/v1` listing requests, published only: one unfiltered request, one per category, and, for signed-in users only, one per category for signed-in-only items. A visitor's numbers never include signed-in-only items or drafts. The monthly bars come from the newest items, read until the 12 months are covered (at most 500) |
+| Signed-in only | For a reader, the signed-in-only part of each count bar is hatched, the cell says "3 signed-in only", and the summary gives the total. Hatching and words, not colour alone |
+| Links | Each category name opens that category's listing. Each newest title opens the item |
+| Text equivalent | The chart is drawn inside a real table, with column and row headers. The bars are hidden from screen readers; each cell says the same in text ("7 in 12 months", then every month that had items) |
+| Keyboard | Two tab stops per category (12 for six categories, against 42 for the gel), no hover states that carry information, no client script |
+| Motion | With *reduce motion* switched on, nothing moves |
+| Phone | The monthly strip is left out; the summary keeps the 30-day figure |
 | When | Only on the unfiltered first page. After a search or a filter, the results come first |
 
 <div class="ux-gallery">
-  <figure><img src="../screenshots/ux-overview.png" alt="The overview as a visitor sees it: six coloured lanes, Events to Research, with two bands each between June 2025 and July 2026, a month ladder on the left, and the summary and caption beside it" loading="lazy" /><figcaption>The overview as a visitor sees it</figcaption></figure>
-  <figure><img src="../screenshots/ux-overview-reader.png" alt="The overview as a reader sees it: three bands per lane up to September 2026, six of them hatched, with a key that says hatched bands are for signed-in users only" loading="lazy" /><figcaption>The same overview for a reader: signed-in-only items hatched</figcaption></figure>
+  <figure><img src="../screenshots/ux-overview.png" alt="The overview as a visitor sees it: a summary saying 36 items in 6 categories, the newest published on 9 December 2026, then a table with one row per category: Events to Research, six items each with a bar, twelve small monthly bars, and the newest title and date" loading="lazy" /><figcaption>The overview as a visitor sees it</figcaption></figure>
+  <figure><img src="../screenshots/ux-overview-reader.png" alt="The overview as a reader sees it: 54 items, 18 of them for signed-in users only, nine per category, the last third of each count bar hatched and labelled 3 signed-in only" loading="lazy" /><figcaption>The same overview for a reader: signed-in-only items hatched and counted</figcaption></figure>
 </div>
 
 ## Every state, designed
 
 | State | What the user sees | Status |
 |---|---|---|
-| Overview | On the unfiltered first page: the gel of what this person can read, its summary, a caption and the table equivalent. Left out when there is nothing published | 200 |
+| Overview | On the unfiltered first page: a summary of what this person can read and a table of its categories, with counts, the last 12 months and the newest item. Left out when there is nothing published | 200 |
 | Results | A live result count ("3 results for "genome"") and cards with title, summary, image, category, owner and date | 200 |
 | No results | "No content matches …", tips (spelling, what search looks at), *Clear search* and *Browse all content* | 200 |
 | Restricted item, signed out | "Sign in to view this content", with *Sign in* returning to the item | 401 from the API, prompt on the page |

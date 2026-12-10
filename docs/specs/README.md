@@ -37,7 +37,7 @@ docs/brief.md ──► requirements.md ──► S01…S15 specs ──► acce
 | [S13](S13-documentation.md) | README, diagrams, API docs | Integrator | 3 | all | Done |
 | [S14](S14-frontend-overview.md) | Frontend: overview of published content | Frontend | 3 | S07, S09 | Replaced by S16 |
 | [S15](S15-security-headers.md) | Security headers and Content-Security-Policy | Frontend | 3 | S06, S09 | Done |
-| [S16](S16-frontend-category-overview.md) | Frontend: category overview on the home page | Frontend | 3 | S07, S09 | In progress |
+| [S16](S16-frontend-category-overview.md) | Frontend: category overview on the home page | Frontend | 3 | S07, S09 | Done |
 | [Testing](testing-strategy.md) | Test harness and cross-cutting suites | QA | 0→3 | S01 | Done |
 
 Status values: **Ready** (can start), **Blocked** (waiting on a decision or dependency), **In progress**, **In review**, **Done** (all ACs proven by passing tests and merged).

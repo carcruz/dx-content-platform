@@ -16,7 +16,7 @@ the demo and any other host get the same protection.
 - Every page response carries a `Content-Security-Policy` with a fresh nonce. Next.js puts
   the nonce on the scripts it renders; any other script is blocked. No `'unsafe-inline'` or
   `'unsafe-eval'` for scripts in production.
-- Styles allow inline styles (the overview positions bands with inline custom properties).
+- Styles allow inline styles (the overview sizes its bars with inline custom properties).
 - Images may come from this site and the CMS's public origin only.
 - Every response, pages and API, carries `X-Content-Type-Options: nosniff`,
   `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` and a

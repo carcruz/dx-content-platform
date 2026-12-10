@@ -1,7 +1,7 @@
 # How it was built
 
 How the platform was planned and built: the requirements catalogue, the testing strategy and
-one spec per work package (S01–S15). Each spec says what was expected and why, and its
+one spec per work package (S01–S16). Each spec says what was expected and why, and its
 acceptance criteria point to the tests that prove it. For how the system works today, read
 the [guides](guide/how-it-works.md).
 
@@ -75,8 +75,9 @@ regression rules. [Testing and CI/CD](guide/delivery.md) is the short version.
 | [S11](specs/S11-observability.md) | Metrics, probes, dashboards, logs | [Observability](guide/observability.md) |
 | [S12](specs/S12-ci-cd.md) | CI/CD | [Testing and CI/CD](guide/delivery.md) |
 | [S13](specs/S13-documentation.md) | Documentation | this site |
-| [S14](specs/S14-frontend-overview.md) | Frontend: overview of published content | [Design and user experience](guide/design-ux.md#overview-of-published-content) |
+| [S14](specs/S14-frontend-overview.md) | Frontend: overview of published content (replaced by S16) | [Design and user experience](guide/design-ux.md#overview-of-published-content) |
 | [S15](specs/S15-security-headers.md) | Security headers and Content-Security-Policy | [Frontend](guide/frontend.md#security-headers) |
+| [S16](specs/S16-frontend-category-overview.md) | Frontend: category overview on the home page | [Design and user experience](guide/design-ux.md#overview-of-published-content) |
 
 The [specs overview](specs/README.md) also describes how the work was scheduled: which
 packages ran in parallel, and the definitions of ready and done.

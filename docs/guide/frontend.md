@@ -55,7 +55,7 @@ not run script, load a plugin, post a form to another site or put the page in a 
 | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` | Every response, API included, set in `next.config.ts` | No MIME sniffing, no framing in older browsers, no full URLs leaked to other sites, no camera, microphone or location |
 | `Strict-Transport-Security` | The HTTPS edge (Caddy on the demo) | Only meaningful over HTTPS |
 
-Inline *styles* are allowed: the overview positions its bands with inline custom
+Inline *styles* are allowed: the overview sizes its bars with inline custom
 properties. The editor form's validation library (zod) runs without code generation, so it
 needs no `eval`. E2E-09 fails on any policy violation.
 
@@ -78,4 +78,4 @@ as they are, with their dimensions), which keeps `sharp` out of the image.
 `API_MOCK=1` serves content from a seed-backed in-memory copy instead of Drupal, so UI work
 can happen without the full stack. The CMS health check is skipped in this mode.
 
-Specs: [S09](../specs/S09-frontend-browse.md), [S10](../specs/S10-frontend-auth-editor.md), [S14](../specs/S14-frontend-overview.md).
+Specs: [S09](../specs/S09-frontend-browse.md), [S10](../specs/S10-frontend-auth-editor.md), [S16](../specs/S16-frontend-category-overview.md) (replaces [S14](../specs/S14-frontend-overview.md)).
