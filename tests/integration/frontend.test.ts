@@ -50,6 +50,10 @@ describe('S09 frontend', () => {
       '[AC-S09-11] the listing renders the error page with HTTP 503 and no stack trace',
       async () => {
         docker('compose', 'stop', 'cms');
+        // The proxy caches the CMS health probe for 2s (D20). Wait it out, so the page is
+        // asked for once the outage is known, not in the window where a cached probe still
+        // says healthy (that window answers 500, as D20 records).
+        await new Promise((resolve) => setTimeout(resolve, 2_500));
         const started = Date.now();
         const res = await fetch(`${env.frontendUrl}/`, { signal: AbortSignal.timeout(10_000) });
         const html = await res.text();
