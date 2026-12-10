@@ -97,8 +97,8 @@ All 37 decisions with context and consequences: [Decision log](decisions.md).
 
 ## How we know it works
 
-- **Spec-driven:** every brief requirement has an ID. Every acceptance criterion (`AC-S05-01`
-  and so on) is proven by a test that carries the ID in its name ([Specs](specs/README.md)).
+- **Spec-driven:** every acceptance criterion is proven by a test that carries its ID
+  ([How it was built](how-it-was-built.md)).
 - **Layers:** static checks, unit and component tests, OpenAPI contract tests, an access
   matrix run against the live stack (through `/api/v1` *and* directly against Drupal),
   Playwright journeys with axe accessibility checks, Drupal kernel tests, and a smoke test.
