@@ -1,5 +1,5 @@
 ---
-title: README
+title: Setup (README)
 editLink: false
 ---
 
