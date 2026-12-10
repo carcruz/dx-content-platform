@@ -408,10 +408,22 @@ html .vf-body.kh-body {
   background: rgb(255 255 255 / 0.15);
 }
 
-.kh-quick-cats__link[aria-current='page'] {
+.kh-quick-cats__link[aria-current='page'],
+.kh-quick-cats__link--chosen {
   background: #fff;
   color: var(--kh-green-darkest);
   font-weight: 600;
+}
+
+.kh-quick-cats__link--chosen:hover {
+  background: rgb(255 255 255 / 0.85);
+}
+
+/* The chosen chip's ✕: a second click on it removes the filter (AC-S09-12). */
+.kh-quick-cats__remove {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1;
 }
 
 /* --- Results ------------------------------------------------------------------- */

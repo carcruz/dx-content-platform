@@ -114,12 +114,28 @@ test.describe('E2E-01 browse as anonymous', () => {
     const cats = page.getByRole('navigation', { name: 'Categories' });
     await cats.getByRole('link', { name: 'Research' }).click();
     await expect(page).toHaveURL(new RegExp(`q=${keyword}&category=${categoryId('Research')}`));
-    await expect(cats.getByRole('link', { name: 'Research' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
     const expected = newestFirst.filter((i) => i.category === 'Research' && matches(i, keyword));
     await expect(cardTitles(page)).toHaveText(expected.map((i) => i.title));
+  });
+
+  test('[AC-S09-12] the chosen chip turns the filter off, and All is current without one', async ({
+    page,
+  }) => {
+    await page.goto(`/?q=${keyword}`);
+    const cats = page.getByRole('navigation', { name: 'Categories' });
+    await expect(cats.getByRole('link', { name: 'All' })).toHaveAttribute('aria-current', 'page');
+    await cats.getByRole('link', { name: 'Research' }).click();
+    await expect(page).toHaveURL(new RegExp(`category=${categoryId('Research')}`));
+    await expect(cats.getByRole('link', { name: 'All' })).not.toHaveAttribute('aria-current');
+    const chosen = cats.getByRole('link', { name: 'Research, selected. Remove filter' });
+    await expect(chosen).toContainText('✕');
+    await expectNoA11yViolations(page);
+
+    await chosen.click();
+    await expect(page).toHaveURL(new RegExp(`/\\?q=${keyword}$`));
+    await expect(cats.getByRole('link', { name: 'All' })).toHaveAttribute('aria-current', 'page');
+    const all = newestFirst.filter((i) => matches(i, keyword));
+    await expect(resultCount(page)).toContainText(`${all.length} result`);
   });
 
   test('[AC-S09-04] the category filter narrows results, keeps q, and clears back', async ({
@@ -192,7 +208,9 @@ test.describe('E2E-01 browse as anonymous', () => {
         .getByRole('link', { name: 'Next page' })
         .click();
       await expect(page).toHaveURL(/[?&]page=2/);
-      await expect(page.locator('[aria-current="page"]')).toHaveText(/2/);
+      await expect(
+        page.getByRole('navigation', { name: 'Pagination' }).locator('[aria-current="page"]'),
+      ).toHaveText(/2/);
     }
     await context.close();
   });

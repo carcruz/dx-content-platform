@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
 import { RememberListing } from '@/components/BackToResults';
+import { CategoryChips } from '@/components/CategoryChips';
 import { EmptyState } from '@/components/EmptyState';
 import { CategoryOverview } from '@/components/CategoryOverview';
 import { KnowledgeCard } from '@/components/KnowledgeCard';
@@ -79,22 +80,7 @@ export default async function ListingPage({
             category.
           </p>
           <SearchForm q={state.q} category={state.category} categories={categories} />
-          {/* One-click category browsing; keeps the keyword, like the select does. */}
-          <nav className="kh-quick-cats" aria-label="Categories">
-            <ul className="kh-quick-cats__list">
-              {categories.map((c) => (
-                <li key={c.id}>
-                  <Link
-                    className="kh-quick-cats__link"
-                    href={listingHref({ q: state.q, category: c.id })}
-                    aria-current={c.id === state.category ? 'page' : undefined}
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <CategoryChips categories={categories} q={state.q} category={state.category} />
         </div>
       </section>
 
