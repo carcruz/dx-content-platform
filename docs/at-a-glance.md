@@ -41,17 +41,20 @@ Next.js server is a thin backend-for-frontend (BFF) that turns Drupal into a sta
 contract and keeps OAuth tokens out of reach of page scripts: they travel only inside an
 encrypted `HttpOnly` cookie that the browser stores but cannot read.
 
-## Stack, and why each piece
+## Stack
 
-| Layer | Choice | Why |
+Why each piece was chosen is on the [Overview](index.md#the-decisions-that-shaped-it) and in
+the [decision log](decisions.md).
+
+| Layer | Choice | Decision |
 |---|---|---|
-| CMS | Drupal 11, headless | JSON:API, Content Moderation, taxonomy, fine-grained permissions and config management are all in core. It is also the standard CMS at EMBL-EBI ([D1](decisions.md#d1--drupal-11-as-the-headless-cms-accepted)) |
-| Access control | Custom module `knowledge_access` (node grants) | The rules apply wherever Drupal checks access: JSON:API, queries and files, not only in our API ([D3](decisions.md#d3--restricted-content-enforced-with-drupal-node-access-grants-accepted)) |
-| Frontend and API | Next.js 16 (App Router, TypeScript strict) | Server rendering for pages, plus route handlers for a versioned `/api/v1` that hides Drupal's internals ([D2](decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted)) |
-| Auth | OAuth (Simple OAuth) behind the BFF, AES-256-GCM session cookie | No readable token in the browser, only an encrypted `HttpOnly` cookie. Drupal still sees the real user on every call ([D5](decisions.md#d5--authentication-flow-accepted), [D27](decisions.md#d27--bff-session-aes-256-gcm-cookie-with-node-crypto-revocation-in-memory-accepted)) |
-| Database | MariaDB 11.4 LTS | The common pairing for Drupal ([D6](decisions.md#d6--mariadb-accepted)) |
-| Monitoring | Prometheus, Grafana, blackbox, cAdvisor, mysqld-exporter | Free and local. Synthetic probes show whether the platform works *for users*, not just whether containers run ([D8](decisions.md#d8--monitoring-with-prometheus--grafana-accepted), [D17](decisions.md#d17--synthetic-probes-as-the-runtime-safety-net-accepted)) |
-| CI/CD | GitHub Actions to GHCR | Lint, unit, build, Trivy scan, full-stack tests, then publish ([D9](decisions.md#d9--ci-on-github-actions-only-accepted), [D18](decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted)) |
+| CMS | Drupal 11, headless | [D1](decisions.md#d1--drupal-11-as-the-headless-cms-accepted) |
+| Access control | Custom module `knowledge_access` (node grants) | [D3](decisions.md#d3--restricted-content-enforced-with-drupal-node-access-grants-accepted) |
+| Frontend and API | Next.js 16 (App Router, TypeScript strict) | [D2](decisions.md#d2--nextjs-as-frontend-and-backend-for-frontend-accepted) |
+| Auth | OAuth (Simple OAuth) behind the BFF, AES-256-GCM session cookie | [D5](decisions.md#d5--authentication-flow-accepted), [D27](decisions.md#d27--bff-session-aes-256-gcm-cookie-with-node-crypto-revocation-in-memory-accepted) |
+| Database | MariaDB 11.4 LTS | [D6](decisions.md#d6--mariadb-accepted) |
+| Monitoring | Prometheus, Grafana, blackbox, cAdvisor, mysqld-exporter | [D8](decisions.md#d8--monitoring-with-prometheus--grafana-accepted), [D17](decisions.md#d17--synthetic-probes-as-the-runtime-safety-net-accepted) |
+| CI/CD | GitHub Actions to GHCR | [D9](decisions.md#d9--ci-on-github-actions-only-accepted), [D18](decisions.md#d18--monorepo-with-per-component-pipelines-and-images-accepted) |
 
 ## Who can see what
 
